@@ -34,15 +34,17 @@ header{display:flex;align-items:center;gap:12px;margin-bottom:14px;position:rela
 h1{font-size:clamp(28px,7vw,52px);white-space:nowrap;line-height:1;margin:0;color:var(--ink);text-shadow:3px 3px 0 var(--panel),5px 5px 0 var(--line)}
 h1 span{color:var(--acc)}
 .sub{color:var(--soft);font-size:14px;margin:4px 0 0}
-.lang{position:absolute;top:6px;right:0;min-height:40px;font-size:15px;padding:0 14px}
-#sndF,#bgmF{position:fixed;top:10px;right:10px;z-index:30;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;font-size:19px;display:grid;place-items:center;box-shadow:0 3px 0 var(--line)}
-#sndF.off,#bgmF.off{background:var(--felt);opacity:.8}
-#bgmF{right:58px}
-#bgmF.off::after{content:'';position:absolute;width:26px;height:3px;background:var(--line);transform:rotate(-45deg);border-radius:2px}
-.lang{position:fixed!important;top:10px!important;right:106px!important;min-height:42px!important;z-index:30}
+/* 右上角工具条：语言 / 音乐 / 音效 放在一个胶囊里 */
+#tools{position:fixed;top:10px;right:10px;z-index:30;display:flex;align-items:center;gap:2px;padding:3px;background:var(--panel);border:3px solid var(--line);border-radius:99px;box-shadow:0 4px 0 var(--line)}
+#tools button{position:relative;width:36px;height:36px;min-height:0;padding:0;border:0;border-radius:99px;box-shadow:none;background:transparent;font-size:17px;line-height:1;display:grid;place-items:center;color:var(--ink)}
+#tools button:hover:not(:disabled){background:var(--felt);transform:none}
+#tools button:active:not(:disabled){transform:scale(.92);box-shadow:none}
+#tools .lang{width:auto;min-width:36px;padding:0 9px;font-size:14px;font-weight:700;font-family:Fredoka,"ZCOOL KuaiLe",sans-serif}
+#tools .sep{width:2px;height:20px;background:var(--line);opacity:.2;border-radius:2px}
+#tools button.off{opacity:.5}
+#tools button.off::after{content:'';position:absolute;width:24px;height:2.5px;background:var(--line);transform:rotate(-45deg);border-radius:2px}
 header{padding-right:170px}
-@media(max-width:420px){h1{font-size:24px;text-shadow:2px 2px 0 var(--panel),3px 3px 0 var(--line)}header{margin-top:44px;padding-right:0}.lang{padding:0 10px!important}}
-header{padding-right:130px}
+@media(max-width:420px){h1{font-size:24px;text-shadow:2px 2px 0 var(--panel),3px 3px 0 var(--line)}header{margin-top:52px;padding-right:0}}
 .card,.box,.table{background:var(--panel);border:3px solid var(--line);border-radius:28px;box-shadow:0 7px 0 var(--line)}
 .box{padding:18px clamp(14px,3vw,24px)}
 .field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
@@ -297,7 +299,6 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
     <h1 data-t="h1"></h1>
     <p class="sub" data-t="sub"></p>
   </div>
-  <button class="lang" id="lang" aria-label="Switch language / 切换语言"></button>
 </header>
 
 <section id="menu">
@@ -358,8 +359,7 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
 </section>
 </div>
 <audio id="rau" autoplay playsinline></audio>
-<button id="bgmF"></button>
-<button class="sndBtn" id="sndF"></button>
+<div id="tools"><button class="lang" id="lang" aria-label="Switch language / 切换语言"></button><span class="sep"></span><button id="bgmF"></button><button class="sndBtn" id="sndF"></button></div>
 <div id="micAsk" hidden></div>
 <div id="waitScr" hidden>
   <div class="rain" id="rain"></div>
@@ -527,7 +527,7 @@ function hitFx(v){
 }
 // ———— 音效（可关） ————
 let sndOn=true,AC=null;try{sndOn=localStorage.getItem('mm-snd')!=='off'}catch(e){}
-function sndBtns(){document.querySelectorAll('.sndBtn').forEach(b=>{b.textContent=sndOn?'🔊':'🔇';b.classList.toggle('off',!sndOn);b.setAttribute('aria-label',sndOn?T('sndOn'):T('sndOff'));b.title=sndOn?T('sndOn'):T('sndOff');b.setAttribute('aria-pressed',String(sndOn))})}
+function sndBtns(){document.querySelectorAll('.sndBtn').forEach(b=>{b.textContent='🔊';b.classList.toggle('off',!sndOn);b.setAttribute('aria-label',sndOn?T('sndOn'):T('sndOff'));b.title=sndOn?T('sndOn'):T('sndOff');b.setAttribute('aria-pressed',String(sndOn))})}
 document.addEventListener('click',e=>{if(!e.target.closest('.sndBtn'))return;sndOn=!sndOn;try{localStorage.setItem('mm-snd',sndOn?'on':'off')}catch(_){}sndBtns();if(sndOn)snd('call')});
 document.addEventListener('pointerdown',()=>{if(!AC&&sndOn)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(AC&&AC.state==='suspended')AC.resume()},{capture:true});
 function tone(f,t0,d,type,vol,f2){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.18,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
