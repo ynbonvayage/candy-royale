@@ -27,10 +27,13 @@ html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] .disp{font-fami
 .wrap{max-width:860px;margin:auto;padding:14px max(4vw,14px) 40px}
 header{display:flex;align-items:center;gap:12px;margin-bottom:14px;position:relative;padding-right:84px}
 .mascot{width:clamp(64px,13vw,92px);flex:none;animation:wave 2.4s ease-in-out infinite;transform-origin:50% 90%}
-h1{font-size:clamp(34px,7vw,52px);line-height:1;margin:0;color:var(--ink);text-shadow:3px 3px 0 var(--panel),5px 5px 0 var(--line)}
+h1{font-size:clamp(28px,7vw,52px);white-space:nowrap;line-height:1;margin:0;color:var(--ink);text-shadow:3px 3px 0 var(--panel),5px 5px 0 var(--line)}
 h1 span{color:var(--acc)}
 .sub{color:var(--soft);font-size:14px;margin:4px 0 0}
 .lang{position:absolute;top:6px;right:0;min-height:40px;font-size:15px;padding:0 14px}
+#sndH{right:70px;padding:0 10px;font-size:18px}
+@media(max-width:420px){h1{font-size:24px}#sndH{right:62px;padding:0 8px}.lang{padding:0 10px}}
+header{padding-right:130px}
 .card,.box,.table{background:var(--panel);border:3px solid var(--line);border-radius:28px;box-shadow:0 7px 0 var(--line)}
 .box{padding:18px clamp(14px,3vw,24px)}
 .field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
@@ -186,6 +189,10 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
 .aL p{font-size:14px}
 .aL .bag{width:110px;height:125px}.aL .bag svg{width:110px;height:125px}
 #bagTip{font-size:16px!important}
+#bagDesk[hidden]{display:none}
+.endR.small{min-height:32px;font-size:13px;padding:0 12px;box-shadow:0 2px 0 var(--line)}
+.arr:not(.open){grid-template-columns:minmax(0,1fr);justify-items:center}
+.arr:not(.open) .aL{max-width:420px}
 /* 命中特效 */
 .fx{position:fixed;left:50%;top:42%;z-index:8;pointer-events:none;white-space:nowrap;font-family:"ZCOOL KuaiLe","Fredoka",sans-serif;font-size:clamp(36px,10vw,66px);color:#fff;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:0 6px 0 var(--line);animation:fxpop 1.2s cubic-bezier(.3,1.6,.5,1) forwards}
 .fx.ouch{color:#ffd23a}
@@ -235,6 +242,7 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
     <h1 data-t="h1"></h1>
     <p class="sub" data-t="sub"></p>
   </div>
+  <button class="lang sndBtn" id="sndH"></button>
   <button class="lang" id="lang" aria-label="Switch language / 切换语言"></button>
 </header>
 
@@ -244,12 +252,12 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
       <label><span data-t="nick"></span><input type="text" id="nick" maxlength="10"></label>
       <label><span data-t="code"></span><span class="code"><input type="text" id="code" maxlength="12" inputmode="numeric"><button class="icon" id="newCode" data-t="newCode"></button></span></label>
     </div>
-    <div class="rlabel" data-t="rule"></div>
+    <div id="ruleHome" hidden><div id="ruleBox">
     <div class="rules" role="radiogroup" id="rules">
       <label class="rcard"><input type="radio" name="rule" value="head"><span class="mini" data-k="head"></span><b data-t="r_head"></b><small data-t="s_head"></small></label>
       <label class="rcard"><input type="radio" name="rule" value="one"><span class="mini" data-k="one"></span><b data-t="r_one"></b><small data-t="s_one"></small></label>
       <label class="rcard"><input type="radio" name="rule" value="tail"><span class="mini" data-k="tail"></span><b data-t="r_tail"></b><small data-t="s_tail"></small></label>
-    </div>
+    </div></div></div>
     <p class="note" data-t="hostNote"></p>
     <button class="go" id="start" data-t="startBtn"></button>
   </div>
@@ -264,7 +272,6 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
   <div class="table">
     <div class="top">
       <div class="who"><h3 id="oppName"></h3><span class="n" id="oppLeft"></span></div>
-      <div class="meter" id="oppRow"><i></i></div>
       <div id="status">…</div>
       <div id="last"></div>
     </div>
@@ -275,7 +282,7 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
     </div>
     <div class="right">
       <div class="who me"><h3 id="myName"></h3><span class="n" id="myLeft"></span></div>
-      <div class="btns"><button id="mic" hidden></button><button id="quit" data-t="menuS"></button></div>
+      <div class="btns"><button id="mic" hidden></button><button class="sndBtn" id="snd"></button><button id="quit" data-t="menuS"></button></div>
       <div class="logbox"><div class="logT" data-t="logT"></div><ul id="log"></ul><div id="ruleTag"></div></div>
       <div id="binBox">
         <div id="bin" role="button" aria-label="trash"><svg viewBox="0 0 80 92" aria-hidden="true">
@@ -305,15 +312,15 @@ zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'拆一袋糖�
  nick:'你的昵称',nickPh:'比如 小糖',code:'房间号（和朋友填一样的）',newCode:'换一个',rule:'选个玩法',
  r_one:'逐颗吃',s_one:'喊中排头，吃掉 1 颗',r_head:'斩首',s_head:'排头吃到猜中的那颗',r_tail:'断尾',s_tail:'猜中的那颗吃到队尾',
  d_one:'只看排头：喊中排头的颜色，吃掉排头这一颗。',d_head:'从排头找第一颗这个颜色，排头到它全部吃掉。',d_tail:'从排头找第一颗这个颜色，它和后面到队尾全部吃掉。',
- hostNote:'先进房间的人是房主，玩法按房主选的来。',startBtn:'开始联机！',howT:'怎么玩？公平吗？',
+ hostNote:'先进房间的人是房主，进房后由房主选玩法。一个房间只能两个人。',startBtn:'开始联机！',howT:'怎么玩？公平吗？',
  how:'两人各用自己的手机打开这个网址，填同一个房间号。每人随机拆一袋 15 颗糖豆，拖动排好顺序后锁定。然后轮流喊一个颜色，按玩法吃掉对方的豆子，谁先被吃光谁输。对局里可以点“开麦”直接语音。',
- fair:'每颗糖豆都用浏览器的加密随机数抽取，六种颜色概率一样，颜色不能挑，只能排顺序。你的阵容只存在你自己的手机上；开局双方只交换一个加密指纹（SHA-256），结束后自动公开阵容、核对每一次回答，谁作弊会直接显示出来。',
+ fair:'每颗糖豆都用浏览器的加密随机数抽取，六种颜色概率一样，每颗各抽各的，所以不一定六种都有，也可能某种特别多。颜色不能挑，只能排顺序。对方喊中时只知道“命中”，不知道吃了你几颗、你还剩几颗。你的阵容只存在你自己的手机上；开局双方只交换一个加密指纹（SHA-256），结束后自动公开阵容、核对每一次回答，谁作弊会直接显示出来。',
  logT:'战报',menu:'回到菜单',left:n=>`剩 <b>${n}</b> 颗`,front:'"排头"',ruleNow:r=>`玩法：${r}`,
  cols:['红','黄','绿','蓝','棕','橙'],me:'我',youTag:'（你）',opp:'对手',
- call:(w,c,n,t)=>`${w} 喊 ${c}：${n?`命中！${t} 被吃掉 ${n} 颗`:'没有'}`,
- last:(w,c,n)=>`${w} 喊了 ${c}，${n?`<b style="color:var(--acc)">命中！吃掉 ${n} 颗</b>`:'对方说：没有～'}`,
+ call:(w,c,n,t)=>`${w} 喊 ${c}：${n>0?`命中！${t} 被吃掉 ${n} 颗`:n?'命中！':'没有'}`,
+ last:(w,c,n)=>`${w} 喊了 ${c}，${n>0?`<b style="color:var(--acc)">命中！吃掉 ${n} 颗</b>`:n?'<b style="color:var(--acc)">命中！</b>':'对方说：没有～'}`,
  wins:n=>`${n} 赢了`,winsX:n=>`${n} 赢了！`,youWin:'你赢啦！',yourTurn:'轮到你喊颜色啦',
- tap:'戳一下袋子撕开它',arrange:'颜色是随机的，顺序你说了算：按住糖豆拖到想要的位置，或者先点一颗、再点另一颗交换。离你最近的第 1 颗是排头。',youEdge:'▲ 你坐在这一头',menuS:'菜单',called:n=>`${n} 喊了`,willEat:n=>`命中！吃掉 ${n} 颗`,safe:'没有～安全！',modeAuto:'自动收',modeHand:'手动划',swipe:'划进垃圾桶 →',fxHit:n=>`命中！吃掉 ${n} 颗`,fxOuch:n=>`被吃掉 ${n} 颗！`,shuffle:'随机打乱',inBag:'这袋里：',keep:'锁定阵容',bagLbl:'糖豆 15 颗',tear:'撕开糖果袋',
+ tap:'戳一下袋子撕开它',arrange:'颜色是随机的，顺序你说了算：按住糖豆拖到想要的位置，或者先点一颗、再点另一颗交换。离你最近的第 1 颗是排头。',youEdge:'▲ 你坐在这一头',menuS:'结束房间',called:n=>`${n} 喊了`,willEat:n=>`命中！吃掉 ${n} 颗`,safe:'没有～安全！',modeAuto:'自动收',modeHand:'手动划',swipe:'划进垃圾桶 →',fxHit:n=>'命中！',fxOuch:n=>`被吃掉 ${n} 颗！`,shuffle:'随机打乱',inBag:'这袋里：',keep:'锁定阵容',bagLbl:'糖豆 15 颗',tear:'撕开糖果袋',
  again:'再来一局',toMenu:'回菜单',
  connecting:'正在连接房间……',waitOpp:c=>`房间 ${c}：等朋友进来……`,share:'把房间号告诉朋友，或者',invite:'复制邀请链接',copied:'已复制，发给朋友吧',
  waitHost:'等房主选玩法……',waitBag:'等对手排阵容……',waitAns:'等对手回答……',waitCall:n=>`等 ${n} 喊……`,coinYou:'掷硬币：你先喊',coinOpp:n=>`掷硬币：${n} 先喊`,
@@ -322,20 +329,20 @@ zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'拆一袋糖�
  yourLine:'你的阵容',lineOf:n=>`${n} 的阵容`,noRoom:'进不了房间',later:'稍后再试。',needCode:'先填房间号',
  noLib:'联机组件没加载出来，检查一下网络',hostGone:'房间里的人刚离开了',connFail:t=>`连接失败（${t}）`,
  micOn:'开麦',micOff:'闭麦',micLive:'麦克风开啦，戴耳机效果更好',micNo:'没拿到麦克风权限，请在浏览器设置里允许',micWait:'朋友进来后才能连麦',
- quitQ:'不玩了？',quitS:'这一局会作废。',keepOn:'继续玩',langBtn:'EN'},
+ quitQ:'结束房间？',quitS:'这一局会作废，对方也会看到房间结束了。',endRoom:'结束房间',byeT:'房间结束了',byeS:n=>`${n} 离开了房间。`,keepOn:'继续玩',langBtn:'EN',pickT:'你是房主，选个玩法',pickS:'对手进来后会直接用这个玩法。',pickOk:'就玩这个！',fullT:'房间满啦',fullS:'这个房间已经有两个人在玩了，换一个房间号吧。',sndOn:'🔊 声音',sndOff:'🔇 静音'},
 en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candies, line them up, and call colors to eat your friend’s!',
  nick:'Your name',nickPh:'e.g. Gummy',code:'Room number (same as your friend’s)',newCode:'New',rule:'Pick a game',
  r_one:'One by one',s_one:'Hit the front, eat 1',r_head:'Behead',s_head:'Eat from the front to the match',r_tail:'Cut the tail',s_tail:'Eat from the match to the end',
  d_one:'Only the front counts: call its color and it gets eaten.',d_head:'Find the first candy of that color from the front; it and everything before it gets eaten.',d_tail:'Find the first candy of that color from the front; it and everything after it gets eaten.',
- hostNote:'Whoever enters the room first is the host, and the host’s game choice is used.',startBtn:'Play online!',howT:'How to play · Is it fair?',
+ hostNote:'Whoever enters the room first is the host and picks the game after joining. Two players per room.',startBtn:'Play online!',howT:'How to play · Is it fair?',
  how:'Both players open this site on their own phones and enter the same room number. Each opens a random bag of 15 candies, drags them into order and locks in. Take turns calling a color; candies get eaten according to the game you picked. Lose them all and you’re out. Tap “Mic on” during a game to talk.',
- fair:'Every candy is drawn with the browser’s cryptographic random generator, all six colors equally likely, so nobody picks colors, only the order. Your line never leaves your phone; players only swap a cryptographic fingerprint (SHA-256) at the start. At the end both lines are revealed and every answer is checked automatically, so cheating shows up.',
+ fair:'Every candy is drawn with the browser’s cryptographic random generator, all six colors equally likely and each candy drawn on its own, so a bag may be missing a color or heavy on one. Nobody picks colors, only the order. When your opponent hits, they only learn it was a hit, not how many they ate or how many you have left. Your line never leaves your phone; players only swap a cryptographic fingerprint (SHA-256) at the start. At the end both lines are revealed and every answer is checked automatically, so cheating shows up.',
  logT:'Game log',menu:'Back to menu',left:n=>`<b>${n}</b> left`,front:'"FRONT"',ruleNow:r=>`Game: ${r}`,
  cols:['Red','Yellow','Green','Blue','Brown','Orange'],me:'You',youTag:' (you)',opp:'Opponent',
- call:(w,c,n,t)=>`${w} called ${c}: ${n?`hit! ${t} loses ${n}`:'miss'}`,
- last:(w,c,n)=>`${w} called ${c}, ${n?`<b style="color:var(--acc)">HIT! ${n} eaten</b>`:'miss!'}`,
+ call:(w,c,n,t)=>`${w} called ${c}: ${n>0?`hit! ${t} loses ${n}`:n?'hit!':'miss'}`,
+ last:(w,c,n)=>`${w} called ${c}, ${n>0?`<b style="color:var(--acc)">HIT! ${n} eaten</b>`:n?'<b style="color:var(--acc)">HIT!</b>':'miss!'}`,
  wins:n=>`${n} wins`,winsX:n=>`${n} wins!`,youWin:'You win!',yourTurn:'Your turn: call a color!',
- tap:'Tap the bag to tear it open',arrange:'The colors are random, but the order is yours: drag a candy to move it, or tap one and then another to swap them. #1, closest to you, is the front.',youEdge:'▲ You sit at this end',menuS:'Menu',called:n=>`${n} called`,willEat:n=>`Hit! ${n} into the bin`,safe:'Miss! You’re safe',modeAuto:'Auto bin',modeHand:'Swipe it',swipe:'Swipe to the bin →',fxHit:n=>`Hit! ${n} eaten`,fxOuch:n=>`Ouch! −${n}`,shuffle:'Shuffle',inBag:'In this bag: ',keep:'Lock it in',bagLbl:'15 CANDIES',tear:'Tear open the bag',
+ tap:'Tap the bag to tear it open',arrange:'The colors are random, but the order is yours: drag a candy to move it, or tap one and then another to swap them. #1, closest to you, is the front.',youEdge:'▲ You sit at this end',menuS:'End room',called:n=>`${n} called`,willEat:n=>`Hit! ${n} into the bin`,safe:'Miss! You’re safe',modeAuto:'Auto bin',modeHand:'Swipe it',swipe:'Swipe to the bin →',fxHit:n=>'Hit!',fxOuch:n=>`Ouch! −${n}`,shuffle:'Shuffle',inBag:'In this bag: ',keep:'Lock it in',bagLbl:'15 CANDIES',tear:'Tear open the bag',
  again:'Play again',toMenu:'Menu',
  connecting:'Connecting…',waitOpp:c=>`Room ${c}: waiting for your friend…`,share:'Send your friend the room number, or',invite:'Copy invite link',copied:'Copied. Send it to your friend',
  waitHost:'Waiting for the host to pick a game…',waitBag:'Waiting for your opponent to lock in…',waitAns:'Waiting for the answer…',waitCall:n=>`Waiting for ${n} to call…`,coinYou:'Coin toss: you go first',coinOpp:n=>`Coin toss: ${n} goes first`,
@@ -344,7 +351,7 @@ en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candi
  yourLine:'Your line',lineOf:n=>`${n}’s line`,noRoom:'Couldn’t join the room',later:'Try again in a moment.',needCode:'Enter a room number first',
  noLib:'The online component didn’t load. Check your connection',hostGone:'The other player just left',connFail:t=>`Connection failed (${t})`,
  micOn:'Mic on',micOff:'Mute',micLive:'Mic is live. Headphones work best',micNo:'Microphone access was blocked. Allow it in your browser settings',micWait:'Voice works once your friend joins',
- quitQ:'Quit this game?',quitS:'This game will be abandoned.',keepOn:'Keep playing',langBtn:'中文'}};
+ quitQ:'End the room?',quitS:'This game will be abandoned and your friend will see the room has ended.',endRoom:'End room',byeT:'Room ended',byeS:n=>`${n} left the room.`,keepOn:'Keep playing',langBtn:'中文',pickT:'You’re the host: pick a game',pickS:'Your friend will play by this rule.',pickOk:'Let’s play this!',fullT:'Room is full',fullS:'Two people are already playing in this room. Try another room number.',sndOn:'🔊 Sound',sndOff:'🔇 Muted'}};
 const qs=new URLSearchParams(location.search);
 let LANG=(()=>{const q=qs.get('lang');if(q==='en'||q==='zh')return q;try{const s=localStorage.getItem('mm-lang');if(s==='en'||s==='zh')return s}catch(e){}return /^zh/i.test(navigator.language||'')?'zh':'en'})();
 const T=k=>S[LANG][k];
@@ -379,7 +386,7 @@ function applyLang(){
   document.documentElement.lang=LANG==='zh'?'zh-CN':'en';document.title=T('title');
   document.documentElement.style.setProperty('--front',T('front'));
   document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=T(e.dataset.t)});
-  $('#lang').textContent=T('langBtn');binModeBtn();$('#nick').placeholder=T('nickPh');
+  $('#lang').textContent=T('langBtn');binModeBtn();sndBtns();$('#nick').placeholder=T('nickPh');
   $('#pad').innerHTML=COL.map((c,i)=>`<button data-c="${i}" aria-label="${cname(i)}"><div class="cnd" style="--c:${c}"></div><span>${cname(i)}</span></button>`).join('');
   if(G.view)render();
 }
@@ -438,8 +445,26 @@ function hitFx(v){
   if(v.log.length<fxLen)fxLen=0;
   if(v.log.length===fxLen)return;
   fxLen=v.log.length;const x=v.log[fxLen-1]; // 只为最新一条放特效
-  if(x.target===myNickRef())callout(x); // 对方喊色：提醒是什么颜色
-  else if(x.n){fx(T('fxHit')(x.n),'',[COL[x.c],'#ff4f8b','#4fd6b6','#ffd23a']);bump($('#oppRow'),'shake');bump($('#status'),'flash')}
+  if(x.target===myNickRef()){callout(x);snd(x.n?'ouch':'miss')} // 对方喊色：提醒是什么颜色
+  else if(!x.n)snd('miss');
+  else if(x.n){snd('hit');fx(T('fxHit')(x.n),'',[COL[x.c],'#ff4f8b','#4fd6b6','#ffd23a']);bump($('#status'),'flash')}
+}
+// ———— 音效（可关） ————
+let sndOn=true,AC=null;try{sndOn=localStorage.getItem('mm-snd')!=='off'}catch(e){}
+function sndBtns(){document.querySelectorAll('.sndBtn').forEach(b=>{b.textContent=b.id==='sndH'?(sndOn?'🔊':'🔇'):sndOn?T('sndOn'):T('sndOff');b.title=sndOn?T('sndOn'):T('sndOff');b.setAttribute('aria-pressed',String(sndOn))})}
+document.addEventListener('click',e=>{if(!e.target.closest('.sndBtn'))return;sndOn=!sndOn;try{localStorage.setItem('mm-snd',sndOn?'on':'off')}catch(_){}sndBtns();if(sndOn)snd('call')});
+document.addEventListener('pointerdown',()=>{if(!AC&&sndOn)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(AC&&AC.state==='suspended')AC.resume()},{capture:true});
+function tone(f,t0,d,type,vol,f2){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.18,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
+function snd(k){
+  if(!sndOn)return;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){return}
+  if(k==='call')tone(660,0,.09,'triangle',.15,880);
+  else if(k==='hit'){tone(784,0,.12,'triangle',.18);tone(1047,.09,.12,'triangle',.18);tone(1568,.18,.2,'sine',.14)}
+  else if(k==='miss')tone(330,0,.18,'sine',.14,260);
+  else if(k==='ouch'){tone(520,0,.12,'square',.07,390);tone(390,.12,.22,'square',.07,240)}
+  else if(k==='plop')tone(900,0,.08,'sine',.16,320);
+  else if(k==='tear'){tone(1400,0,.06,'sawtooth',.05,500);tone(1100,.05,.08,'sawtooth',.05,300);tone(700,.14,.12,'triangle',.12,1100)}
+  else if(k==='win')[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.22,'triangle',.16));
+  else if(k==='lose')[392,330,262].forEach((f,i)=>tone(f,i*.16,.26,'sine',.14));
 }
 function callout(x){
   const el=$('#callout');
@@ -478,7 +503,7 @@ function flyAll(){
     const s=$('#myRow').children[i];if(!s)return;const r=s.getBoundingClientRect(),c=s.querySelector('.cnd');if(c)c.style.visibility='hidden';
     const f=document.createElement('div');f.className='cnd flyer';f.style.cssText=`--c:${COL[line[i]]};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(f);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.left=tx+'px';f.style.top=ty+'px';f.style.transform='rotate(560deg) scale(.5)'}));
-    setTimeout(()=>{f.remove();setBin(binCount+1);bump(bin,'gulp');sparkAt(tx+10,ty+10)},620);
+    setTimeout(()=>{f.remove();snd('plop');setBin(binCount+1);bump(bin,'gulp');sparkAt(tx+10,ty+10)},620);
   },k*110));
   setTimeout(()=>{bin.classList.remove('open');$('#mouth').setAttribute('d','M33 63 Q40 73 47 63');setTimeout(()=>$('#mouth').setAttribute('d','M34 64 Q40 70 46 64'),700);
     shownMy=to;eat=null;if(G.view)render()},doom.length*110+760);
@@ -494,9 +519,8 @@ function sparkAt(x,y){for(let i=0;i<8;i++){const p=document.createElement('i'),a
 function render(){
   const v=G.view();if(!v)return;
   $('#myName').textContent=v.myName;$('#oppName').textContent=v.oppName;
-  $('#myLeft').innerHTML=T('left')(left(v.myR));$('#oppLeft').innerHTML=T('left')(left(v.oppR));
+  $('#myLeft').innerHTML=T('left')(left(v.myR));$('#oppLeft').innerHTML='';
   updateBoard(v);
-  $('#oppRow').firstChild.style.width=(left(v.oppR)/L*100)+'%';
   prevR=[v.myR,v.oppR];
   hitFx(v);
   $('#status').textContent=v.status;$('#last').innerHTML=v.last||'';
@@ -512,11 +536,11 @@ function confetti(){
 // ———— 拆袋 + 拖动排阵容 ————
 const BAG=()=>`<svg viewBox="0 0 150 170" width="150" height="170" aria-hidden="true"><g class="body"><path d="M18 40 Q12 150 30 162 L120 162 Q138 150 132 40 Z" fill="#ff4f8b" stroke="#4a2140" stroke-width="4"/><ellipse cx="45" cy="70" rx="10" ry="18" fill="#fff" opacity=".35"/>${[['#ff5a5f',50,98],['#4c8dff',78,110],['#ffd23a',104,94],['#5fd068',62,130],['#ff9a3c',94,132]].map(([c,x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="#4a2140" stroke-width="3"/><circle cx="${x-4}" cy="${y-1}" r="2" fill="#2b1020"/><circle cx="${x+4}" cy="${y-1}" r="2" fill="#2b1020"/>`).join('')}<text x="75" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">${T('bagLbl')}</text></g><g class="top"><path d="M18 40 L132 40 L132 22 L124 30 L116 22 L108 30 L100 22 L92 30 L84 22 L76 30 L68 22 L60 30 L52 22 L44 30 L36 22 L28 30 L18 22 Z" fill="#4fd6b6" stroke="#4a2140" stroke-width="4" stroke-linejoin="round"/></g></svg>`;
 function openBag(title,sub,rule,done){
-  cover(`<div class="arr"><div class="aL"><h2>${title}</h2><p>${sub}</p><p style="color:var(--ink)"><b>${T('ruleNow')(T('r_'+rule))}</b> · ${T('d_'+rule)}</p><button class="bag" id="bag" aria-label="${T('tear')}">${BAG()}</button><p class="disp" style="color:var(--ink)" id="bagTip">${T('tap')}</p><div class="btns" id="bagBtns"></div></div><div class="desk" id="bagDesk" style="visibility:hidden"><div class="board" id="bagRow"></div><div class="youEdge">${T('youEdge')}</div></div></div>`);$('#cardBox').classList.add('arrc');
+  cover(`<div class="arr"><div class="aL"><h2>${title}</h2><p>${sub}</p><p style="color:var(--ink)"><b>${T('ruleNow')(T('r_'+rule))}</b> · ${T('d_'+rule)}</p><button class="bag" id="bag" aria-label="${T('tear')}">${BAG()}</button><p class="disp" style="color:var(--ink)" id="bagTip">${T('tap')}</p><div class="btns" id="bagBtns"></div><button class="endR small">${T('endRoom')}</button></div><div class="desk" id="bagDesk" hidden><div class="board" id="bagRow"></div><div class="youEdge">${T('youEdge')}</div></div></div>`);$('#cardBox').classList.add('arrc');
   $('#bag').onclick=()=>{
     if($('#bag').classList.contains('torn'))return;
-    $('#bag').classList.add('torn');const line=newLine();
-    const r=$('#bagRow');$('#bagDesk').style.visibility='visible';r.innerHTML=rowHTML(line,FULL,true,{drop:true,nofront:true,nums:true});fitDesk(r);
+    $('#bag').classList.add('torn');snd('tear');const line=newLine();
+    const r=$('#bagRow');$('#bagDesk').hidden=false;$('.arr').classList.add('open');r.innerHTML=rowHTML(line,FULL,true,{drop:true,nofront:true,nums:true});fitDesk(r);
     const cnt=COL.map((c,i)=>line.filter(x=>x===i).length);
     $('#bagTip').innerHTML=T('inBag')+COL.map((c,i)=>cnt[i]?`${dot(i)}×${cnt[i]}`:'').filter(Boolean).join('　');
     // 颜色由袋子随机决定；顺序自己拖。按住一颗拖到别的位置，它就插到那里。锁定后才生成指纹。
@@ -562,8 +586,9 @@ function peerRoom(code){
     const attach=c=>{if(call&&call!==c)call.close();call=c;c.on('stream',st=>{au.srcObject=st;au.play().catch(()=>{})});c.on('close',()=>{if(call===c)call=null})};
     const onCall=pr=>pr.on('call',c=>{c.answer(local||undefined);attach(c)});
     const ok=host=>{if(!done){done=true;api.host=host;res(api)}};
-    const wire=c=>{c.on('open',()=>{conn=c;c.send(me);fire()});c.on('data',d=>{if(d&&typeof d==='object'&&!Array.isArray(d)){opp=d;fire()}});c.on('close',()=>{if(conn===c){conn=null;opp=null;fire()}})};
-    const api={host:false,presence(p){me={...me,...p};if(conn&&conn.open)conn.send(me);return Promise.resolve()},
+    let pend=null;
+    const wire=c=>{pend=c;c.on('open',()=>{pend=null;conn=c;c.send(me);fire()});c.on('data',d=>{if(d&&typeof d==='object'&&!Array.isArray(d)){if(d.full===true){api.full=true;fire();return}if(d.bye===true){api.bye=true;opp=null;fire();return}opp=d;fire()}});c.on('close',()=>{if(pend===c)pend=null;if(conn===c){conn=null;opp=null;fire()}})};
+    const api={host:false,full:false,presence(p){me={...me,...p};if(conn&&conn.open)conn.send(me);return Promise.resolve()},
       peers(){return opp?[{sameTab:false,kind:'viewer',presence:opp}]:[]},
       onPeers(f){subs.push(f);return()=>{subs=subs.filter(x=>x!==f)}},
       async mic(on){
@@ -571,11 +596,12 @@ function peerRoom(code){
         if(local)local.getAudioTracks().forEach(t=>t.enabled=on);
         if(on&&conn&&conn.open)attach(peer.call(conn.peer,local));
       },
-      leave(){try{local&&local.getTracks().forEach(t=>t.stop())}catch(e){}try{peer.destroy()}catch(e){}au.srcObject=null;return Promise.resolve()}};
+      leave(){try{conn&&conn.open&&conn.send({bye:true})}catch(e){}try{local&&local.getTracks().forEach(t=>t.stop())}catch(e){}setTimeout(()=>{try{peer.destroy()}catch(e){}},300);au.srcObject=null;return Promise.resolve()}};
     const fail=e=>{if(!done){done=true;rej({msg:e&&e.type==='peer-unavailable'?T('hostGone'):T('connFail')(e&&e.type||'?')})}};
     peer=new Peer(ID);onCall(peer);
     peer.on('open',()=>ok(true));
-    peer.on('connection',c=>{if(conn&&conn.open){c.on('open',()=>c.close());return}wire(c)});
+    // 一个房间只能两个人：第三个人连进来会收到“满了”然后被断开
+    peer.on('connection',c=>{if((conn&&conn.open)||(pend&&pend!==c)){c.on('open',()=>{try{c.send({full:true})}catch(e){}setTimeout(()=>c.close(),400)});return}wire(c)});
     peer.on('error',e=>{
       if(e.type==='unavailable-id'&&!done){
         peer.destroy();peer=new Peer();onCall(peer);
@@ -592,43 +618,45 @@ document.addEventListener('click',e=>{if(e.target.id!=='invite')return;const u=i
 const okS=(s,re,max)=>typeof s==='string'&&s.length<=max&&re.test(s)?s:'';
 function oppPeer(){
   if(!N.room)return null;
-  const ps=N.room.peers().filter(p=>!p.sameTab&&p.kind==='viewer'&&p.presence&&p.presence.v===2);
+  const ps=N.room.peers().filter(p=>!p.sameTab&&p.kind==='viewer'&&p.presence&&p.presence.v===3);
   return ps.find(p=>p.presence.game===N.game)||ps[0]||null;
 }
 // 公开状态：g = 我喊过的颜色序列；a = 我对对方每次喊色的回答（'-' 没有，否则是第一颗同色豆的位置，36 进制）
-function pushP(){if(N.room)N.room.presence({v:2,nick:N.nick,game:N.game,hash:N.hash||'',g:N.g,a:N.a,rule:N.rule,combo:false,host:N.room.host,rev:N.rev||null}).catch(()=>{})}
+function pushP(){if(N.room)N.room.presence({v:3,nick:N.nick,game:N.game,hash:N.hash||'',g:N.g,a:N.a,rule:N.rule,combo:false,host:N.room.host,rev:N.rev||null}).catch(()=>{})}
 const oppNick=op=>okS(String(op.nick||'').replace(/^@+/,''),/^[^<>]*$/,10)||'@opp';
 const myNick=()=>N.nick||'@me';
 function myNickRef(){return myNick()}
 function walk(o){
   // 双方用同样的规则从公开记录推出局面：谁先手、还剩哪一段、轮到谁
-  const op=o.presence,oh=okS(op.hash,/^[0-9a-f]{64}$|^nohash:\d+$/,72),og=okS(op.g,/^[0-5]*$/,800),oa=okS(op.a,/^[-0-9a-e]*$/,800);
+  const op=o.presence,oh=okS(op.hash,/^[0-9a-f]{64}$|^nohash:\d+$/,72),og=okS(op.g,/^[0-5]*$/,800),oa=okS(op.a,/^[-hx]*$/,800);
   const rule=N.rule,oname=oppNick(op);
   const x=parseInt((N.hash||'0').slice(0,2),16)^parseInt((oh||'0').slice(0,2),16);
   let turn=((x&1)===0)===(N.hash<oh)?'me':'op';const starter=turn;
-  let im=0,io=0,mr=FULL,or=FULL,tried=new Set,log=[],need=null,cheat=false,oline=null;
+  let im=0,io=0,mr=FULL,or=FULL,tried=new Set,log=[],need=null,cheat=false,oline=null,odead=false;
   if(op.rev&&typeof op.rev.line==='string'&&/^[0-5]{15}$/.test(op.rev.line))oline=[...op.rev.line].map(Number);
   for(let s=0;s<1600;s++){
-    if(left(mr)<=0||left(or)<=0)break;
+    if(left(mr)<=0||odead)break;
     if(turn==='me'){
       const c=N.g[im];if(c===undefined)break;const a=oa[im];if(a===undefined){need='wait';break}
-      let k=a==='-'?-1:parseInt(a,36);
-      if(k>=0&&(k<or[0]||k>=or[1]||(rule==='one'&&k!==or[0]))){cheat=true;k=-1}
-      if(oline&&findHit(oline,or,+c,rule)!==k)cheat=true;
-      const n=k<0?0:eatenBy(or,k,rule);
-      log.push(logLine(myNick(),+c,n,oname));
-      if(n){or=applyHit(or,k,rule);if(!keepTried(rule))tried.clear()}else tried.add(+c);
+      const hit=a!=='-';
+      if(oline){ // 结束后对方公开了阵容：逐条核对“命中/没有/吃光了”是不是真话
+        const k=findHit(oline,or,+c,rule);if((k>=0)!==hit)cheat=true;
+        if(k>=0){or=applyHit(or,k,rule);if((left(or)<=0)!==(a==='x'))cheat=true}
+      }
+      log.push(logLine(myNick(),+c,hit?-1:0,oname)); // -1 = 命中，但不知道吃了几颗
+      if(hit){if(!keepTried(rule))tried.clear()}else tried.add(+c);
+      if(a==='x')odead=true;
       im++;turn='op';
     }else{
       const c=og[io];if(c===undefined)break;
-      if(N.a[io]===undefined){const k=findHit(N.line,mr,+c,rule);N.a+=k<0?'-':k.toString(36);pushP()}
-      const k=N.a[io]==='-'?-1:parseInt(N.a[io],36),n=k<0?0:eatenBy(mr,k,rule);
+      const k=findHit(N.line,mr,+c,rule),n=k<0?0:eatenBy(mr,k,rule);
+      if(N.a[io]===undefined){N.a+=k<0?'-':left(applyHit(mr,k,rule))<=0?'x':'h';pushP()}
       log.push(logLine(oname,+c,n,myNick()));
       if(n)mr=applyHit(mr,k,rule);
       io++;turn='me';
     }
   }
-  return{turn,mr,or,tried,log,need,cheat,oline,oname,starter,oh,orev:op.rev};
+  return{turn,mr,or,tried,log,need,cheat,oline,oname,starter,oh,orev:op.rev,odead};
 }
 let lastNetLog=0;
 function netView(){
@@ -637,18 +665,18 @@ function netView(){
   if(!o)return{...base,oppName:T('opp'),status:T('waitOpp')(N.code),last:`${T('share')} <button id="invite">${T('invite')}</button>`};
   if(!N.rule)return{...base,oppName:nm(oppNick(o.presence)),status:T('waitHost')};
   if(o.presence.game!==N.game||!o.presence.hash||!N.hash)return{...base,oppName:nm(oppNick(o.presence)),status:T('waitBag')};
-  const w=walk(o),over=left(w.mr)<=0||left(w.or)<=0,on=nm(w.oname);
+  const w=walk(o),over=left(w.mr)<=0||w.odead,on=nm(w.oname);
   if(over&&!N.rev){N.rev={line:N.line.join(''),salt:N.salt};pushP()}
   if(w.log.length>lastNetLog){lastNetLog=w.log.length;N.last=w.log[w.log.length-1]}
   if(over&&!N.endShown&&w.orev){N.endShown=true;setTimeout(()=>netEnd(w),700)}
-  const st=over?(left(w.or)<=0?T('youWin'):T('wins')(on)):w.turn==='me'?(w.need==='wait'?T('waitAns'):T('yourTurn')):T('waitCall')(on);
-  return{...base,oppName:on,myR:w.mr,oppR:w.or,oppLine:over?w.oline:null,myTurn:!over&&w.turn==='me'&&!w.need,tried:w.tried,log:w.log,last:N.last?fmtLast(N.last):(w.starter==='me'?T('coinYou'):T('coinOpp')(esc(on))),status:st};
+  const st=over?(w.odead?T('youWin'):T('wins')(on)):w.turn==='me'?(w.need==='wait'?T('waitAns'):T('yourTurn')):T('waitCall')(on);
+  return{...base,oppName:on,myR:w.mr,oppR:FULL,oppLine:over?w.oline:null,myTurn:!over&&w.turn==='me'&&!w.need,tried:w.tried,log:w.log,last:N.last?fmtLast(N.last):(w.starter==='me'?T('coinYou'):T('coinOpp')(esc(on))),status:st};
 }
 async function netEnd(w){
-  const rev=w.orev,on=esc(nm(w.oname)),win=left(w.or)<=0;let verdict=T('verGone');
+  const rev=w.orev,on=esc(nm(w.oname)),win=w.odead;let verdict=T('verGone');
   if(rev&&typeof rev.salt==='string'&&w.oline){const h=await sha(rev.line+rev.salt);verdict=h===w.oh&&!w.cheat?T('verOk'):T('verBad')}
-  cover(`<h2>${win?T('youWin'):T('winsX')(on)}</h2><p>${esc(verdict)}</p><div class="lbl">${T('yourLine')}</div><div class="row">${rowHTML(N.line,FULL,true,{nofront:true})}</div>${w.oline?`<div class="lbl">${T('lineOf')(on)}</div><div class="row">${rowHTML(w.oline,FULL,true,{nofront:true})}</div>`:''}<div class="btns"><button class="go" id="again">${T('again')}</button><button id="menuB">${T('toMenu')}</button></div>`);
-  if(win)confetti();
+  cover(`<h2>${win?T('youWin'):T('winsX')(on)}</h2><p>${esc(verdict)}</p><div class="lbl">${T('yourLine')}</div><div class="row">${rowHTML(N.line,FULL,true,{nofront:true})}</div>${w.oline?`<div class="lbl">${T('lineOf')(on)}</div><div class="row">${rowHTML(w.oline,FULL,true,{nofront:true})}</div>`:''}<div class="btns"><button class="go" id="again">${T('again')}</button><button id="menuB">${T('endRoom')}</button></div>`);
+  if(win)confetti();snd(win?'win':'lose');
   $('#again').onclick=()=>netNewGame(N.game+1);$('#menuB').onclick=toMenu;
 }
 function netNewGame(game){
@@ -657,17 +685,27 @@ function netNewGame(game){
     N.line=line;N.salt=hex(crypto.getRandomValues(new Uint8Array(16)));N.hash=await sha(line.join('')+N.salt);pushP();cover('');render();
   });
 }
+// 房主进房后选玩法；后进来的人不用选，直接用房主的
+function pickRule(done){
+  cover(`<h2>${T('pickT')}</h2><p>${T('pickS')}</p><div id="ruleSlot"></div><div class="btns"><button class="go" id="ruleOk">${T('pickOk')}</button><button class="endR">${T('endRoom')}</button></div>`);
+  $('#ruleSlot').appendChild($('#ruleBox'));
+  $('#ruleOk').onclick=()=>{homeRule();done()};
+}
+const homeRule=()=>{const b=$('#ruleBox');if(b&&b.parentNode.id!=='ruleHome')$('#ruleHome').appendChild(b)};
 async function startNet(){
   const code=$('#code').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
   if(!code){$('#code').focus();$('#code').placeholder=T('needCode');return}
   keep();
-  Object.assign(N,{code,nick:$('#nick').value.trim().replace(/^@+/,'').slice(0,10),rule:null,game:0,hash:'',line:null,room:null});
+  Object.assign(N,{fullShown:false,oppName:'',code,nick:$('#nick').value.trim().replace(/^@+/,'').slice(0,10),rule:null,game:0,hash:'',line:null,room:null});
   G={mode:'net',view:netView};showGame();render();
   try{N.room=await peerRoom(code)}catch(e){cover(`<h2>${T('noRoom')}</h2><p>${esc(e&&e.msg||'')} ${T('later')}</p><div class="btns"><button class="go" id="menuB">${T('toMenu')}</button></div>`);$('#menuB').onclick=toMenu;return}
   // 房主用自己选的玩法开局；加入的人等房主的玩法到了再拆袋
-  if(N.room.host){N.rule=ruleSel();netNewGame(1)}else pushP();
+  pushP();if(N.room.host)pickRule(()=>{N.rule=ruleSel();keep();netNewGame(1)});
   N.unsub=N.room.onPeers(()=>{
     if(G.mode!=='net')return;
+    if(N.room.bye&&!N.fullShown){N.fullShown=true;const on=N.oppName||T('opp'),r=N.room;N.room=null;try{N.unsub&&N.unsub();r.leave()}catch(e){}homeRule();cover(`<h2>${T('byeT')}</h2><p>${esc(T('byeS')(on))}</p><div class="btns"><button class="go" id="menuB">${T('toMenu')}</button></div>`);$('#menuB').onclick=toMenu;return}
+    {const o=oppPeer();if(o)N.oppName=nm(oppNick(o.presence))}
+    if(N.room.full&&!N.fullShown){N.fullShown=true;const r=N.room;N.room=null;try{N.unsub&&N.unsub();r.leave()}catch(e){}cover(`<h2>${T('fullT')}</h2><p>${T('fullS')}</p><div class="btns"><button class="go" id="menuB">${T('toMenu')}</button></div>`);$('#menuB').onclick=toMenu;return}
     if(!N.room.host&&!N.rule){const o=oppPeer();if(o&&o.presence.host===true&&RULES.includes(o.presence.rule)){N.rule=o.presence.rule;netNewGame(1)}}
     render();
   });
@@ -679,17 +717,18 @@ $('#mic').onclick=async()=>{
   try{await N.room.mic(!micOn);micOn=!micOn;$('#last').textContent=micOn?T('micLive'):''}catch(e){$('#last').textContent=T('micNo')}
   micBtn();
 };
-function netGuess(c){const v=netView();if(!v.myTurn)return;N.g+=String(c);pushP();render()}
+function netGuess(c){const v=netView();if(!v.myTurn)return;snd('call');N.g+=String(c);pushP();render()}
 
 // ———— 通用 ————
 function showGame(){document.body.classList.add('playing');$('#menu').hidden=true;$('#game').hidden=false;$('#log').innerHTML='';micOn=false;micBtn()}
 function toMenu(){
-  cover('');if(N.room){try{N.unsub&&N.unsub();N.room.leave()}catch(e){}N.room=null}
+  homeRule();cover('');if(N.room){try{N.unsub&&N.unsub();N.room.leave()}catch(e){}N.room=null}
   G={};resetBoard();document.body.classList.remove('playing');$('#game').hidden=true;$('#menu').hidden=false;
 }
 $('#start').onclick=startNet;
+document.addEventListener('click',e=>{if(e.target.closest('.endR'))toMenu()});
 $('#pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;netGuess(+b.dataset.c)});
-$('#quit').onclick=()=>{if(G.mode&&!G.over){cover(`<h2>${T('quitQ')}</h2><p>${T('quitS')}</p><div class="btns"><button class="go" id="y">${T('toMenu')}</button><button id="n">${T('keepOn')}</button></div>`);$('#y').onclick=toMenu;$('#n').onclick=()=>cover('')}else toMenu()};
+$('#quit').onclick=()=>{if(G.mode&&!G.over){cover(`<h2>${T('quitQ')}</h2><p>${T('quitS')}</p><div class="btns"><button class="go" id="y">${T('endRoom')}</button><button id="n">${T('keepOn')}</button></div>`);$('#y').onclick=toMenu;$('#n').onclick=()=>cover('')}else toMenu()};
 applyLang();
 }
 </script>
