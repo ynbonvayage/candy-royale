@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>糖果大逃杀</title>
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" id="favi">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffe1ee">
 <meta name="description" content="糖果大逃杀 Candy Royale：两人联机猜色对战小游戏。随机拆一袋15颗彩豆，自己拖动排好队，轮流喊颜色吃掉对方的豆子。三种规则，中英双语，可连麦。">
@@ -74,6 +74,7 @@ html[lang=en] .rcard b{font-family:"Fredoka",sans-serif;font-weight:700;font-siz
 .note{font-size:13px;color:var(--soft);margin:10px 2px 0}
 /* 记忆辅助开关：关掉后不显示战报，也不把喊过的颜色变灰，全凭自己记 */
 .memo{display:flex;align-items:center;gap:12px;margin:16px auto 0;cursor:pointer;text-align:left;max-width:440px}
+#menu .memo{margin:16px 2px 0;max-width:none}
 .memo input{position:absolute;opacity:0;pointer-events:none}
 .memo .sw{flex:none;width:52px;height:30px;border-radius:99px;border:3px solid var(--line);background:var(--felt);position:relative;transition:background .2s}
 .memo .sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--line);transition:left .2s}
@@ -640,7 +641,7 @@ function render(){
   prevR=[v.myR,v.oppR];
   hitFx(v);
   $('#status').textContent=v.status;$('#last').innerHTML=v.last||'';
-  micBtn();
+  micBtn();FAV.turn=!!v.myTurn;
   $('#ruleTag').textContent=v.rule?T('ruleNow')(T('r_'+v.rule))+' · '+T('d_'+v.rule):'';
   document.querySelectorAll('#pad button').forEach(b=>{const i=+b.dataset.c;b.disabled=!v.myTurn;b.classList.toggle('tried',v.tried.has(i))});
   $('#log').innerHTML=v.log.map(x=>`<li class="${x.n?'hit':''}">${fmtLog(x)}</li>`).reverse().join('');
@@ -892,6 +893,28 @@ $('#start').onclick=startNet;
 document.addEventListener('click',e=>{if(e.target.closest('.endR'))toMenu()});
 $('#pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;netGuess(+b.dataset.c)});
 $('#quit').onclick=()=>{if(G.mode&&!G.over){cover(`<h2>${T('quitQ')}</h2><p>${T('quitS')}</p><div class="btns"><button class="go" id="y">${T('endRoom')}</button><button id="n">${T('keepOn')}</button></div>`);$('#y').onclick=toMenu;$('#n').onclick=()=>cover('')}else toMenu()};
+// ———— 会动的标签页图标：mascot 蹦蹦跳、眨眼；轮到你时加个小红点，标题也提醒 ————
+const FAV={turn:false};
+{const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d'),link=$('#favi');
+ const P=d=>new Path2D(d),armL=P('M18 70 Q4 62 8 50'),armR=P('M102 66 Q118 52 110 40'),mouth=P('M52 78 Q60 87 68 78');
+ let f=0,blink=0,lastTitle='';
+ const draw=()=>{
+  f++;const t=f/6,hop=Math.abs(Math.sin(t))*9,sq=1+Math.cos(t*2)*.04;if(blink>0)blink--;else if(Math.random()<.03)blink=2;
+  g.clearRect(0,0,64,64);g.save();g.scale(64/120,64/120);g.translate(60,108-hop);g.scale(1/sq,sq);g.translate(-60,-108);
+  g.lineCap='round';g.strokeStyle='#4a2140';g.lineWidth=7;
+  const wave=Math.sin(t*2)*4;g.save();g.translate(0,wave);g.stroke(armL);g.restore();g.save();g.translate(0,-wave);g.stroke(armR);g.restore();
+  g.beginPath();g.arc(60,64,44,0,7);g.fillStyle='#ff4f8b';g.fill();g.lineWidth=5;g.stroke();
+  g.save();g.translate(44,44);g.rotate(-.44);g.beginPath();g.ellipse(0,0,12,7,0,0,7);g.fillStyle='rgba(255,255,255,.75)';g.fill();g.restore();
+  g.fillStyle='#ffb3cf';g.beginPath();g.ellipse(34,76,8,5,0,0,7);g.ellipse(86,76,8,5,0,0,7);g.fill();
+  g.fillStyle='#2b1020';
+  if(blink){g.fillRect(41,62,12,4);g.fillRect(67,62,12,4)}
+  else{g.beginPath();g.ellipse(47,63,6,8,0,0,7);g.ellipse(73,63,6,8,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(49,59,2.4,0,7);g.arc(75,59,2.4,0,7);g.fill()}
+  g.strokeStyle='#2b1020';g.lineWidth=4.5;g.stroke(mouth);g.restore();
+  if(FAV.turn&&f%8<6){g.beginPath();g.arc(52,12,11,0,7);g.fillStyle='#ff2d55';g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke()}
+  try{link.href=cv.toDataURL('image/png')}catch(e){}
+  const want=FAV.turn&&document.hidden?(LANG==='zh'?'🍬 轮到你啦！':'🍬 Your turn!'):T('title');if(want!==lastTitle){document.title=want;lastTitle=want}
+ };
+ setInterval(draw,140);draw();}
 applyLang();
 }
 </script>
