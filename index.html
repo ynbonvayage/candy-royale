@@ -334,9 +334,8 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
       <label class="rcard"><input type="radio" name="rule" value="one"><span class="mini" data-k="one"></span><b data-t="r_one"></b><small data-t="s_one"></small></label>
       <label class="rcard"><input type="radio" name="rule" value="tail"><span class="mini" data-k="tail"></span><b data-t="r_tail"></b><small data-t="s_tail"></small></label>
     </div>
-    <label class="memo"><input type="checkbox" id="memoP"><span class="sw"></span><span><b data-t="memoT"></b><small data-t="memoS"></small></span></label>
-    </div></div>
     <label class="memo"><input type="checkbox" id="memo"><span class="sw"></span><span><b data-t="memoT"></b><small data-t="memoS"></small></span></label>
+    </div></div>
     <p class="note" data-t="hostNote"></p>
     <button class="go" id="start" data-t="startBtn"></button>
   </div>
@@ -404,7 +403,7 @@ zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'拆一袋糖�
  nick:'你的昵称',nickPh:'比如 小糖',code:'房间号（和朋友填一样的）',newCode:'换一个',rule:'选个玩法',
  r_one:'逐颗吃',s_one:'喊中排头，吃掉 1 颗',r_head:'斩首',s_head:'排头吃到猜中的那颗',r_tail:'断尾',s_tail:'猜中的那颗吃到队尾',
  d_one:'只看排头：喊中排头的颜色，吃掉排头这一颗。',d_head:'从排头找第一颗这个颜色，排头到它全部吃掉。',d_tail:'从排头找第一颗这个颜色，它和后面到队尾全部吃掉。',
- hostNote:'先进房间的人是房主，按房主的玩法和记忆辅助来；加入别人的房间时，你这里的设置不生效。一个房间只能两个人。',startBtn:'开始联机！',howT:'怎么玩？公平吗？',
+ hostNote:'先进房间的人是房主，进房后由房主设置玩法和记忆辅助；加入别人的房间就按房主的规则玩。一个房间只能两个人。',startBtn:'开始联机！',howT:'怎么玩？公平吗？',
  how:'两人各用自己的手机打开这个网址，填同一个房间号。每人随机拆一袋 15 颗糖豆，拖动排好顺序后锁定。然后轮流喊一个颜色，按玩法吃掉对方的豆子，谁先被吃光谁输。对局里可以点“开麦”直接语音。',
  fair:'每颗糖豆都用浏览器的加密随机数抽取，六种颜色概率一样，每颗各抽各的，所以不一定六种都有，也可能某种特别多。颜色不能挑，只能排顺序。喊色的人永远不会知道有没有喊中、吃了几颗；只有被吃的人自己知道，对局结束才公开。你的阵容只存在你自己的手机上；开局双方只交换一个加密指纹（SHA-256），结束后自动公开阵容、核对每一次回答，谁作弊会直接显示出来。',
  logT:'战报',menu:'回到菜单',left:n=>`剩 <b>${n}</b> 颗`,front:'"排头"',ruleNow:r=>`玩法：${r}`,
@@ -426,7 +425,7 @@ en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candi
  nick:'Your name',nickPh:'e.g. Gummy',code:'Room number (same as your friend’s)',newCode:'New',rule:'Pick a game',
  r_one:'One by one',s_one:'Hit the front, eat 1',r_head:'Behead',s_head:'Eat from the front to the match',r_tail:'Cut the tail',s_tail:'Eat from the match to the end',
  d_one:'Only the front counts: call its color and it gets eaten.',d_head:'Find the first candy of that color from the front; it and everything before it gets eaten.',d_tail:'Find the first candy of that color from the front; it and everything after it gets eaten.',
- hostNote:'Whoever enters the room first is the host, and the host’s game and memory helper are used. If you join someone else’s room, your setting here doesn’t apply. Two players per room.',startBtn:'Play online!',howT:'How to play · Is it fair?',
+ hostNote:'Whoever enters the room first is the host and sets the game and memory helper after joining; if you join someone else’s room, you play by the host’s rules. Two players per room.',startBtn:'Play online!',howT:'How to play · Is it fair?',
  how:'Both players open this site on their own phones and enter the same room number. Each opens a random bag of 15 candies, drags them into order and locks in. Take turns calling a color; candies get eaten according to the game you picked. Lose them all and you’re out. Tap “Mic on” during a game to talk.',
  fair:'Every candy is drawn with the browser’s cryptographic random generator, all six colors equally likely and each candy drawn on its own, so a bag may be missing a color or heavy on one. Nobody picks colors, only the order. Whoever calls a color is never told whether it hit or how many were eaten; only the player who got eaten knows, until everything is revealed at the end. Your line never leaves your phone; players only swap a cryptographic fingerprint (SHA-256) at the start. At the end both lines are revealed and every answer is checked automatically, so cheating shows up.',
  logT:'Game log',menu:'Back to menu',left:n=>`<b>${n}</b> left`,front:'"FRONT"',ruleNow:r=>`Game: ${r}`,
@@ -495,9 +494,7 @@ const ruleSel=()=>(document.querySelector('input[name=rule]:checked')||{}).value
 $('#nick').value=store.nick||'';$('#code').value=store.code||String(1000+rnd(9000));
 $('#memo').checked=store.memo!==false;
 const memoApply=on=>document.body.classList.toggle('nomemo',on===false);
-$('#memoP').checked=$('#memo').checked;
-$('#memo').onchange=()=>{$('#memoP').checked=$('#memo').checked;keep()};
-$('#memoP').onchange=()=>{$('#memo').checked=$('#memoP').checked;keep()};
+$('#memo').onchange=()=>keep();
 (document.querySelector(`input[name=rule][value=${store.v===2&&RULES.includes(store.rule)?store.rule:'head'}]`)).checked=true;
 const keep=()=>{store={v:2,memo:$('#memo').checked,rule:ruleSel(),nick:$('#nick').value.trim(),code:$('#code').value.trim()};save()};
 for(const el of document.querySelectorAll('#nick,#code,input[name=rule]'))el.addEventListener('change',keep);
@@ -711,7 +708,7 @@ function openBag(title,sub,rule,done){
 
 // ———— 联机：PeerJS 点对点直连 ————
 // 先到的人用房间号开房（房主，定玩法），后到的人连过去；数据只在两台设备之间走。每人只发送自己的公开状态。
-const PFX='tangguo-dts-v1-',VER=9; // 每次发布都 +1：用来提示双方版本不同、以及自动刷新旧页面
+const PFX='tangguo-dts-v1-',VER=10; // 每次发布都 +1：用来提示双方版本不同、以及自动刷新旧页面
 function peerRoom(code){
   return new Promise((res,rej)=>{
     if(typeof Peer!=='function')return rej({msg:T('noLib')});
@@ -750,10 +747,7 @@ function peerRoom(code){
   });
 }
 const N={};
-{const q=qs.get('room');if(q){const c=q.replace(/[^a-z0-9]/gi,'').slice(0,12);$('#code').value=c;keep();
-  // 点邀请链接进来 = 加入别人的房间：记忆辅助不能自己选，跟房主
-  const lock=on=>{$('#memo').disabled=on;$('#memo').closest('.memo').classList.toggle('locked',on)};lock(true);
-  $('#code').addEventListener('input',()=>lock($('#code').value.trim().toLowerCase()===c.toLowerCase()))}}
+{const q=qs.get('room');if(q){$('#code').value=q.replace(/[^a-z0-9]/gi,'').slice(0,12);keep()}}
 const inviteURL=()=>location.origin+location.pathname+'?room='+encodeURIComponent(N.code)+'&lang='+LANG;
 // 复制邀请链接：就在当前页面确认，不弹新窗口
 document.addEventListener('click',e=>{if(e.target.id!=='invite')return;const b=e.target,u=inviteURL(),m=$('#invMsg');
@@ -866,7 +860,7 @@ async function startNet(){
       if(o&&o.presence.host===true){
         const hr=o.presence.rule,hg=Number.isInteger(o.presence.game)?o.presence.game:1;
         if(N.rule&&hr==null){N.rule=null;N.line=null;N.hash='';N.g='';N.a='';pushP();cover('')} // 房主回去改玩法了
-        else if(RULES.includes(hr)&&(!N.rule||(hg>N.game&&!N.endShown))){N.rule=hr;N.memo=o.presence.memo!==false;$('#memo').checked=N.memo;$('#memoP').checked=N.memo;netNewGame(Math.max(1,hg))}
+        else if(RULES.includes(hr)&&(!N.rule||(hg>N.game&&!N.endShown))){N.rule=hr;N.memo=o.presence.memo!==false;netNewGame(Math.max(1,hg))}
       }}
     render();
   });
