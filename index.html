@@ -526,13 +526,15 @@ function tone(f,t0,d,type,vol,f2){const o=AC.createOscillator(),g=AC.createGain(
 let bgmT=null,bgmStep=0,bgmNext=0;
 const BGM=[72,76,79,76,81,79,76,74, 72,74,76,79,76,74,72,0, 74,77,81,77,79,76,72,76, 74,72,67,72,74,76,72,0];
 const BASS=[48,0,55,0,57,0,52,0];
-function bgmWanted(){const pl=document.body.classList.contains('playing');return sndOn&&!document.hidden&&(!pl||!$('#waitScr').hidden||!$('#cover').hidden)}
+function bgmWanted(){return sndOn&&!document.hidden}
+// 全程有音乐；对局中小声一点，开麦聊天时再小一点
+function bgmVol(){const inGame=document.body.classList.contains('playing')&&$('#waitScr').hidden&&$('#cover').hidden;return (inGame?.7:1)*(typeof mic!=='undefined'&&mic==='on'?.45:1)}
 function bgmTick(){
   if(!AC||!bgmWanted()){bgmNext=0;return}
   const now=AC.currentTime;if(bgmNext<now)bgmNext=now+.05;
   while(bgmNext<now+.3){const t0=bgmNext-now,n=BGM[bgmStep%BGM.length],b=BASS[bgmStep%BASS.length];
-    if(n){const f=440*Math.pow(2,(n-69)/12);tone(f,t0,.35,'triangle',.045);tone(f*2,t0,.18,'sine',.012)}
-    if(b&&bgmStep%2===0)tone(440*Math.pow(2,(b-69)/12),t0,.3,'sine',.035);
+    const vv=bgmVol();if(n){const f=440*Math.pow(2,(n-69)/12);tone(f,t0,.35,'triangle',.045*vv);tone(f*2,t0,.18,'sine',.012*vv)}
+    if(b&&bgmStep%2===0)tone(440*Math.pow(2,(b-69)/12),t0,.3,'sine',.035*vv);
     bgmStep++;bgmNext+=.22}
 }
 function bgmStart(){if(!bgmT)bgmT=setInterval(bgmTick,100)}
