@@ -61,6 +61,16 @@ html[lang=en] .rcard b{font-family:"Fredoka",sans-serif;font-weight:700;font-siz
 .mini i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--line)}
 .mini i.x{opacity:.25;border-style:dashed}
 .note{font-size:13px;color:var(--soft);margin:10px 2px 0}
+/* 记忆辅助开关：关掉后不显示战报，也不把喊过的颜色变灰，全凭自己记 */
+.memo{display:flex;align-items:center;gap:12px;margin:16px 2px 0;cursor:pointer}
+.memo input{position:absolute;opacity:0;pointer-events:none}
+.memo .sw{flex:none;width:52px;height:30px;border-radius:99px;border:3px solid var(--line);background:var(--felt);position:relative;transition:background .2s}
+.memo .sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--line);transition:left .2s}
+.memo input:checked+.sw{background:var(--mint)}.memo input:checked+.sw::after{left:22px}
+.memo input:focus-visible+.sw{outline:3px solid var(--mint);outline-offset:3px}
+.memo b{display:block;font-size:16px}.memo small{display:block;font-size:13px;color:var(--soft);line-height:1.35}
+.nomemo #game .logT,.nomemo #game #log{display:none}
+.nomemo .pad button.tried .cnd{filter:none}.nomemo .pad button.tried span{text-decoration:none;color:inherit}
 #start{width:100%;margin-top:18px;min-height:64px;font-size:28px}
 details{margin-top:16px;background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:4px 18px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
@@ -260,6 +270,7 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
       <label class="rcard"><input type="radio" name="rule" value="one"><span class="mini" data-k="one"></span><b data-t="r_one"></b><small data-t="s_one"></small></label>
       <label class="rcard"><input type="radio" name="rule" value="tail"><span class="mini" data-k="tail"></span><b data-t="r_tail"></b><small data-t="s_tail"></small></label>
     </div></div></div>
+    <label class="memo"><input type="checkbox" id="memo"><span class="sw"></span><span><b data-t="memoT"></b><small data-t="memoS"></small></span></label>
     <p class="note" data-t="hostNote"></p>
     <button class="go" id="start" data-t="startBtn"></button>
   </div>
@@ -332,7 +343,7 @@ zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'拆一袋糖�
  yourLine:'你的阵容',lineOf:n=>`${n} 的阵容`,noRoom:'进不了房间',later:'稍后再试。',needCode:'先填房间号',
  noLib:'联机组件没加载出来，检查一下网络',hostGone:'房间里的人刚离开了',connFail:t=>`连接失败（${t}）`,
  micReq:'🎙️ 申请开麦',micAsking:'等对方同意开麦…',micCancel:'取消申请',micHang:'挂断语音',micAskT:n=>`${n} 想和你开麦聊天`,micYes:'同意',micNoBtn:'先不了',micDenied:'对方暂时不想开麦',micEnded:'语音已挂断',micLive:'语音连上啦，双方都开麦了，戴耳机效果更好',micNo:'没拿到麦克风权限，请在浏览器设置里允许',micWait:'朋友进来后才能连麦',
- quitQ:'结束房间？',quitS:'这一局会作废，对方也会看到房间结束了。',endRoom:'结束房间',byeT:'房间结束了',byeS:n=>`${n} 离开了房间。`,keepOn:'继续玩',langBtn:'EN',pickT:'你是房主，选个玩法',pickS:'对手进来后会直接用这个玩法。',pickOk:'就玩这个！',fullT:'房间满啦',fullS:'这个房间已经有两个人在玩了，换一个房间号吧。',sndOn:'🔊 声音',sndOff:'🔇 静音'},
+ quitQ:'结束房间？',quitS:'这一局会作废，对方也会看到房间结束了。',endRoom:'结束房间',byeT:'房间结束了',byeS:n=>`${n} 离开了房间。`,keepOn:'继续玩',langBtn:'EN',memoT:'记忆辅助',memoS:'开：显示战报，喊过的颜色会变灰。关：全凭自己记！',pickT:'你是房主，选个玩法',pickS:'对手进来后会直接用这个玩法。',pickOk:'就玩这个！',fullT:'房间满啦',fullS:'这个房间已经有两个人在玩了，换一个房间号吧。',sndOn:'🔊 声音',sndOff:'🔇 静音'},
 en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candies, line them up, and call colors to eat your friend’s!',
  nick:'Your name',nickPh:'e.g. Gummy',code:'Room number (same as your friend’s)',newCode:'New',rule:'Pick a game',
  r_one:'One by one',s_one:'Hit the front, eat 1',r_head:'Behead',s_head:'Eat from the front to the match',r_tail:'Cut the tail',s_tail:'Eat from the match to the end',
@@ -354,7 +365,7 @@ en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candi
  yourLine:'Your line',lineOf:n=>`${n}’s line`,noRoom:'Couldn’t join the room',later:'Try again in a moment.',needCode:'Enter a room number first',
  noLib:'The online component didn’t load. Check your connection',hostGone:'The other player just left',connFail:t=>`Connection failed (${t})`,
  micReq:'🎙️ Ask to talk',micAsking:'Waiting for your friend to agree…',micCancel:'Cancel request',micHang:'Hang up',micAskT:n=>`${n} wants to voice chat`,micYes:'Sure',micNoBtn:'Not now',micDenied:'Your friend doesn’t want to talk right now',micEnded:'Voice chat ended',micLive:'Voice is on for both of you. Headphones work best',micNo:'Microphone access was blocked. Allow it in your browser settings',micWait:'Voice works once your friend joins',
- quitQ:'End the room?',quitS:'This game will be abandoned and your friend will see the room has ended.',endRoom:'End room',byeT:'Room ended',byeS:n=>`${n} left the room.`,keepOn:'Keep playing',langBtn:'中文',pickT:'You’re the host: pick a game',pickS:'Your friend will play by this rule.',pickOk:'Let’s play this!',fullT:'Room is full',fullS:'Two people are already playing in this room. Try another room number.',sndOn:'🔊 Sound',sndOff:'🔇 Muted'}};
+ quitQ:'End the room?',quitS:'This game will be abandoned and your friend will see the room has ended.',endRoom:'End room',byeT:'Room ended',byeS:n=>`${n} left the room.`,keepOn:'Keep playing',langBtn:'中文',memoT:'Memory helper',memoS:'On: show the game log and grey out colors you’ve called. Off: it’s all in your head!',pickT:'You’re the host: pick a game',pickS:'Your friend will play by this rule.',pickOk:'Let’s play this!',fullT:'Room is full',fullS:'Two people are already playing in this room. Try another room number.',sndOn:'🔊 Sound',sndOff:'🔇 Muted'}};
 const qs=new URLSearchParams(location.search);
 let LANG=(()=>{const q=qs.get('lang');if(q==='en'||q==='zh')return q;try{const s=localStorage.getItem('mm-lang');if(s==='en'||s==='zh')return s}catch(e){}return /^zh/i.test(navigator.language||'')?'zh':'en'})();
 const T=k=>S[LANG][k];
@@ -404,8 +415,11 @@ let store={};try{store=JSON.parse(localStorage.getItem('mm-opts'))||{}}catch(e){
 const save=()=>{try{localStorage.setItem('mm-opts',JSON.stringify(store))}catch(e){}};
 const ruleSel=()=>(document.querySelector('input[name=rule]:checked')||{}).value||'head';
 $('#nick').value=store.nick||'';$('#code').value=store.code||String(1000+rnd(9000));
+$('#memo').checked=store.memo!==false;
+const memoApply=()=>document.body.classList.toggle('nomemo',!$('#memo').checked);memoApply();
+$('#memo').onchange=()=>{memoApply();keep()};
 (document.querySelector(`input[name=rule][value=${store.v===2&&RULES.includes(store.rule)?store.rule:'head'}]`)).checked=true;
-const keep=()=>{store={v:2,rule:ruleSel(),nick:$('#nick').value.trim(),code:$('#code').value.trim()};save()};
+const keep=()=>{store={v:2,memo:$('#memo').checked,rule:ruleSel(),nick:$('#nick').value.trim(),code:$('#code').value.trim()};save()};
 for(const el of document.querySelectorAll('#nick,#code,input[name=rule]'))el.addEventListener('change',keep);
 $('#newCode').onclick=()=>{$('#code').value=String(1000+rnd(9000));keep()};
 
