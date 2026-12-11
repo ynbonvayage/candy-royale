@@ -47,7 +47,8 @@ h1 span{color:var(--acc)}
 #tools button.off .ic{position:relative}
 #tools button.off .ic::after{content:'';position:absolute;left:-2px;top:50%;width:22px;height:2.5px;background:var(--line);transform:rotate(-45deg);border-radius:2px}
 header{padding-right:170px}
-@media(max-width:420px){h1{font-size:24px;text-shadow:2px 2px 0 var(--panel),3px 3px 0 var(--line)}header{margin-top:52px;padding-right:0}}
+
+@media(max-width:420px){h1{font-size:24px;text-shadow:2px 2px 0 var(--panel),3px 3px 0 var(--line)}header{margin-top:40px;padding-right:0}}
 .card,.box,.table{background:var(--panel);border:3px solid var(--line);border-radius:28px;box-shadow:0 7px 0 var(--line)}
 .box{padding:18px clamp(14px,3vw,24px)}
 .field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
@@ -284,6 +285,21 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
  .row{padding:8px 4px 22px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 手机：工具条小一号，并在每个界面顶部留出一条位置，内容不会被挡住 */
+@media(max-width:600px){
+ #tools{top:6px;right:6px;padding:2px;border-width:2.5px;box-shadow:0 3px 0 var(--line)}
+ #tools button{height:30px;min-width:30px}
+ #tools #bgmF,#tools #sndF{padding:0 8px 0 6px;font-size:14px}
+ #tools .tl{font-size:12px}#tools .lang{font-size:13px;padding:0 8px}
+ #cover{padding-top:48px}
+ #waitScr{padding-top:44px}
+ body.playing .wrap{padding-top:46px}
+ #game .table{height:calc(100dvh - 56px)}
+ #game{--slot:clamp(16px,calc((100dvh - 286px)/15 - 4px),46px)}
+ .card.arrc{max-height:calc(100dvh - 60px)}
+ .arr{--slot:clamp(14px,calc((100dvh - 150px)/15 - 5px),34px)}
+ #micAsk{top:48px}
+}
 </style>
 </head>
 <body>
@@ -695,7 +711,7 @@ function openBag(title,sub,rule,done){
 
 // ———— 联机：PeerJS 点对点直连 ————
 // 先到的人用房间号开房（房主，定玩法），后到的人连过去；数据只在两台设备之间走。每人只发送自己的公开状态。
-const PFX='tangguo-dts-v1-',VER=7; // 每次发布都 +1：用来提示双方版本不同、以及自动刷新旧页面
+const PFX='tangguo-dts-v1-',VER=8; // 每次发布都 +1：用来提示双方版本不同、以及自动刷新旧页面
 function peerRoom(code){
   return new Promise((res,rej)=>{
     if(typeof Peer!=='function')return rej({msg:T('noLib')});
