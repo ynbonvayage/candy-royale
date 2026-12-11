@@ -1,22 +1,22 @@
-# 🍬 Candy Royale / 糖果大逃杀
+# 🍬 Candy Royale
 
-**Play now / 在线玩 → https://ynbonvayage.github.io/candy-royale/**
+**Play now → https://ynbonvayage.github.io/candy-royale/**
 
 > **In one line:** Each player tears open a random bag of candies, secretly lines them up, and takes turns calling colors to eat the other's candies. Lose them all and you're out!
 
-<p align="center"><img src="docs/1-start.jpg" width="640" alt="Start screen in Chinese and English"></p>
+<p align="center"><img src="docs/en-1-start.jpg" width="640" alt="Start screen"></p>
 
-Two players, two phones, one room. It runs in the browser, with nothing to download and no sign-up. Chinese and English.
+Two players, two phones, one room. It runs in the browser, with nothing to download and no sign-up.
 
 ## How to play
 
 **1. Create or join a room.** One player taps **🍬 Create a room** and becomes the host. The friend enters the 6-character code, or just opens the invite link.
 
-<p align="center"><img src="docs/2-invite.jpg" width="560" alt="Invite page with the room code"></p>
+<p align="center"><img src="docs/en-2-invite.jpg" width="560" alt="Invite page with the room code"></p>
 
 **2. The host sets the rules.** Only the host picks the game and the memory helper. The friend waits and plays by them.
 
-<p align="center"><img src="docs/3-rules.jpg" width="560" alt="Host picks the rules while the friend waits"></p>
+<p align="center"><img src="docs/en-3-rules.jpg" width="560" alt="Host picks the rules while the friend waits"></p>
 
 | Game | Rule |
 |---|---|
@@ -26,15 +26,15 @@ Two players, two phones, one room. It runs in the browser, with nothing to downl
 
 **3. Open your bag and line up.** You get 15 random candies in 6 colors, and a bag may be missing some colors. Drag candies, or tap two to swap them. #1, closest to you, is the front. Then lock in.
 
-<p align="center"><img src="docs/4-bag.jpg" width="560" alt="Opening the bag and arranging candies"></p>
+<p align="center"><img src="docs/en-4-bag.jpg" width="560" alt="Opening the bag and arranging candies"></p>
 
 **4. Take turns calling colors.** The twist: **the caller is never told whether it hit.** Only the player who got eaten sees it, with candies flying into the trash can. With the memory helper on, each color shows how many times you've called it.
 
-<p align="center"><img src="docs/5-game.jpg" width="560" alt="In game: the eaten player sees the hit, the caller doesn't"></p>
+<p align="center"><img src="docs/en-5-game.jpg" width="560" alt="In game: the eaten player sees the hit, the caller doesn't"></p>
 
 **5. Last one with candies wins.** Both lines are revealed, and every answer is checked against the fingerprints swapped at the start.
 
-<p align="center"><img src="docs/6-end.jpg" width="560" alt="End screen with both lines revealed and verified"></p>
+<p align="center"><img src="docs/en-6-end.jpg" width="560" alt="End screen with both lines revealed and verified"></p>
 
 <details>
 <summary><b>Features</b></summary>
@@ -43,7 +43,8 @@ Two players, two phones, one room. It runs in the browser, with nothing to downl
 - **Peer-to-peer** (WebRTC): game data goes straight between the two devices. Two players per room. A third person gets "Room is full".
 - **Drop-proof:** If you refresh, lose your connection or background your phone, you're taken back into the same game. Only the original friend can retake the seat. If someone closes the page, the other player is told. After 20 seconds the room opens up again.
 - **Voice chat:** Either player can ask, and once the other agrees, both mics go live. Your mic switches off automatically if your friend leaves.
-- Music and sound effects each have their own toggle. Language switches instantly, even mid-game.
+- **Two languages:** English and Chinese, switchable at any time, even mid-game.
+- Music and sound effects each have their own toggle.
 
 </details>
 
@@ -57,21 +58,25 @@ A single static `index.html` (HTML + CSS + vanilla JS, no build step), hosted on
 ---
 
 <details>
-<summary><b>中文说明（点击展开）</b></summary>
+<summary><b>🍬 糖果大逃杀 · 中文说明（点击展开）</b></summary>
+
+**在线玩 → https://ynbonvayage.github.io/candy-royale/**
 
 > **一句话介绍**：两个人各拆一袋随机彩豆，偷偷排好队，轮流喊颜色去吃对方的豆子，谁的豆子先被吃光谁就输！
 
-两个人、两台手机、一个房间。打开网页就能玩，不用下载，也不用注册。支持中英双语。
+<p align="center"><img src="docs/zh-1-start.jpg" width="640" alt="开始界面"></p>
+
+两个人、两台手机、一个房间。打开网页就能玩，不用下载，也不用注册。
 
 ### 怎么玩
 
 **1. 开房或加入。** 一个人点 **🍬 开新房间**，成为房主。朋友输入 6 位房间号，或者直接点开邀请链接。
 
-<p align="center"><img src="docs/2-invite.jpg" width="560" alt="邀请页"></p>
+<p align="center"><img src="docs/zh-2-invite.jpg" width="560" alt="邀请页"></p>
 
 **2. 房主定规则。** 只有房主能选玩法和记忆辅助，朋友等着，按房主的规则玩。
 
-<p align="center"><img src="docs/3-rules.jpg" width="560" alt="房主选规则"></p>
+<p align="center"><img src="docs/zh-3-rules.jpg" width="560" alt="房主选规则，朋友等待"></p>
 
 | 玩法 | 规则 |
 |---|---|
@@ -81,22 +86,23 @@ A single static `index.html` (HTML + CSS + vanilla JS, no build step), hosted on
 
 **3. 拆袋排队。** 每人随机拿到 15 颗、6 种颜色的豆子，不一定六种都有。拖动或点两颗交换来排顺序，离你最近的第 1 颗是排头。排好后锁定。
 
-<p align="center"><img src="docs/4-bag.jpg" width="560" alt="拆袋排阵容"></p>
+<p align="center"><img src="docs/zh-4-bag.jpg" width="560" alt="拆袋排阵容"></p>
 
 **4. 轮流喊颜色。** 小心机：**喊的人永远不知道有没有喊中**，只有被吃的人自己看得到，豆子会飞进垃圾桶。打开记忆辅助时，每个颜色旁边会标出你喊过几次。
 
-<p align="center"><img src="docs/5-game.jpg" width="560" alt="对局中"></p>
+<p align="center"><img src="docs/zh-5-game.jpg" width="560" alt="对局中：被吃的一方看得到，喊的一方看不到"></p>
 
 **5. 豆子留到最后的人赢。** 结束后公开双方阵容，并用开局交换的指纹核对每一次回答。
 
-<p align="center"><img src="docs/6-end.jpg" width="560" alt="结算"></p>
+<p align="center"><img src="docs/zh-6-end.jpg" width="560" alt="结算：公开阵容并核对"></p>
 
 ### 特色
 - **公平**：每颗豆子都用浏览器的加密随机数抽取。开局时双方只交换阵容的加密指纹（SHA-256），结束后自动公开阵容、核对每次回答，谁耍赖会直接显示出来。有没有命中的信息从来不经过网络。
 - **点对点联机**（WebRTC）：对局数据只在两台设备之间传。一个房间只能两个人，第三个人会看到"房间满啦"。
 - **掉线自动回来**：中途刷新页面、网络断了或手机切到后台，回来后会自动接着这一局。只有原来的朋友能回到座位。如果有人关掉页面，对方会收到提示，20 秒后房间重新开放。
 - **开麦聊天**：任意一方申请，对方同意后双方同时开麦。朋友离开时麦克风会自动关掉。
-- 音乐和音效可以分别开关。语言随时切换，对局中切也会立刻生效。
+- **中英双语**：随时切换，对局中切也会立刻生效。
+- 音乐和音效可以分别开关。
 
 ### 技术
 单个静态 `index.html`（HTML + CSS + 原生 JS，无需构建），托管在 GitHub Pages。联机用 PeerJS 做 WebRTC 信令，音效和音乐由 Web Audio API 实时合成。
