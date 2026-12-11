@@ -226,7 +226,7 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
 @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 #micAsk{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:12px 18px;box-shadow:0 6px 0 var(--line);text-align:center;animation:callin .4s cubic-bezier(.3,1.7,.5,1);max-width:calc(100vw - 24px)}
 #micAsk[hidden]{display:none}#micAsk p{margin:0 0 8px;font-size:17px}#micAsk .btns{justify-content:center}
-.endR.small{min-height:32px;font-size:13px;padding:0 12px;box-shadow:0 2px 0 var(--line)}
+#bagBack{min-height:32px;font-size:13px;padding:0 12px;box-shadow:0 2px 0 var(--line)}
 .arr:not(.open){grid-template-columns:minmax(0,1fr);justify-items:center}
 .arr:not(.open) .aL{max-width:420px}
 /* 命中特效 */
@@ -377,7 +377,7 @@ zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'拆一袋糖�
  yourLine:'你的阵容',lineOf:n=>`${n} 的阵容`,noRoom:'进不了房间',later:'稍后再试。',needCode:'先填房间号',
  noLib:'联机组件没加载出来，检查一下网络',hostGone:'房间里的人刚离开了',connFail:t=>`连接失败（${t}）`,
  micReq:'🎙️ 申请开麦',micAsking:'等对方同意开麦…',micCancel:'取消申请',micHang:'挂断语音',micAskT:n=>`${n} 想和你开麦聊天`,micYes:'同意',micNoBtn:'先不了',micDenied:'对方暂时不想开麦',micEnded:'语音已挂断',micLive:'语音连上啦，双方都开麦了，戴耳机效果更好',micNo:'没拿到麦克风权限，请在浏览器设置里允许',micWait:'朋友进来后才能连麦',
- quitQ:'结束房间？',quitS:'这一局会作废，对方也会看到房间结束了。',endRoom:'结束房间',byeT:'房间结束了',byeS:n=>`${n} 离开了房间。`,keepOn:'继续玩',langBtn:'EN',wOppT:'等朋友进来',wOppS:'把这个房间号告诉朋友，或者直接发邀请链接',wHostT:'等房主选玩法',wHostS:n=>`${n} 正在挑今天怎么玩`,wBagT:n=>`${n} 正在排阵容`,wBagS:'偷偷摸摸地排糖豆，马上就好',wConnT:'正在进房间',wConnS:'找找你的朋友在哪里',memoT:'记忆辅助',memoS:'开：显示战报，喊过的颜色会变灰。关：全凭自己记！',pickT:'你是房主，选个玩法',pickS:'对手进来后会直接用这个玩法。',pickOk:'就玩这个！',fullT:'房间满啦',fullS:'这个房间已经有两个人在玩了，换一个房间号吧。',sndOn:'🔊 声音',sndOff:'🔇 静音'},
+ quitQ:'结束房间？',quitS:'这一局会作废，对方也会看到房间结束了。',endRoom:'结束房间',byeT:'房间结束了',byeS:n=>`${n} 离开了房间。`,keepOn:'继续玩',langBtn:'EN',byeHost:'房间还开着，可以等新朋友进来。',keepWait:'继续等朋友',backRule:'← 返回改玩法',backSet:'← 返回设置',wOppT:'等朋友进来',wOppS:'把这个房间号告诉朋友，或者直接发邀请链接',wHostT:'等房主选玩法',wHostS:n=>`${n} 正在挑今天怎么玩`,wBagT:n=>`${n} 正在排阵容`,wBagS:'偷偷摸摸地排糖豆，马上就好',wConnT:'正在进房间',wConnS:'找找你的朋友在哪里',memoT:'记忆辅助',memoS:'开：显示战报，喊过的颜色会变灰。关：全凭自己记！',pickT:'你是房主，选个玩法',pickS:'对手进来后会直接用这个玩法。',pickOk:'就玩这个！',fullT:'房间满啦',fullS:'这个房间已经有两个人在玩了，换一个房间号吧。',sndOn:'🔊 声音',sndOff:'🔇 静音'},
 en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candies, line them up, and call colors to eat your friend’s!',
  nick:'Your name',nickPh:'e.g. Gummy',code:'Room number (same as your friend’s)',newCode:'New',rule:'Pick a game',
  r_one:'One by one',s_one:'Hit the front, eat 1',r_head:'Behead',s_head:'Eat from the front to the match',r_tail:'Cut the tail',s_tail:'Eat from the match to the end',
@@ -399,7 +399,7 @@ en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candi
  yourLine:'Your line',lineOf:n=>`${n}’s line`,noRoom:'Couldn’t join the room',later:'Try again in a moment.',needCode:'Enter a room number first',
  noLib:'The online component didn’t load. Check your connection',hostGone:'The other player just left',connFail:t=>`Connection failed (${t})`,
  micReq:'🎙️ Ask to talk',micAsking:'Waiting for your friend to agree…',micCancel:'Cancel request',micHang:'Hang up',micAskT:n=>`${n} wants to voice chat`,micYes:'Sure',micNoBtn:'Not now',micDenied:'Your friend doesn’t want to talk right now',micEnded:'Voice chat ended',micLive:'Voice is on for both of you. Headphones work best',micNo:'Microphone access was blocked. Allow it in your browser settings',micWait:'Voice works once your friend joins',
- quitQ:'End the room?',quitS:'This game will be abandoned and your friend will see the room has ended.',endRoom:'End room',byeT:'Room ended',byeS:n=>`${n} left the room.`,keepOn:'Keep playing',langBtn:'中文',wOppT:'Waiting for your friend',wOppS:'Send them this room number, or just share the invite link',wHostT:'Waiting for the host',wHostS:n=>`${n} is picking today’s game`,wBagT:n=>`${n} is lining up candies`,wBagS:'Sneakily arranging… almost done',wConnT:'Joining the room',wConnS:'Looking for your friend',memoT:'Memory helper',memoS:'On: show the game log and grey out colors you’ve called. Off: it’s all in your head!',pickT:'You’re the host: pick a game',pickS:'Your friend will play by this rule.',pickOk:'Let’s play this!',fullT:'Room is full',fullS:'Two people are already playing in this room. Try another room number.',sndOn:'🔊 Sound',sndOff:'🔇 Muted'}};
+ quitQ:'End the room?',quitS:'This game will be abandoned and your friend will see the room has ended.',endRoom:'End room',byeT:'Room ended',byeS:n=>`${n} left the room.`,keepOn:'Keep playing',langBtn:'中文',byeHost:'The room is still open, so someone new can join.',keepWait:'Keep waiting',backRule:'← Change game',backSet:'← Back to settings',wOppT:'Waiting for your friend',wOppS:'Send them this room number, or just share the invite link',wHostT:'Waiting for the host',wHostS:n=>`${n} is picking today’s game`,wBagT:n=>`${n} is lining up candies`,wBagS:'Sneakily arranging… almost done',wConnT:'Joining the room',wConnS:'Looking for your friend',memoT:'Memory helper',memoS:'On: show the game log and grey out colors you’ve called. Off: it’s all in your head!',pickT:'You’re the host: pick a game',pickS:'Your friend will play by this rule.',pickOk:'Let’s play this!',fullT:'Room is full',fullS:'Two people are already playing in this room. Try another room number.',sndOn:'🔊 Sound',sndOff:'🔇 Muted'}};
 const qs=new URLSearchParams(location.search);
 let LANG=(()=>{const q=qs.get('lang');if(q==='en'||q==='zh')return q;try{const s=localStorage.getItem('mm-lang');if(s==='en'||s==='zh')return s}catch(e){}return /^zh/i.test(navigator.language||'')?'zh':'en'})();
 const T=k=>S[LANG][k];
@@ -602,7 +602,7 @@ function confetti(){
 // ———— 拆袋 + 拖动排阵容 ————
 const BAG=()=>`<svg viewBox="0 0 150 170" width="150" height="170" aria-hidden="true"><g class="body"><path d="M18 40 Q12 150 30 162 L120 162 Q138 150 132 40 Z" fill="#ff4f8b" stroke="#4a2140" stroke-width="4"/><ellipse cx="45" cy="70" rx="10" ry="18" fill="#fff" opacity=".35"/>${[['#ff5a5f',50,98],['#4c8dff',78,110],['#ffd23a',104,94],['#5fd068',62,130],['#ff9a3c',94,132]].map(([c,x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="#4a2140" stroke-width="3"/><circle cx="${x-4}" cy="${y-1}" r="2" fill="#2b1020"/><circle cx="${x+4}" cy="${y-1}" r="2" fill="#2b1020"/>`).join('')}<text x="75" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">${T('bagLbl')}</text></g><g class="top"><path d="M18 40 L132 40 L132 22 L124 30 L116 22 L108 30 L100 22 L92 30 L84 22 L76 30 L68 22 L60 30 L52 22 L44 30 L36 22 L28 30 L18 22 Z" fill="#4fd6b6" stroke="#4a2140" stroke-width="4" stroke-linejoin="round"/></g></svg>`;
 function openBag(title,sub,rule,done){
-  cover(`<div class="arr"><div class="aL"><h2>${title}</h2><p>${sub}</p><p style="color:var(--ink)"><b>${T('ruleNow')(T('r_'+rule))}</b> · ${T('d_'+rule)}</p><button class="bag" id="bag" aria-label="${T('tear')}">${BAG()}</button><p class="disp" style="color:var(--ink)" id="bagTip">${T('tap')}</p><div class="btns" id="bagBtns"></div><button class="endR small">${T('endRoom')}</button></div><div class="desk" id="bagDesk" hidden><div class="board" id="bagRow"></div><div class="youEdge">${T('youEdge')}</div></div></div>`);$('#cardBox').classList.add('arrc');
+  cover(`<div class="arr"><div class="aL"><h2>${title}</h2><p>${sub}</p><p style="color:var(--ink)"><b>${T('ruleNow')(T('r_'+rule))}</b> · ${T('d_'+rule)}</p><button class="bag" id="bag" aria-label="${T('tear')}">${BAG()}</button><p class="disp" style="color:var(--ink)" id="bagTip">${T('tap')}</p><div class="btns" id="bagBtns"></div><button class="small" id="bagBack"></button></div><div class="desk" id="bagDesk" hidden><div class="board" id="bagRow"></div><div class="youEdge">${T('youEdge')}</div></div></div>`);$('#cardBox').classList.add('arrc');
   $('#bag').onclick=()=>{
     if($('#bag').classList.contains('torn'))return;
     $('#bag').classList.add('torn');snd('tear');const line=newLine();
@@ -752,10 +752,15 @@ function netNewGame(game){
   openBag(T('roomBag')(esc(N.code)),T('roomBagS'),N.rule,async line=>{
     N.line=line;N.salt=hex(crypto.getRandomValues(new Uint8Array(16)));N.hash=await sha(line.join('')+N.salt);pushP();cover('');render();
   });
+  const bb=$('#bagBack');
+  if(N.room&&N.room.host){bb.textContent=T('backRule');bb.onclick=()=>{ // 房主回去改玩法：先告诉对方玩法作废
+    N.rule=null;N.line=null;N.hash='';N.g='';N.a='';pushP();render();
+    pickRule(()=>{N.rule=ruleSel();keep();netNewGame(N.game+1)})}}
+  else{bb.textContent=T('backSet');bb.onclick=toMenu}
 }
 // 房主进房后选玩法；后进来的人不用选，直接用房主的
 function pickRule(done){
-  cover(`<h2>${T('pickT')}</h2><p>${T('pickS')}</p><div id="ruleSlot"></div><div class="btns"><button class="go" id="ruleOk">${T('pickOk')}</button><button class="endR">${T('endRoom')}</button></div>`);
+  cover(`<h2>${T('pickT')}</h2><p>${T('pickS')}</p><div id="ruleSlot"></div><div class="btns"><button class="go" id="ruleOk">${T('pickOk')}</button><button class="endR">${T('backSet')}</button></div>`);
   $('#ruleSlot').appendChild($('#ruleBox'));
   $('#ruleOk').onclick=()=>{homeRule();done()};
 }
@@ -771,10 +776,18 @@ async function startNet(){
   pushP();render();if(N.room.host)pickRule(()=>{N.rule=ruleSel();keep();netNewGame(1)});
   N.unsub=N.room.onPeers(()=>{
     if(G.mode!=='net')return;
+    if(N.room.bye&&N.room.host){N.room.bye=false; // 房主：房间还在，可以继续等新朋友
+      const on=N.oppName||T('opp');homeRule();cover(`<h2>${esc(T('byeS')(on))}</h2><p>${T('byeHost')}</p><div class="btns"><button class="go" id="keepW">${T('keepWait')}</button><button class="endR">${T('endRoom')}</button></div>`);
+      $('#keepW').onclick=()=>{cover('');if(N.rule)netNewGame(N.game+1);else pickRule(()=>{N.rule=ruleSel();keep();netNewGame(N.game+1)})};return}
     if(N.room.bye&&!N.fullShown){N.fullShown=true;const on=N.oppName||T('opp'),r=N.room;N.room=null;try{N.unsub&&N.unsub();r.leave()}catch(e){}homeRule();cover(`<h2>${T('byeT')}</h2><p>${esc(T('byeS')(on))}</p><div class="btns"><button class="go" id="menuB">${T('toMenu')}</button></div>`);$('#menuB').onclick=toMenu;return}
     {const o=oppPeer();if(o)N.oppName=nm(oppNick(o.presence))}
     if(N.room.full&&!N.fullShown){N.fullShown=true;const r=N.room;N.room=null;try{N.unsub&&N.unsub();r.leave()}catch(e){}cover(`<h2>${T('fullT')}</h2><p>${T('fullS')}</p><div class="btns"><button class="go" id="menuB">${T('toMenu')}</button></div>`);$('#menuB').onclick=toMenu;return}
-    if(!N.room.host&&!N.rule){const o=oppPeer();if(o&&o.presence.host===true&&RULES.includes(o.presence.rule)){N.rule=o.presence.rule;netNewGame(1)}}
+    if(!N.room.host){const o=oppPeer();
+      if(o&&o.presence.host===true){
+        const hr=o.presence.rule,hg=Number.isInteger(o.presence.game)?o.presence.game:1;
+        if(N.rule&&hr==null){N.rule=null;N.line=null;N.hash='';N.g='';N.a='';pushP();cover('')} // 房主回去改玩法了
+        else if(!N.rule&&RULES.includes(hr)){N.rule=hr;netNewGame(Math.max(1,hg))}
+      }}
     render();
   });
 }
