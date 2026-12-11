@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糖果大逃杀</title>
+<meta name="claude:search" content="糖果大逃杀：两人轮流猜对方排头糖豆颜色的心理博弈小游戏。每人随机拆一袋15颗六色彩豆排成一队，猜中对方排头的颜色就吃掉它，谁的豆子先被吃光谁输。可以和电脑对战、同一部手机两人轮流玩，或开房间联机，联机用加密指纹保证双方阵容公平。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 小卖部桌上的对赌游戏：轻松、紧张、一点点坏笑
+   IDEA: 两排挡板后面的糖豆队伍，中间是喊颜色的按钮
+   PICTURE: 上面一排背面朝上的神秘豆，下面一排你自己的彩豆，排头发光
+   COLOUR and TYPE: 柠檬黄底、可可棕字、樱桃红强调；夜里是可可色桌面；ZCOOL 快乐体做标题
+   LAYOUT: 对手队列 / 喊色区 / 我的队列 纵向叠放，战报在下，窄屏同样纵向 */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1d130f);--ink:light-dark(#2b1a12,#fff1dc);--panel:light-dark(#fffaf0,#2b1d17);--line:light-dark(#2b1a12,#5a4034);--acc:#e8364f;--soft:light-dark(#7a5a46,#c9ab93);--felt:light-dark(#fff3d6,#33231b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.disp,h1,h2,h3{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400}
+.wrap{max-width:980px;margin:auto;padding:16px max(4vw,14px) 40px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:12px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0}
+h1 span{color:var(--acc)}
+.sub{color:var(--soft);font-size:14px;flex:1 1 260px}
+.box{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:0 5px 0 var(--line)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}
+.mode{text-align:left;display:grid;gap:4px;padding:16px 18px;min-height:110px;border-radius:20px}
+.mode b{font-family:"ZCOOL KuaiLe",sans-serif;font-weight:400;font-size:24px}
+.mode span{font-size:14px;color:var(--soft)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:15px}
+.opts label{display:flex;gap:6px;align-items:center;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+input[type=text],select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);width:9em}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--line);transition:transform .08s}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.go{background:var(--acc);color:#fff;font-family:"ZCOOL KuaiLe",sans-serif;font-size:22px;padding:0 26px}
+#menu{display:flex;flex-direction:column}#menu .modes{order:2;grid-template-columns:minmax(0,1fr)}
+#menu .mode{background:var(--acc);color:#fff;text-align:center;justify-items:center}#menu .mode span{color:#ffe3e8}
+.fair{font-size:13px;color:var(--soft);margin:12px 0 0}
+/* 桌面 */
+.table{background:var(--felt);border:2px solid var(--line);border-radius:24px;padding:16px clamp(10px,3vw,22px);display:grid;gap:14px;box-shadow:0 6px 0 var(--line)}
+.side{display:grid;gap:6px}
+.who{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.who h3{margin:0;font-size:22px}
+.who .n{font-size:14px;color:var(--soft);white-space:nowrap}
+.who .n b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(2px,.8vw,7px);padding:10px clamp(6px,1.5vw,12px) 22px;border-radius:16px;background:light-dark(#f3e3bf,#241812);position:relative}
+.slot{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.cnd{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 7%,var(--c) 24%,color-mix(in srgb,var(--c),#000 38%) 100%);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.cnd.hid{--c:#b9a38f;background:radial-gradient(circle at 32% 28%,#fff 0 6%,#cdb8a4 22%,#6e5646 100%);display:grid;place-items:center;color:#fff;font:700 clamp(9px,1.8vw,15px)/1 sans-serif}
+.crumb{width:40%;height:40%;border-radius:50%;border:2px dashed var(--soft);opacity:.5}
+.slot.front .cnd{outline:3px solid var(--acc);outline-offset:2px;animation:bob 1.2s ease-in-out infinite}
+.slot.front::after{content:var(--front);position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:11px;color:var(--acc);white-space:nowrap;margin-top:3px}
+.bag+p+#bagRow .slot,#bagRow .slot{cursor:pointer}
+#bagRow .slot.sel .cnd{outline:3px dashed var(--acc);outline-offset:2px;transform:translateY(-6px)}
+.meter{height:14px;border-radius:9px;background:light-dark(#f3e3bf,#241812);border:2px solid var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:var(--acc);transition:width .5s}
+.slot.just .crumb{animation:pop .6s}
+.drop .cnd{animation:fall .45s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes pop{0%{transform:scale(2.4);opacity:1;border-color:var(--acc)}100%{transform:scale(1)}}
+@keyframes fall{from{transform:translateY(-120px) rotate(-90deg);opacity:0}}
+.mid{display:grid;gap:10px;justify-items:center;text-align:center;padding:4px 0}
+#status{font-family:"ZCOOL KuaiLe",sans-serif;font-size:clamp(20px,3.6vw,28px);line-height:1.2;min-height:1.2em}
+#last{font-size:15px;color:var(--soft);min-height:1.5em}
+.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1.6vw,14px);width:min(100%,560px)}
+.pad button{aspect-ratio:1;min-height:44px;padding:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 6%,var(--c) 24%,color-mix(in srgb,var(--c),#000 35%) 100%);color:#fff;font-family:"ZCOOL KuaiLe",sans-serif;font-size:clamp(16px,3.4vw,24px);text-shadow:0 1px 2px rgba(0,0,0,.6);position:relative}
+.pad button.tried::after{content:"";position:absolute;inset:18%;border-radius:50%;background:linear-gradient(45deg,transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#fff 46% 54%,transparent 54%);opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:14px}
+#log{list-style:none;padding:0;margin:8px 0 0;font-size:14px;display:grid;gap:3px;max-height:220px;overflow:auto}
+#log .hit{color:var(--acc);font-weight:700}
+.dot{display:inline-block;width:.9em;height:.9em;border-radius:50%;vertical-align:-.1em;background:var(--c);box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}
+/* 遮罩 */
+#cover{position:fixed;inset:0;background:color-mix(in srgb,var(--bg),transparent 6%);display:grid;place-items:center;padding:16px;z-index:5;overflow:auto}
+#cover[hidden]{display:none}
+.card{background:var(--panel);border:3px solid var(--line);border-radius:24px;padding:22px clamp(16px,4vw,30px);text-align:center;box-shadow:0 10px 0 var(--line);width:min(100%,620px);display:grid;gap:12px;justify-items:center}
+.card h2{font-size:clamp(26px,5vw,36px);margin:0;line-height:1.1}
+.card p{margin:0;color:var(--soft)}
+.card .row{width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.bag{width:150px;height:170px;cursor:pointer;background:none;border:0;box-shadow:none;padding:0}
+.bag .top{transition:transform .5s,opacity .5s;transform-origin:20% 100%}
+.bag.torn .top{transform:translate(30px,-50px) rotate(25deg);opacity:0}
+.bag:hover:not(.torn) .body{transform:rotate(-2deg);transform-origin:50% 100%}
+.lang{position:absolute;top:14px;right:max(4vw,14px);min-height:40px;font-size:15px;padding:0 12px}
+header{position:relative;padding-right:90px}
+html[lang=en] .pad button{font-size:clamp(11px,2.4vw,17px)}
+.lbl{font-size:13px;color:var(--soft);width:100%;text-align:left}
+@media(max-width:600px){.row{padding:8px 4px 20px}.slot.front::after{font-size:10px}.mode{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 data-t="h1"></h1>
+  <div class="sub" data-t="sub"></div>
+  <button class="lang" id="lang" aria-label="Switch language / 切换语言"></button>
+</header>
+
+<section id="menu">
+  <div class="modes">
+    <button class="mode" data-mode="net"><b data-t="mNet"></b><span data-t="mNetS"></span></button>
+  </div>
+  <div class="box">
+    <div class="opts">
+      <label><span data-t="rule"></span> <select id="optRule" style="width:auto"><option value="one" data-t="r_one"></option><option value="head" data-t="r_head"></option><option value="tail" data-t="r_tail"></option></select></label>
+    </div>
+    <p class="fair" id="ruleDesc" style="margin:2px 0 6px"></p>
+    <div class="opts">
+      <label><input type="checkbox" id="optCombo"> <span data-t="combo"></span></label>
+      <label><input type="checkbox" id="optHint" checked> <span data-t="hint"></span></label>
+    </div>
+    <div class="opts" id="netOpts" style="margin-top:6px">
+      <label><span data-t="nick"></span> <input type="text" id="nick" maxlength="10"></label>
+      <label><span data-t="code"></span> <input type="text" id="code" maxlength="12" inputmode="numeric" placeholder="8848"></label>
+      <button id="newCode" data-t="newCode"></button>
+    </div>
+  </div>
+  <div style="order:3">
+    <p class="fair" data-t="fair"></p>
+    <p class="fair" data-t="netNote"></p>
+  </div>
+</section>
+
+<section id="game" hidden>
+  <div class="table">
+    <div class="side">
+      <div class="who"><h3 id="oppName"></h3><span class="n" id="oppLeft"></span></div>
+      <div class="meter" id="oppRow"><i></i></div>
+    </div>
+    <div class="mid">
+      <div id="status">…</div>
+      <div class="pad" id="pad"></div>
+      <div id="last"></div>
+      <div class="fair" id="ruleTag" style="margin:0"></div>
+    </div>
+    <div class="side">
+      <div class="who"><h3 id="myName"></h3><span class="n" id="myLeft"></span></div>
+      <div class="row" id="myRow"></div>
+    </div>
+  </div>
+  <div class="bar">
+    <h3 style="margin:0;font-size:22px" data-t="logT"></h3>
+    <div class="btns"><button id="mic" hidden></button><button id="quit" data-t="menu"></button></div>
+  </div>
+  <ul id="log"></ul>
+</section>
+</div>
+<audio id="rau" autoplay playsinline></audio>
+<div id="cover" hidden><div class="card" id="cardBox"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+<script>
+{
+// ———— 文案 / Strings ————
+const S={
+zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'每人随机拆一袋 15 颗彩豆，自己排好队。轮流喊颜色，喊中就吃掉对方的豆子。谁的豆子先被吃光谁输。',
+ mAi:'和电脑对战',mAiS:'马上开一局，电脑会记住自己猜错过的颜色',mLocal:'同屏双人',mLocalS:'一部手机轮流传，每次交接都会先挡住屏幕',mNet:'开始联机',mNetS:'填好昵称和房间号，点这里开房或进房。两人各用自己的手机。',
+ rule:'规则',r_one:'逐颗吃（基础版）',r_head:'斩首：排头吃到猜中那颗',r_tail:'断尾：猜中那颗到排尾全吃',
+ d_one:'只看排头：喊中排头的颜色，吃掉排头这一颗。一局 5–10 分钟，稳扎稳打。',
+ d_head:'从排头往后找第一颗这个颜色，排头到它之间全部吃掉。没有这个颜色就一颗不掉。一局 1–2 分钟。',
+ d_tail:'从排头往后找第一颗这个颜色，它和它后面到排尾全部吃掉，只剩它前面的。猜中靠前的颜色可以一发团灭。',
+ combo:'连击：猜中可以接着猜',hint:'记忆辅助：划掉已确定不对的颜色',cpu:'电脑',smart:'会记仇',easy:'糊涂蛋',nick:'昵称',nickPh:'比如 小糖',code:'房间号',newCode:'随机房号',
+ fair:'公平怎么保证：每颗豆子都用浏览器的加密随机数单独抽取，六种颜色概率完全相同，颜色不能挑，只能自己排顺序。联机时，双方锁定阵容后先交换加密指纹（SHA-256），对局结束自动公开阵容并逐条核对每次回答，谁动过手脚会直接显示出来。',
+ netNote:'联机是两台设备点对点直连，还可以直接连麦语音：各自打开这个网址，填同一个房间号就行，不用注册。规则以先进房间的人为准。你的豆子只存在你自己的手机上，对方看不到。',
+ logT:'战报',menu:'回到菜单',left:n=>`剩 <b>${n}</b> 颗`,front:'"排头"',ruleNow:r=>`本局规则：${r}`,
+ cols:['红','黄','绿','蓝','棕','橙'],me:'我',cpuN:'电脑',p1:'玩家 1',p2:'玩家 2',you:'你',youTag:'（你）',opp:'对手',
+ call:(w,c,n,t)=>`${w} 喊 ${c}：${n?`命中！${t} 被吃掉 ${n} 颗`:'没有'}`,
+ last:(w,c,n)=>`${w} 喊了 ${c}，${n?`<b style="color:var(--acc)">命中！吃掉 ${n} 颗</b>`:'对方说：没有'}`,
+ wins:n=>`${n} 赢了`,winsX:n=>`${n} 赢了！`,youWin:'你赢了！',cpuWin:'电脑赢了',yourTurn:'轮到你喊颜色',turnOf:n=>`轮到 ${n} 喊颜色`,cpuThink:'电脑在想……',
+ coin:'掷硬币',first:n=>`${n} 先喊`,youFirst:'你先喊',start:'开始',hitN:n=>`命中！吃掉 ${n} 颗`,miss:'没有',pass:n=>`请把手机交给 ${n}`,iAm:n=>`我是 ${n}`,
+ bagT:'拆开你的糖果袋',bagS:'拆开看看这袋里有哪些颜色，再排好你的队伍。电脑也拆了一袋，你看不到。',bagOf:n=>`${n} 拆袋`,away:n=>`${n} 请把脸转过去！`,handTo:n=>`交给 ${n}`,noPeek:n=>`${n} 请别看屏幕`,
+ tap:'点袋子撕开',arrange:'颜色是随机的，顺序你来排：点两颗豆子交换位置，最左边是排头。锁定后就不能改了。',shuffle:'随机打乱',inBag:'这袋里：',keep:'锁定阵容',bagLbl:'彩豆 15 颗',tear:'撕开糖果袋',
+ summary:(n,w)=>`${n} 次喊色后，${w} 的豆子被吃光了。双方阵容如下：`,again:'再来一局',toMenu:'回菜单',
+ connecting:'正在连接房间……',waitOpp:c=>`房间 ${c}：等对手进来……`,share:'把房间号告诉朋友，或者',invite:'复制邀请链接',copied:'已复制，发给朋友吧',
+ waitHost:'等房主定规则……',waitBag:'等对手排阵容……',waitAns:'等对手回答……',waitCall:n=>`等 ${n} 喊……`,coinYou:'掷硬币：你先喊',coinOpp:n=>`掷硬币：${n} 先喊`,
+ roomBag:c=>`房间 ${c}：拆袋`,roomBagS:'对手只会看到你阵容的加密指纹，看不到颜色。',
+ verOk:'✓ 已核对：对手公开的阵容与开局指纹一致，每次回答都属实',verBad:'✗ 核对失败：对手的阵容或回答对不上，可能动过手脚',verGone:'对手已离开，无法核对阵容',
+ yourLine:'你的阵容',lineOf:n=>`${n} 的阵容`,noRoom:'进不了房间',later:'稍后再试。',needCode:'先填房间号',
+ noLib:'联机组件没加载出来，检查一下网络',hostGone:'房间里的人刚离开了',connFail:t=>`连接失败（${t}）`,
+ micOn:'开麦',micOff:'闭麦',micLive:'麦克风已开，戴耳机效果更好',micNo:'没拿到麦克风权限，请在浏览器设置里允许',micWait:'对手进来后才能连麦',quitQ:'不玩了？',quitS:'这一局会作废。',keepOn:'继续玩',langBtn:'EN'},
+en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Each player tears open a random bag of 15 candies and arranges them in a line. Take turns calling a color; guess right and your opponent’s candies get eaten. Lose all 15 and you’re out.',
+ mAi:'Play the computer',mAiS:'Start right away. The computer remembers which colors it already missed.',mLocal:'Pass and play',mLocalS:'Two players, one phone. The screen is covered at every handover.',mNet:'Play online',mNetS:'Fill in your name and a room number below, then tap here. Each player on their own phone.',
+ rule:'Rules',r_one:'One at a time (classic)',r_head:'Behead: front up to the match',r_tail:'Cut the tail: match to the end',
+ d_one:'Only the front counts: call the front candy’s color and it gets eaten. Games take 5–10 minutes.',
+ d_head:'Find the first candy of that color from the front; it and everything in front of it gets eaten. No such color, nothing happens. Games take 1–2 minutes.',
+ d_tail:'Find the first candy of that color from the front; it and everything behind it gets eaten, leaving only what’s in front. One lucky call can wipe out a whole line.',
+ combo:'Streaks: keep guessing after a hit',hint:'Memory aid: cross out colors already ruled out',cpu:'Computer',smart:'Sharp',easy:'Scatterbrain',nick:'Name',nickPh:'e.g. Gummy',code:'Room',newCode:'Random room',
+ fair:'How it stays fair: every candy is drawn separately with the browser’s cryptographic random generator, all six colors equally likely, so nobody picks their colors, only the order. Online, once both lines are locked, players swap a cryptographic fingerprint (SHA-256). When the game ends, both lines are revealed and every answer is checked automatically, so any cheating shows up.',
+ netNote:'Online play connects the two devices directly, with built-in voice chat: both open this site and enter the same room number. No sign-up. Whoever enters the room first sets the rules. Your candies stay on your own phone; your opponent can’t see them.',
+ logT:'Game log',menu:'Back to menu',left:n=>`<b>${n}</b> left`,front:'"FRONT"',ruleNow:r=>`Rules: ${r}`,
+ cols:['Red','Yellow','Green','Blue','Brown','Orange'],me:'You',cpuN:'Computer',p1:'Player 1',p2:'Player 2',you:'You',youTag:' (you)',opp:'Opponent',
+ call:(w,c,n,t)=>`${w} called ${c}: ${n?`hit! ${t} loses ${n}`:'miss'}`,
+ last:(w,c,n)=>`${w} called ${c} — ${n?`<b style="color:var(--acc)">HIT! ${n} eaten</b>`:'miss'}`,
+ wins:n=>`${n} wins`,winsX:n=>`${n} wins!`,youWin:'You win!',cpuWin:'The computer wins',yourTurn:'Your turn: call a color',turnOf:n=>`${n}: call a color`,cpuThink:'Computer is thinking…',
+ coin:'Coin toss',first:n=>`${n} goes first`,youFirst:'You go first',start:'Start',hitN:n=>`Hit! ${n} eaten`,miss:'Miss',pass:n=>`Pass the phone to ${n}`,iAm:n=>`I’m ${n}`,
+ bagT:'Open your bag',bagS:'Tear it open to see which colors you got, then arrange your line. The computer opened a bag too. You can’t see it.',bagOf:n=>`${n}: open your bag`,away:n=>`${n}, look away!`,handTo:n=>`Pass to ${n}`,noPeek:n=>`${n}, no peeking`,
+ tap:'Tap the bag to tear it open',arrange:'The colors are random, but the order is yours: tap two candies to swap them. Leftmost is the front. Once you lock in, no more changes.',shuffle:'Shuffle',inBag:'In this bag: ',keep:'Lock it in',bagLbl:'15 CANDIES',tear:'Tear open the bag',
+ summary:(n,w)=>`After ${n} calls, ${w} ran out of candy. Both lines:`,again:'Play again',toMenu:'Menu',
+ connecting:'Connecting…',waitOpp:c=>`Room ${c}: waiting for your opponent…`,share:'Send your friend the room number, or',invite:'Copy invite link',copied:'Copied. Send it to your friend',
+ waitHost:'Waiting for the host’s rules…',waitBag:'Waiting for your opponent to lock in…',waitAns:'Waiting for the answer…',waitCall:n=>`Waiting for ${n} to call…`,coinYou:'Coin toss: you go first',coinOpp:n=>`Coin toss: ${n} goes first`,
+ roomBag:c=>`Room ${c}: open your bag`,roomBagS:'Your opponent only ever sees a fingerprint of your line, never the colors.',
+ verOk:'✓ Verified: your opponent’s revealed line matches their opening fingerprint, and every answer was honest',verBad:'✗ Check failed: your opponent’s line or answers don’t add up. They may have cheated',verGone:'Your opponent left, so their line can’t be checked',
+ yourLine:'Your line',lineOf:n=>`${n}’s line`,noRoom:'Couldn’t join the room',later:'Try again in a moment.',needCode:'Enter a room number first',
+ noLib:'The online component didn’t load. Check your connection',hostGone:'The other player just left',connFail:t=>`Connection failed (${t})`,
+ micOn:'Mic on',micOff:'Mute',micLive:'Mic is live. Headphones work best',micNo:'Microphone access was blocked. Allow it in your browser settings',micWait:'Voice works once your opponent joins',quitQ:'Quit this game?',quitS:'This game will be abandoned.',keepOn:'Keep playing',langBtn:'中文'}};
+const qs=new URLSearchParams(location.search);
+let LANG=(()=>{const q=qs.get('lang');if(q==='en'||q==='zh')return q;try{const s=localStorage.getItem('mm-lang');if(s==='en'||s==='zh')return s}catch(e){}return /^zh/i.test(navigator.language||'')?'zh':'en'})();
+const T=k=>S[LANG][k];
+const COL=['#e23b3b','#f6c100','#2fae4e','#2f6fdf','#7a4a2a','#ff8a1f'];
+const RULES=['one','head','tail'];
+const L=15,$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cname=i=>T('cols')[i];
+const dot=i=>`<span class="dot" style="--c:${COL[i]}"></span>`;
+// 名字：以 @ 开头的是内置角色，随语言翻译；其余是玩家昵称原样显示
+const nm=x=>x&&x[0]==='@'?T(x.slice(1)):x;
+
+// ———— 规则核心 ————
+// 每人剩下的豆子 = 原队列里的一段 [lo, hi)。lo 是排头。
+// 逐颗：只看排头。斩首：找到第一颗同色，排头到它全吃（lo=k+1）。断尾：它到排尾全吃（hi=k）。
+function findHit(line,r,c,rule){
+  if(rule==='one')return line[r[0]]===c?r[0]:-1;
+  for(let k=r[0];k<r[1];k++)if(line[k]===c)return k;
+  return -1;
+}
+const applyHit=(r,k,rule)=>rule==='tail'?[r[0],k]:[k+1,r[1]];
+const eatenBy=(r,k,rule)=>rule==='tail'?r[1]-k:k+1-r[0];
+const left=r=>r[1]-r[0];
+// 记忆辅助：逐颗版命中后排头变了，要清空；连锁版里“整队没有这个颜色”永远成立，不清空
+const keepTried=rule=>rule!=='one';
+
+function applyLang(){
+  document.documentElement.lang=LANG==='zh'?'zh-CN':'en';document.title=T('title');
+  document.documentElement.style.setProperty('--front',T('front'));
+  document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=T(e.dataset.t)});
+  $('#lang').textContent=T('langBtn');$('#nick').placeholder=T('nickPh');
+  $('#pad').innerHTML=COL.map((c,i)=>`<button data-c="${i}" style="--c:${c}" aria-label="${cname(i)}">${cname(i)}</button>`).join('');
+  ruleDesc();
+  if(G.view)render();
+}
+$('#lang').onclick=()=>{LANG=LANG==='zh'?'en':'zh';try{localStorage.setItem('mm-lang',LANG)}catch(e){}applyLang()};
+const ruleDesc=()=>{$('#ruleDesc').textContent=T('d_'+$('#optRule').value)};
+
+// ———— 随机与指纹 ————
+function rnd(n){const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n}
+const newLine=()=>Array.from({length:L},()=>rnd(6));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function sha(s){return crypto.subtle?hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))):'nohash:'+s.length}
+let store={};try{store=JSON.parse(localStorage.getItem('mm-opts'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('mm-opts',JSON.stringify(store))}catch(e){}};
+$('#optCombo').checked=!!store.combo;$('#optHint').checked=store.hint!==false;$('#nick').value=store.nick||'';$('#code').value=store.code||'';$('#optRule').value=RULES.includes(store.rule)?store.rule:'one';
+for(const id of['optRule','optCombo','optHint','nick','code'])$('#'+id).addEventListener('change',()=>{store={rule:$('#optRule').value,combo:$('#optCombo').checked,hint:$('#optHint').checked,nick:$('#nick').value.trim(),code:$('#code').value.trim()};save();ruleDesc();if(G.view)render()});
+$('#newCode').onclick=()=>{$('#code').value=String(1000+rnd(9000));$('#code').dispatchEvent(new Event('change'))};
+
+let G={};
+const cover=(html)=>{$('#cardBox').innerHTML=html;$('#cover').hidden=!html};
+// r: 剩下的区间；prev: 上一次的区间（新被吃掉的豆子播放动画）
+function rowHTML(line,r,show,o={}){
+  let h='';
+  for(let i=0;i<L;i++){
+    const alive=i>=r[0]&&i<r[1],cls=['slot'];
+    if(!o.nofront&&i===r[0]&&alive)cls.push('front');
+    if(o.prev&&!alive&&i>=o.prev[0]&&i<o.prev[1])cls.push('just');
+    if(o.drop)cls.push('drop');
+    const inner=!alive?'<div class="crumb"></div>':show&&line?`<div class="cnd" style="--c:${COL[line[i]]};animation-delay:${o.drop?i*70:0}ms"></div>`:'<div class="cnd hid">?</div>';
+    h+=`<div class="${cls.join(' ')}" data-i="${i}">${inner}</div>`;
+  }
+  return h;
+}
+const FULL=[0,L];
+// 战报条目只存数据，显示时按当前语言拼句子
+const logLine=(who,c,n,target)=>({who,c,n,target});
+const fmtLog=x=>T('call')(esc(nm(x.who)),dot(x.c)+cname(x.c),x.n,esc(nm(x.target)));
+const fmtLast=x=>x?T('last')(esc(nm(x.who)),dot(x.c)+cname(x.c),x.n):'';
+let prevR=[FULL,FULL];
+function render(){
+  const v=G.view();if(!v)return;
+  $('#myName').textContent=v.myName;$('#oppName').textContent=v.oppName;
+  $('#myLeft').innerHTML=T('left')(left(v.myR));$('#oppLeft').innerHTML=T('left')(left(v.oppR));
+  $('#myRow').innerHTML=rowHTML(v.myLine,v.myR,true,{prev:prevR[0]});
+  $('#oppRow').firstChild.style.width=(left(v.oppR)/L*100)+'%';
+  prevR=[v.myR,v.oppR];
+  $('#status').textContent=v.status;$('#last').innerHTML=v.last||'';
+  micBtn();
+  $('#ruleTag').textContent=v.rule?T('ruleNow')(T('r_'+v.rule)):'';
+  const hint=$('#optHint').checked;
+  document.querySelectorAll('#pad button').forEach(b=>{const i=+b.dataset.c;b.disabled=!v.myTurn;b.classList.toggle('tried',hint&&v.tried.has(i))});
+  $('#log').innerHTML=v.log.map(x=>`<li class="${x.n?'hit':''}">${fmtLog(x)}</li>`).reverse().join('');
+}
+
+// ———— 拆袋 + 自己排阵容 ————
+const BAG=()=>`<svg viewBox="0 0 150 170" width="150" height="170" aria-hidden="true"><g class="body"><path d="M18 40 Q14 150 30 162 L120 162 Q136 150 132 40 Z" fill="#7a4a2a" stroke="#2b1a12" stroke-width="3"/><path d="M30 60 Q75 50 120 60" stroke="#ffd23f" stroke-width="5" fill="none"/>${[['#e23b3b',50,95],['#2f6fdf',78,108],['#f6c100',102,92],['#2fae4e',62,128],['#ff8a1f',94,130]].map(([c,x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="#2b1a12" stroke-width="2"/>`).join('')}<text x="75" y="152" text-anchor="middle" font-size="13" fill="#fff" font-family="sans-serif">${T('bagLbl')}</text></g><g class="top"><path d="M18 40 L132 40 L132 22 L124 30 L116 22 L108 30 L100 22 L92 30 L84 22 L76 30 L68 22 L60 30 L52 22 L44 30 L36 22 L28 30 L18 22 Z" fill="#e8364f" stroke="#2b1a12" stroke-width="3"/></g></svg>`;
+function openBag(title,sub,rule,done){
+  cover(`<h2>${title}</h2><p>${sub}</p><p style="color:var(--ink)"><b>${T('ruleNow')(T('r_'+rule))}</b><br>${T('d_'+rule)}</p><button class="bag" id="bag" aria-label="${T('tear')}">${BAG()}</button><p class="disp" style="font-size:20px;color:var(--ink)" id="bagTip">${T('tap')}</p><div class="row" id="bagRow" style="visibility:hidden"></div><div class="btns" id="bagBtns"></div>`);
+  $('#bag').onclick=()=>{
+    if($('#bag').classList.contains('torn'))return;
+    $('#bag').classList.add('torn');const line=newLine();
+    const r=$('#bagRow');r.style.visibility='visible';r.innerHTML=rowHTML(line,FULL,true,{drop:true});
+    const cnt=COL.map((c,i)=>line.filter(x=>x===i).length);
+    $('#bagTip').innerHTML=T('inBag')+COL.map((c,i)=>cnt[i]?`${dot(i)}×${cnt[i]}`:'').filter(Boolean).join('　');
+    // 颜色由袋子随机决定；顺序可以自己排：点两颗交换，或一键打乱。锁定后才生成指纹。
+    let sel=-1;const redraw=()=>{r.innerHTML=rowHTML(line,FULL,true);if(sel>=0)r.children[sel].classList.add('sel')};
+    r.onclick=e=>{const s=e.target.closest('.slot');if(!s||!$('#bagOk'))return;const i=+s.dataset.i;
+      if(sel<0)sel=i;else{if(sel!==i)[line[sel],line[i]]=[line[i],line[sel]];sel=-1}redraw()};
+    setTimeout(()=>{$('#bagTip').insertAdjacentHTML('afterend',`<p id="arr">${T('arrange')}</p>`);
+      $('#bagBtns').innerHTML=`<button class="go" id="bagOk">${T('keep')}</button><button id="shuf">${T('shuffle')}</button>`;
+      $('#shuf').onclick=()=>{for(let i=L-1;i>0;i--){const j=rnd(i+1);[line[i],line[j]]=[line[j],line[i]]}sel=-1;redraw()};
+      $('#bagOk').onclick=()=>done(line.slice())},L*70+400);
+  };
+}
+
+// ———— 联机：PeerJS 点对点直连 ————
+// 先到的人用房间号开房（房主，定规则），后到的人连过去；数据只在两台设备之间走。每人只发送自己的公开状态。
+const PFX='tangguo-dts-v1-';
+function peerRoom(code){
+  return new Promise((res,rej)=>{
+    if(typeof Peer!=='function')return rej({msg:T('noLib')});
+    const ID=PFX+code;let me={},opp=null,conn=null,subs=[],peer,done=false;
+    const fire=()=>subs.forEach(f=>f());
+    // 语音：同一条点对点连接上再开一路音频。只保留一路通话；后打来的替换旧的。
+    let call=null,local=null;const au=$('#rau');
+    const attach=c=>{if(call&&call!==c)call.close();call=c;c.on('stream',st=>{au.srcObject=st;au.play().catch(()=>{})});c.on('close',()=>{if(call===c)call=null})};
+    const onCall=pr=>pr.on('call',c=>{c.answer(local||undefined);attach(c)});
+    const ok=host=>{if(!done){done=true;api.host=host;res(api)}};
+    const wire=c=>{c.on('open',()=>{conn=c;c.send(me);fire()});c.on('data',d=>{if(d&&typeof d==='object'&&!Array.isArray(d)){opp=d;fire()}});c.on('close',()=>{if(conn===c){conn=null;opp=null;fire()}})};
+    const api={host:false,presence(p){me={...me,...p};if(conn&&conn.open)conn.send(me);return Promise.resolve()},
+      peers(){return opp?[{sameTab:false,kind:'viewer',presence:opp}]:[]},
+      onPeers(f){subs.push(f);return()=>{subs=subs.filter(x=>x!==f)}},
+      async mic(on){
+        if(on&&!local){local=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});}
+        if(local)local.getAudioTracks().forEach(t=>t.enabled=on);
+        if(on&&conn&&conn.open)attach(peer.call(conn.peer,local));
+      },
+      leave(){try{local&&local.getTracks().forEach(t=>t.stop())}catch(e){}try{peer.destroy()}catch(e){}au.srcObject=null;return Promise.resolve()}};
+    const fail=e=>{if(!done){done=true;rej({msg:e&&e.type==='peer-unavailable'?T('hostGone'):T('connFail')(e&&e.type||'?')})}};
+    peer=new Peer(ID);onCall(peer);
+    peer.on('open',()=>ok(true));
+    peer.on('connection',c=>{if(conn&&conn.open){c.on('open',()=>c.close());return}wire(c)});
+    peer.on('error',e=>{
+      if(e.type==='unavailable-id'&&!done){
+        peer.destroy();peer=new Peer();onCall(peer);
+        peer.on('open',()=>{wire(peer.connect(ID,{reliable:true}));ok(false)});
+        peer.on('error',fail);
+      }else if(done){opp=null;fire()}else fail(e);
+    });
+  });
+}
+const N={};
+{const q=qs.get('room');if(q){$('#code').value=q.replace(/[^a-z0-9]/gi,'').slice(0,12);setTimeout(()=>$('#netOpts').scrollIntoView({block:'center'}),300)}}
+const inviteURL=()=>location.origin+location.pathname+'?room='+encodeURIComponent(N.code)+'&lang='+LANG;
+document.addEventListener('click',e=>{if(e.target.id!=='invite')return;const u=inviteURL();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{e.target.textContent=T('copied')},()=>{e.target.textContent=u})});
+const okS=(s,re,max)=>typeof s==='string'&&s.length<=max&&re.test(s)?s:'';
+function oppPeer(){
+  if(!N.room)return null;
+  const ps=N.room.peers().filter(p=>!p.sameTab&&p.kind==='viewer'&&p.presence&&p.presence.v===2);
+  return ps.find(p=>p.presence.game===N.game)||ps[0]||null;
+}
+// 公开状态：g = 我喊过的颜色序列；a = 我对对方每次喊色的回答（'-' 没有，否则是第一颗同色豆的位置，36 进制）
+function pushP(){if(N.room)N.room.presence({v:2,nick:N.nick,game:N.game,hash:N.hash||'',g:N.g,a:N.a,rule:N.rule,combo:N.combo,host:N.room.host,rev:N.rev||null}).catch(()=>{})}
+const oppNick=op=>okS(String(op.nick||'').replace(/^@+/,''),/^[^<>]*$/,10)||'@opp';
+const myNick=()=>N.nick||'@me';
+function walk(o){
+  // 双方用同样的规则从公开记录推出局面：谁先手、还剩哪一段、轮到谁
+  const op=o.presence,oh=okS(op.hash,/^[0-9a-f]{64}$|^nohash:\d+$/,72),og=okS(op.g,/^[0-5]*$/,800),oa=okS(op.a,/^[-0-9a-e]*$/,800);
+  const rule=N.rule,combo=N.combo,oname=oppNick(op);
+  const x=parseInt((N.hash||'0').slice(0,2),16)^parseInt((oh||'0').slice(0,2),16);
+  let turn=((x&1)===0)===(N.hash<oh)?'me':'op';const starter=turn;
+  let im=0,io=0,mr=FULL,or=FULL,tried=new Set,log=[],need=null,cheat=false,oline=null;
+  if(op.rev&&typeof op.rev.line==='string'&&/^[0-5]{15}$/.test(op.rev.line))oline=[...op.rev.line].map(Number);
+  for(let s=0;s<1600;s++){
+    if(left(mr)<=0||left(or)<=0)break;
+    if(turn==='me'){
+      const c=N.g[im];if(c===undefined)break;const a=oa[im];if(a===undefined){need='wait';break}
+      let k=a==='-'?-1:parseInt(a,36);
+      if(k>=0&&(k<or[0]||k>=or[1]||(rule==='one'&&k!==or[0]))){cheat=true;k=-1}
+      if(oline&&findHit(oline,or,+c,rule)!==k)cheat=true;
+      const n=k<0?0:eatenBy(or,k,rule);
+      log.push(logLine(myNick(),+c,n,oname));
+      if(n){or=applyHit(or,k,rule);if(!keepTried(rule))tried.clear()}else tried.add(+c);
+      im++;turn=combo&&n?'me':'op';
+    }else{
+      const c=og[io];if(c===undefined)break;
+      if(N.a[io]===undefined){const k=findHit(N.line,mr,+c,rule);N.a+=k<0?'-':k.toString(36);pushP()}
+      const k=N.a[io]==='-'?-1:parseInt(N.a[io],36),n=k<0?0:eatenBy(mr,k,rule);
+      log.push(logLine(oname,+c,n,myNick()));
+      if(n)mr=applyHit(mr,k,rule);
+      io++;turn=combo&&n?'op':'me';
+    }
+  }
+  return{turn,mr,or,tried,log,need,cheat,oline,oname,starter,oh,orev:op.rev};
+}
+let lastNetLog=0;
+function netView(){
+  const o=oppPeer(),base={myName:nm(myNick())+T('youTag'),myLine:N.line,myR:FULL,oppR:FULL,oppLine:null,myTurn:false,tried:new Set,log:[],last:'',rule:N.rule};
+  if(!N.room)return{...base,oppName:T('opp'),status:T('connecting')};
+  if(!o)return{...base,oppName:T('opp'),status:T('waitOpp')(N.code),last:`${T('share')} <button id="invite">${T('invite')}</button>`};
+  if(!N.rule)return{...base,oppName:nm(oppNick(o.presence)),status:T('waitHost')};
+  if(o.presence.game!==N.game||!o.presence.hash||!N.hash)return{...base,oppName:nm(oppNick(o.presence)),status:T('waitBag')};
+  const w=walk(o),over=left(w.mr)<=0||left(w.or)<=0,on=nm(w.oname);
+  if(over&&!N.rev){N.rev={line:N.line.join(''),salt:N.salt};pushP()}
+  if(w.log.length>lastNetLog){lastNetLog=w.log.length;N.last=w.log[w.log.length-1]}
+  if(over&&!N.endShown&&w.orev){N.endShown=true;setTimeout(()=>netEnd(w),700)}
+  const st=over?(left(w.or)<=0?T('youWin'):T('wins')(on)):w.turn==='me'?(w.need==='wait'?T('waitAns'):T('yourTurn')):T('waitCall')(on);
+  return{...base,oppName:on,myR:w.mr,oppR:w.or,oppLine:over?w.oline:null,myTurn:!over&&w.turn==='me'&&!w.need,tried:w.tried,log:w.log,last:N.last?fmtLast(N.last):(w.starter==='me'?T('coinYou'):T('coinOpp')(esc(on))),status:st};
+}
+async function netEnd(w){
+  const rev=w.orev,on=esc(nm(w.oname));let verdict=T('verGone');
+  if(rev&&typeof rev.salt==='string'&&w.oline){const h=await sha(rev.line+rev.salt);verdict=h===w.oh&&!w.cheat?T('verOk'):T('verBad')}
+  cover(`<h2>${left(w.or)<=0?T('youWin'):T('winsX')(on)}</h2><p>${esc(verdict)}</p><div class="lbl">${T('yourLine')}</div><div class="row">${rowHTML(N.line,FULL,true,{nofront:true})}</div>${w.oline?`<div class="lbl">${T('lineOf')(on)}</div><div class="row">${rowHTML(w.oline,FULL,true,{nofront:true})}</div>`:''}<div class="btns"><button class="go" id="again">${T('again')}</button><button id="menuB">${T('toMenu')}</button></div>`);
+  $('#again').onclick=()=>netNewGame(N.game+1);$('#menuB').onclick=toMenu;
+}
+function netNewGame(game){
+  N.game=game;N.line=null;N.hash='';N.g='';N.a='';N.rev=null;N.endShown=false;N.last=null;lastNetLog=0;prevR=[FULL,FULL];pushP();
+  openBag(T('roomBag')(esc(N.code)),T('roomBagS'),N.rule,async line=>{
+    N.line=line;N.salt=hex(crypto.getRandomValues(new Uint8Array(16)));N.hash=await sha(line.join('')+N.salt);pushP();cover('');render();
+  });
+}
+async function startNet(){
+  const code=$('#code').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(!code){$('#code').focus();$('#code').placeholder=T('needCode');return}
+  Object.assign(N,{code,nick:$('#nick').value.trim().replace(/^@+/,'').slice(0,10),rule:null,combo:false,game:0,hash:'',room:null});
+  G={mode:'net',view:netView};showGame();render();
+  try{N.room=await peerRoom(code)}catch(e){cover(`<h2>${T('noRoom')}</h2><p>${esc(e&&e.msg||'')} ${T('later')}</p><div class="btns"><button class="go" id="menuB">${T('toMenu')}</button></div>`);$('#menuB').onclick=toMenu;return}
+  // 房主用自己的规则开局；加入的人等房主的规则到了再拆袋
+  if(N.room.host){N.rule=$('#optRule').value;N.combo=$('#optCombo').checked;netNewGame(1)}else pushP();
+  N.unsub=N.room.onPeers(()=>{
+    if(G.mode!=='net')return;
+    if(!N.room.host&&!N.rule){const o=oppPeer();if(o&&o.presence.host===true&&RULES.includes(o.presence.rule)){N.rule=o.presence.rule;N.combo=o.presence.combo===true;netNewGame(1)}}
+    render();
+  });
+}
+let micOn=false;
+function micBtn(){const b=$('#mic');b.hidden=G.mode!=='net';b.textContent=micOn?T('micOff'):T('micOn');b.classList.toggle('go',micOn)}
+$('#mic').onclick=async()=>{
+  if(!N.room)return;if(!oppPeer()){$('#last').textContent=T('micWait');return}
+  try{await N.room.mic(!micOn);micOn=!micOn;$('#last').textContent=micOn?T('micLive'):''}catch(e){$('#last').textContent=T('micNo')}
+  micBtn();
+};
+function netGuess(c){const v=netView();if(!v.myTurn)return;N.g+=String(c);pushP();render()}
+
+// ———— 通用 ————
+function showGame(){$('#menu').hidden=true;$('#game').hidden=false;$('#log').innerHTML='';micOn=false;micBtn()}
+function toMenu(){
+  cover('');if(N.room){try{N.unsub&&N.unsub();N.room.leave()}catch(e){}N.room=null}
+  G={};$('#game').hidden=true;$('#menu').hidden=false;
+}
+$('#menu').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;startNet()});
+$('#pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const c=+b.dataset.c;netGuess(c)});
+$('#quit').onclick=()=>{if(G.mode&&!G.over){cover(`<h2>${T('quitQ')}</h2><p>${T('quitS')}</p><div class="btns"><button class="go" id="y">${T('toMenu')}</button><button id="n">${T('keepOn')}</button></div>`);$('#y').onclick=toMenu;$('#n').onclick=()=>cover('')}else toMenu()};
+applyLang();
+}
+</script>
+</body>
+</html>
