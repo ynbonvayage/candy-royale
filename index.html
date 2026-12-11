@@ -305,8 +305,9 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
       <label class="rcard"><input type="radio" name="rule" value="one"><span class="mini" data-k="one"></span><b data-t="r_one"></b><small data-t="s_one"></small></label>
       <label class="rcard"><input type="radio" name="rule" value="tail"><span class="mini" data-k="tail"></span><b data-t="r_tail"></b><small data-t="s_tail"></small></label>
     </div>
-    <label class="memo"><input type="checkbox" id="memo"><span class="sw"></span><span><b data-t="memoT"></b><small data-t="memoS"></small></span></label>
+    <label class="memo"><input type="checkbox" id="memoP"><span class="sw"></span><span><b data-t="memoT"></b><small data-t="memoS"></small></span></label>
     </div></div>
+    <label class="memo"><input type="checkbox" id="memo"><span class="sw"></span><span><b data-t="memoT"></b><small data-t="memoS"></small></span></label>
     <p class="note" data-t="hostNote"></p>
     <button class="go" id="start" data-t="startBtn"></button>
   </div>
@@ -374,7 +375,7 @@ zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'拆一袋糖�
  nick:'你的昵称',nickPh:'比如 小糖',code:'房间号（和朋友填一样的）',newCode:'换一个',rule:'选个玩法',
  r_one:'逐颗吃',s_one:'喊中排头，吃掉 1 颗',r_head:'斩首',s_head:'排头吃到猜中的那颗',r_tail:'断尾',s_tail:'猜中的那颗吃到队尾',
  d_one:'只看排头：喊中排头的颜色，吃掉排头这一颗。',d_head:'从排头找第一颗这个颜色，排头到它全部吃掉。',d_tail:'从排头找第一颗这个颜色，它和后面到队尾全部吃掉。',
- hostNote:'先进房间的人是房主，玩法和记忆辅助都由房主在进房后设置，后进来的人不能改。一个房间只能两个人。',startBtn:'开始联机！',howT:'怎么玩？公平吗？',
+ hostNote:'先进房间的人是房主，按房主的玩法和记忆辅助来；加入别人的房间时，你这里的设置不生效。一个房间只能两个人。',startBtn:'开始联机！',howT:'怎么玩？公平吗？',
  how:'两人各用自己的手机打开这个网址，填同一个房间号。每人随机拆一袋 15 颗糖豆，拖动排好顺序后锁定。然后轮流喊一个颜色，按玩法吃掉对方的豆子，谁先被吃光谁输。对局里可以点“开麦”直接语音。',
  fair:'每颗糖豆都用浏览器的加密随机数抽取，六种颜色概率一样，每颗各抽各的，所以不一定六种都有，也可能某种特别多。颜色不能挑，只能排顺序。对方喊中时只知道“命中”，不知道吃了你几颗、你还剩几颗。你的阵容只存在你自己的手机上；开局双方只交换一个加密指纹（SHA-256），结束后自动公开阵容、核对每一次回答，谁作弊会直接显示出来。',
  logT:'战报',menu:'回到菜单',left:n=>`剩 <b>${n}</b> 颗`,front:'"排头"',ruleNow:r=>`玩法：${r}`,
@@ -396,7 +397,7 @@ en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candi
  nick:'Your name',nickPh:'e.g. Gummy',code:'Room number (same as your friend’s)',newCode:'New',rule:'Pick a game',
  r_one:'One by one',s_one:'Hit the front, eat 1',r_head:'Behead',s_head:'Eat from the front to the match',r_tail:'Cut the tail',s_tail:'Eat from the match to the end',
  d_one:'Only the front counts: call its color and it gets eaten.',d_head:'Find the first candy of that color from the front; it and everything before it gets eaten.',d_tail:'Find the first candy of that color from the front; it and everything after it gets eaten.',
- hostNote:'Whoever enters the room first is the host and sets the game and memory helper after joining; the second player can’t change them. Two players per room.',startBtn:'Play online!',howT:'How to play · Is it fair?',
+ hostNote:'Whoever enters the room first is the host, and the host’s game and memory helper are used. If you join someone else’s room, your setting here doesn’t apply. Two players per room.',startBtn:'Play online!',howT:'How to play · Is it fair?',
  how:'Both players open this site on their own phones and enter the same room number. Each opens a random bag of 15 candies, drags them into order and locks in. Take turns calling a color; candies get eaten according to the game you picked. Lose them all and you’re out. Tap “Mic on” during a game to talk.',
  fair:'Every candy is drawn with the browser’s cryptographic random generator, all six colors equally likely and each candy drawn on its own, so a bag may be missing a color or heavy on one. Nobody picks colors, only the order. When your opponent hits, they only learn it was a hit, not how many they ate or how many you have left. Your line never leaves your phone; players only swap a cryptographic fingerprint (SHA-256) at the start. At the end both lines are revealed and every answer is checked automatically, so cheating shows up.',
  logT:'Game log',menu:'Back to menu',left:n=>`<b>${n}</b> left`,front:'"FRONT"',ruleNow:r=>`Game: ${r}`,
@@ -465,7 +466,9 @@ const ruleSel=()=>(document.querySelector('input[name=rule]:checked')||{}).value
 $('#nick').value=store.nick||'';$('#code').value=store.code||String(1000+rnd(9000));
 $('#memo').checked=store.memo!==false;
 const memoApply=on=>document.body.classList.toggle('nomemo',on===false);
-$('#memo').onchange=()=>keep();
+$('#memoP').checked=$('#memo').checked;
+$('#memo').onchange=()=>{$('#memoP').checked=$('#memo').checked;keep()};
+$('#memoP').onchange=()=>{$('#memo').checked=$('#memoP').checked;keep()};
 (document.querySelector(`input[name=rule][value=${store.v===2&&RULES.includes(store.rule)?store.rule:'head'}]`)).checked=true;
 const keep=()=>{store={v:2,memo:$('#memo').checked,rule:ruleSel(),nick:$('#nick').value.trim(),code:$('#code').value.trim()};save()};
 for(const el of document.querySelectorAll('#nick,#code,input[name=rule]'))el.addEventListener('change',keep);
