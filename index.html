@@ -695,7 +695,7 @@ function openBag(title,sub,rule,done){
 
 // ———— 联机：PeerJS 点对点直连 ————
 // 先到的人用房间号开房（房主，定玩法），后到的人连过去；数据只在两台设备之间走。每人只发送自己的公开状态。
-const PFX='tangguo-dts-v1-',VER=6;
+const PFX='tangguo-dts-v1-',VER=7; // 每次发布都 +1：用来提示双方版本不同、以及自动刷新旧页面
 function peerRoom(code){
   return new Promise((res,rej)=>{
     if(typeof Peer!=='function')return rej({msg:T('noLib')});
@@ -918,6 +918,9 @@ const FAV={turn:false};
   const want=FAV.turn&&document.hidden?(LANG==='zh'?'🍬 轮到你啦！':'🍬 Your turn!'):T('title');if(want!==lastTitle){document.title=want;lastTitle=want}
  };
  setInterval(draw,140);draw();}
+// 打开页面时检查网站上有没有更新的版本；只在首页（没进房间）时自动刷新
+{const chk=()=>{if(G.mode)return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/VER=(\d+)/);if(m&&+m[1]>VER&&!G.mode){try{if(sessionStorage.getItem('mm-upd')===m[1])return;sessionStorage.setItem('mm-upd',m[1])}catch(e){}location.reload()}}).catch(()=>{})};
+ setTimeout(chk,800);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});}
 applyLang();
 }
 </script>
