@@ -115,13 +115,24 @@ html[lang=en] #status{font-family:"Fredoka",sans-serif;font-weight:700}
 .bag.torn .top{transform:translate(30px,-50px) rotate(25deg);opacity:0}
 .bag:not(.torn){animation:wave 1.6s ease-in-out infinite}
 .lbl{font-size:13px;color:var(--soft);width:100%;text-align:left}
+/* 俯视木桌：一列糖豆从你面前往远处排；离你最近（最下面）的是排头，远端是挡板 */
+.desk{display:grid;justify-items:center;padding:6px 0 0;width:100%}
+.board{--tilt:0deg;width:min(100%,190px);transform:rotateX(var(--tilt));transform-origin:50% 100%;transform-style:preserve-3d;
+ display:flex;flex-direction:column-reverse;align-items:center;gap:5px;padding:12px 0 28px;border-radius:14px 14px 20px 20px;
+ background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.08)),repeating-linear-gradient(90deg,#dba56c 0 22px,#d19a5f 22px 24px,#e3b27a 24px 46px,#cf955a 46px 48px);
+ border:4px solid #7b4d2c;border-top:14px solid #f6f1e8;box-shadow:0 8px 0 rgba(74,33,64,.25)}
+.board .slot{width:clamp(28px,7.5vw,36px);transform:rotateX(calc(-1*var(--tilt)));transform-origin:50% 100%}
+.board .slot .cnd{box-shadow:0 6px 4px -2px rgba(60,30,10,.45)}
+.board .crumb{border-color:#7b4d2c;opacity:.5}
+.board .slot.front::after{top:auto;bottom:-20px}
+.board .num{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font-size:11px;font-style:normal;color:#fff;text-shadow:0 1px 2px #7b4d2c}
+.board .slot:first-child .num{background:var(--acc);border-radius:99px;padding:0 6px;font-weight:700;text-shadow:none}
+.youEdge{font-size:12px;color:var(--soft);margin-top:-4px}
 /* 拖动排阵 */
 #bagRow{touch-action:none;user-select:none;-webkit-user-select:none}
 #bagRow.ready .slot{cursor:grab}
-#bagRow .slot.sel .cnd{transform:translateY(-7px) scale(1.12);box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--mint)}
+#bagRow .slot.sel .cnd{transform:translateY(-6px) scale(1.15);box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--mint)}
 #bagRow .slot.dragging .cnd{opacity:.25;border-style:dashed}
-#bagRow .num{position:absolute;top:calc(100% + 2px);font-size:10px;color:var(--soft);font-style:normal}
-#bagRow .slot:first-child .num{color:#fff;background:var(--acc);border-radius:99px;padding:0 5px;font-weight:700}
 .ghost{position:fixed;z-index:9;pointer-events:none;transform:translate(-50%,-60%) scale(1.35) rotate(-8deg);filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
 .confetti{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:conf 2.2s linear forwards;pointer-events:none}
 @keyframes conf{to{transform:translateY(620px) rotate(720deg);opacity:0}}
@@ -129,7 +140,6 @@ html[lang=en] #status{font-family:"Fredoka",sans-serif;font-weight:700}
  .field{grid-template-columns:minmax(0,1fr)}
  .rules{gap:6px}.rcard{padding:12px 4px 10px}.rcard small{font-size:12px}.mini i{width:10px;height:10px}
  .row{padding:8px 4px 22px}
- #bagRow{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 14px;padding:12px 14px 24px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -190,7 +200,7 @@ html[lang=en] #status{font-family:"Fredoka",sans-serif;font-weight:700}
     </div>
     <div>
       <div class="who"><h3 id="myName"></h3><span class="n" id="myLeft"></span></div>
-      <div class="row" id="myRow"></div>
+      <div class="desk"><div class="board" id="myRow"></div><div class="youEdge" data-t="youEdge"></div></div>
     </div>
   </div>
   <div class="bar">
@@ -220,7 +230,7 @@ zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'拆一袋糖�
  call:(w,c,n,t)=>`${w} 喊 ${c}：${n?`命中！${t} 被吃掉 ${n} 颗`:'没有'}`,
  last:(w,c,n)=>`${w} 喊了 ${c}，${n?`<b style="color:var(--acc)">命中！吃掉 ${n} 颗</b>`:'对方说：没有～'}`,
  wins:n=>`${n} 赢了`,winsX:n=>`${n} 赢了！`,youWin:'你赢啦！',yourTurn:'轮到你喊颜色啦',
- tap:'戳一下袋子撕开它',arrange:'颜色是随机的，顺序你说了算：按住糖豆拖到想要的位置，或者先点一颗、再点另一颗交换。第 1 颗是排头。',shuffle:'随机打乱',inBag:'这袋里：',keep:'锁定阵容',bagLbl:'糖豆 15 颗',tear:'撕开糖果袋',
+ tap:'戳一下袋子撕开它',arrange:'颜色是随机的，顺序你说了算：按住糖豆拖到想要的位置，或者先点一颗、再点另一颗交换。离你最近的第 1 颗是排头。',youEdge:'▲ 你坐在这一头',shuffle:'随机打乱',inBag:'这袋里：',keep:'锁定阵容',bagLbl:'糖豆 15 颗',tear:'撕开糖果袋',
  again:'再来一局',toMenu:'回菜单',
  connecting:'正在连接房间……',waitOpp:c=>`房间 ${c}：等朋友进来……`,share:'把房间号告诉朋友，或者',invite:'复制邀请链接',copied:'已复制，发给朋友吧',
  waitHost:'等房主选玩法……',waitBag:'等对手排阵容……',waitAns:'等对手回答……',waitCall:n=>`等 ${n} 喊……`,coinYou:'掷硬币：你先喊',coinOpp:n=>`掷硬币：${n} 先喊`,
@@ -242,7 +252,7 @@ en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candi
  call:(w,c,n,t)=>`${w} called ${c}: ${n?`hit! ${t} loses ${n}`:'miss'}`,
  last:(w,c,n)=>`${w} called ${c}, ${n?`<b style="color:var(--acc)">HIT! ${n} eaten</b>`:'miss!'}`,
  wins:n=>`${n} wins`,winsX:n=>`${n} wins!`,youWin:'You win!',yourTurn:'Your turn: call a color!',
- tap:'Tap the bag to tear it open',arrange:'The colors are random, but the order is yours: drag a candy to move it, or tap one and then another to swap them. #1 is the front.',shuffle:'Shuffle',inBag:'In this bag: ',keep:'Lock it in',bagLbl:'15 CANDIES',tear:'Tear open the bag',
+ tap:'Tap the bag to tear it open',arrange:'The colors are random, but the order is yours: drag a candy to move it, or tap one and then another to swap them. #1, closest to you, is the front.',youEdge:'▲ You sit at this end',shuffle:'Shuffle',inBag:'In this bag: ',keep:'Lock it in',bagLbl:'15 CANDIES',tear:'Tear open the bag',
  again:'Play again',toMenu:'Menu',
  connecting:'Connecting…',waitOpp:c=>`Room ${c}: waiting for your friend…`,share:'Send your friend the room number, or',invite:'Copy invite link',copied:'Copied. Send it to your friend',
  waitHost:'Waiting for the host to pick a game…',waitBag:'Waiting for your opponent to lock in…',waitAns:'Waiting for the answer…',waitCall:n=>`Waiting for ${n} to call…`,coinYou:'Coin toss: you go first',coinOpp:n=>`Coin toss: ${n} goes first`,
@@ -327,12 +337,17 @@ const FULL=[0,L];
 const logLine=(who,c,n,target)=>({who,c,n,target});
 const fmtLog=x=>T('call')(esc(nm(x.who)),dot(x.c)+cname(x.c),x.n,esc(nm(x.target)));
 const fmtLast=x=>x?T('last')(esc(nm(x.who)),dot(x.c)+cname(x.c),x.n):'';
+// 倾斜后的桌子在版面上仍占原来的高度：把多出来的空白收掉
+function fitDesk(b){if(!b)return;b.style.marginTop='0px';const h=b.offsetHeight,v=b.getBoundingClientRect().height;b.style.marginTop=-(h-v)+'px'}
+const fitDesks=()=>document.querySelectorAll('.board').forEach(fitDesk);
+const deskRO=new ResizeObserver(fitDesks);deskRO.observe(document.body);
 let prevR=[FULL,FULL];
 function render(){
   const v=G.view();if(!v)return;
   $('#myName').textContent=v.myName;$('#oppName').textContent=v.oppName;
   $('#myLeft').innerHTML=T('left')(left(v.myR));$('#oppLeft').innerHTML=T('left')(left(v.oppR));
   $('#myRow').innerHTML=v.myLine?rowHTML(v.myLine,v.myR,true,{prev:prevR[0]}):'';
+  fitDesk($('#myRow'));
   $('#oppRow').firstChild.style.width=(left(v.oppR)/L*100)+'%';
   prevR=[v.myR,v.oppR];
   $('#status').textContent=v.status;$('#last').innerHTML=v.last||'';
@@ -348,11 +363,11 @@ function confetti(){
 // ———— 拆袋 + 拖动排阵容 ————
 const BAG=()=>`<svg viewBox="0 0 150 170" width="150" height="170" aria-hidden="true"><g class="body"><path d="M18 40 Q12 150 30 162 L120 162 Q138 150 132 40 Z" fill="#ff4f8b" stroke="#4a2140" stroke-width="4"/><ellipse cx="45" cy="70" rx="10" ry="18" fill="#fff" opacity=".35"/>${[['#ff5a5f',50,98],['#4c8dff',78,110],['#ffd23a',104,94],['#5fd068',62,130],['#ff9a3c',94,132]].map(([c,x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="#4a2140" stroke-width="3"/><circle cx="${x-4}" cy="${y-1}" r="2" fill="#2b1020"/><circle cx="${x+4}" cy="${y-1}" r="2" fill="#2b1020"/>`).join('')}<text x="75" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">${T('bagLbl')}</text></g><g class="top"><path d="M18 40 L132 40 L132 22 L124 30 L116 22 L108 30 L100 22 L92 30 L84 22 L76 30 L68 22 L60 30 L52 22 L44 30 L36 22 L28 30 L18 22 Z" fill="#4fd6b6" stroke="#4a2140" stroke-width="4" stroke-linejoin="round"/></g></svg>`;
 function openBag(title,sub,rule,done){
-  cover(`<h2>${title}</h2><p>${sub}</p><p style="color:var(--ink)"><b>${T('ruleNow')(T('r_'+rule))}</b> · ${T('d_'+rule)}</p><button class="bag" id="bag" aria-label="${T('tear')}">${BAG()}</button><p class="disp" style="font-size:20px;color:var(--ink)" id="bagTip">${T('tap')}</p><div class="row" id="bagRow" style="visibility:hidden"></div><div class="btns" id="bagBtns"></div>`);
+  cover(`<h2>${title}</h2><p>${sub}</p><p style="color:var(--ink)"><b>${T('ruleNow')(T('r_'+rule))}</b> · ${T('d_'+rule)}</p><button class="bag" id="bag" aria-label="${T('tear')}">${BAG()}</button><p class="disp" style="font-size:20px;color:var(--ink)" id="bagTip">${T('tap')}</p><div class="desk" id="bagDesk" style="visibility:hidden"><div class="board" id="bagRow"></div><div class="youEdge">${T('youEdge')}</div></div><div class="btns" id="bagBtns"></div>`);
   $('#bag').onclick=()=>{
     if($('#bag').classList.contains('torn'))return;
     $('#bag').classList.add('torn');const line=newLine();
-    const r=$('#bagRow');r.style.visibility='visible';r.innerHTML=rowHTML(line,FULL,true,{drop:true,nofront:true,nums:true});
+    const r=$('#bagRow');$('#bagDesk').style.visibility='visible';r.innerHTML=rowHTML(line,FULL,true,{drop:true,nofront:true,nums:true});fitDesk(r);
     const cnt=COL.map((c,i)=>line.filter(x=>x===i).length);
     $('#bagTip').innerHTML=T('inBag')+COL.map((c,i)=>cnt[i]?`${dot(i)}×${cnt[i]}`:'').filter(Boolean).join('　');
     // 颜色由袋子随机决定；顺序自己拖。按住一颗拖到别的位置，它就插到那里。锁定后才生成指纹。
