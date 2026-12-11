@@ -31,8 +31,10 @@ h1{font-size:clamp(28px,7vw,52px);white-space:nowrap;line-height:1;margin:0;colo
 h1 span{color:var(--acc)}
 .sub{color:var(--soft);font-size:14px;margin:4px 0 0}
 .lang{position:absolute;top:6px;right:0;min-height:40px;font-size:15px;padding:0 14px}
-#sndH{right:70px;padding:0 10px;font-size:18px}
-@media(max-width:420px){h1{font-size:24px}#sndH{right:62px;padding:0 8px}.lang{padding:0 10px}}
+#sndF{position:fixed;top:10px;right:10px;z-index:30;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;font-size:19px;display:grid;place-items:center;box-shadow:0 3px 0 var(--line)}
+#sndF.off{background:var(--felt);opacity:.8}
+.lang{right:52px!important}
+@media(max-width:420px){h1{font-size:24px}.lang{padding:0 10px}}
 header{padding-right:130px}
 .card,.box,.table{background:var(--panel);border:3px solid var(--line);border-radius:28px;box-shadow:0 7px 0 var(--line)}
 .box{padding:18px clamp(14px,3vw,24px)}
@@ -288,7 +290,6 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
     <h1 data-t="h1"></h1>
     <p class="sub" data-t="sub"></p>
   </div>
-  <button class="lang sndBtn" id="sndH"></button>
   <button class="lang" id="lang" aria-label="Switch language / 切换语言"></button>
 </header>
 
@@ -330,7 +331,7 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
     </div>
     <div class="right">
       <div class="who me"><h3 id="myName"></h3><span class="n" id="myLeft"></span></div>
-      <div class="btns"><button id="mic" hidden></button><button class="sndBtn" id="snd"></button><button id="quit" data-t="menuS"></button></div>
+      <div class="btns"><button id="mic" hidden></button><button id="quit" data-t="menuS"></button></div>
       <div class="logbox"><div class="logT" data-t="logT"></div><ul id="log"></ul><div id="ruleTag"></div></div>
       <div id="binBox">
         <div id="bin" role="button" aria-label="trash"><svg viewBox="0 0 80 92" aria-hidden="true">
@@ -349,6 +350,7 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
 </section>
 </div>
 <audio id="rau" autoplay playsinline></audio>
+<button class="sndBtn" id="sndF"></button>
 <div id="micAsk" hidden></div>
 <div id="waitScr" hidden>
   <div class="rain" id="rain"></div>
@@ -514,10 +516,25 @@ function hitFx(v){
 }
 // ———— 音效（可关） ————
 let sndOn=true,AC=null;try{sndOn=localStorage.getItem('mm-snd')!=='off'}catch(e){}
-function sndBtns(){document.querySelectorAll('.sndBtn').forEach(b=>{b.textContent=b.id==='sndH'?(sndOn?'🔊':'🔇'):sndOn?T('sndOn'):T('sndOff');b.title=sndOn?T('sndOn'):T('sndOff');b.setAttribute('aria-pressed',String(sndOn))})}
-document.addEventListener('click',e=>{if(!e.target.closest('.sndBtn'))return;sndOn=!sndOn;try{localStorage.setItem('mm-snd',sndOn?'on':'off')}catch(_){}sndBtns();if(sndOn)snd('call')});
+function sndBtns(){document.querySelectorAll('.sndBtn').forEach(b=>{b.textContent=sndOn?'🔊':'🔇';b.classList.toggle('off',!sndOn);b.setAttribute('aria-label',sndOn?T('sndOn'):T('sndOff'));b.title=sndOn?T('sndOn'):T('sndOff');b.setAttribute('aria-pressed',String(sndOn))})}
+document.addEventListener('click',e=>{if(!e.target.closest('.sndBtn'))return;sndOn=!sndOn;try{localStorage.setItem('mm-snd',sndOn?'on':'off')}catch(_){}sndBtns();if(sndOn)snd('call');else bgmStop()});
 document.addEventListener('pointerdown',()=>{if(!AC&&sndOn)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(AC&&AC.state==='suspended')AC.resume()},{capture:true});
 function tone(f,t0,d,type,vol,f2){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.18,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
+let bgmT=null,bgmStep=0,bgmNext=0;
+const BGM=[72,76,79,76,81,79,76,74, 72,74,76,79,76,74,72,0, 74,77,81,77,79,76,72,76, 74,72,67,72,74,76,72,0];
+const BASS=[48,0,55,0,57,0,52,0];
+function bgmWanted(){const pl=document.body.classList.contains('playing');return sndOn&&!document.hidden&&(!pl||!$('#waitScr').hidden||!$('#cover').hidden)}
+function bgmTick(){
+  if(!AC||!bgmWanted()){bgmNext=0;return}
+  const now=AC.currentTime;if(bgmNext<now)bgmNext=now+.05;
+  while(bgmNext<now+.3){const t0=bgmNext-now,n=BGM[bgmStep%BGM.length],b=BASS[bgmStep%BASS.length];
+    if(n){const f=440*Math.pow(2,(n-69)/12);tone(f,t0,.35,'triangle',.045);tone(f*2,t0,.18,'sine',.012)}
+    if(b&&bgmStep%2===0)tone(440*Math.pow(2,(b-69)/12),t0,.3,'sine',.035);
+    bgmStep++;bgmNext+=.22}
+}
+function bgmStart(){if(!bgmT)bgmT=setInterval(bgmTick,100)}
+function bgmStop(){bgmNext=0}
+document.addEventListener('pointerdown',()=>{if(sndOn)bgmStart()});
 function snd(k){
   if(!sndOn)return;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){return}
   if(k==='call')tone(660,0,.09,'triangle',.15,880);
@@ -525,6 +542,8 @@ function snd(k){
   else if(k==='miss')tone(330,0,.18,'sine',.14,260);
   else if(k==='ouch'){tone(520,0,.12,'square',.07,390);tone(390,.12,.22,'square',.07,240)}
   else if(k==='plop')tone(900,0,.08,'sine',.16,320);
+  else if(k==='pick')tone(1320,0,.07,'triangle',.12,1760);
+  else if(k==='swap'){tone(880,0,.07,'triangle',.12,1320);tone(1320,.07,.08,'triangle',.12,880)}
   else if(k==='tear'){tone(1400,0,.06,'sawtooth',.05,500);tone(1100,.05,.08,'sawtooth',.05,300);tone(700,.14,.12,'triangle',.12,1100)}
   else if(k==='win')[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.22,'triangle',.16));
   else if(k==='lose')[392,330,262].forEach((f,i)=>tone(f,i*.16,.26,'sine',.14));
@@ -644,7 +663,7 @@ function openBag(title,sub,rule,done){
     });
     // 没拖动 = 点选：先点一颗，再点另一颗，两颗交换
     const end=e=>{if(!drag||e.pointerId!==drag.id)return;drag.g.remove();
-      if(!drag.moved&&e.type==='pointerup'){const i=drag.i;if(sel<0)sel=i;else{if(sel!==i)[line[sel],line[i]]=[line[i],line[sel]];sel=-1}}
+      if(!drag.moved&&e.type==='pointerup'){const i=drag.i;if(sel<0){sel=i;snd('pick')}else{if(sel!==i){[line[sel],line[i]]=[line[i],line[sel]];snd('swap')}else snd('pick');sel=-1}}else if(drag.moved)snd('plop');
       drag=null;redraw()};
     r.addEventListener('pointerup',end);r.addEventListener('pointercancel',end);
     setTimeout(()=>{r.classList.add('ready');$('#bagTip').insertAdjacentHTML('afterend',`<p id="arr">${T('arrange')}</p>`);
