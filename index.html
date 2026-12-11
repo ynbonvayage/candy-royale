@@ -62,7 +62,7 @@ html[lang=en] .rcard b{font-family:"Fredoka",sans-serif;font-weight:700;font-siz
 .mini i.x{opacity:.25;border-style:dashed}
 .note{font-size:13px;color:var(--soft);margin:10px 2px 0}
 /* 记忆辅助开关：关掉后不显示战报，也不把喊过的颜色变灰，全凭自己记 */
-.memo{display:flex;align-items:center;gap:12px;margin:16px 2px 0;cursor:pointer}
+.memo{display:flex;align-items:center;gap:12px;margin:16px auto 0;cursor:pointer;text-align:left;max-width:440px}
 .memo input{position:absolute;opacity:0;pointer-events:none}
 .memo .sw{flex:none;width:52px;height:30px;border-radius:99px;border:3px solid var(--line);background:var(--felt);position:relative;transition:background .2s}
 .memo .sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--line);transition:left .2s}
@@ -222,6 +222,10 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
 #wCode{display:flex;gap:clamp(3px,1.2vw,6px);justify-content:center}
 #wCode b{display:grid;place-items:center;width:clamp(26px,8vw,38px);height:clamp(36px,11vw,48px);font-size:clamp(19px,6vw,26px);border:3px solid var(--line);border-radius:12px;background:var(--felt);box-shadow:0 4px 0 var(--line);font-family:Fredoka,sans-serif;animation:hop 1.6s ease-in-out infinite}
 #wCode:empty{display:none}
+.wload{display:none;width:min(240px,60vw);height:16px;border:3px solid var(--line);border-radius:99px;overflow:hidden;background:var(--felt)}
+.wload i{display:block;height:100%;width:40%;border-radius:99px;background:repeating-linear-gradient(45deg,var(--acc) 0 10px,#ff8fb5 10px 20px);animation:load 1.3s ease-in-out infinite}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+#waitScr[data-k=host] .wload,#waitScr[data-k=conn] .wload,#waitScr[data-k=bag] .wload{display:block}
 #wBtns{display:grid;gap:10px;justify-items:center}
 .wback{min-height:0;padding:4px 10px;border:0;box-shadow:none;background:none;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .wback:hover:not(:disabled){transform:none;color:var(--ink)}
@@ -299,8 +303,9 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
       <label class="rcard"><input type="radio" name="rule" value="head"><span class="mini" data-k="head"></span><b data-t="r_head"></b><small data-t="s_head"></small></label>
       <label class="rcard"><input type="radio" name="rule" value="one"><span class="mini" data-k="one"></span><b data-t="r_one"></b><small data-t="s_one"></small></label>
       <label class="rcard"><input type="radio" name="rule" value="tail"><span class="mini" data-k="tail"></span><b data-t="r_tail"></b><small data-t="s_tail"></small></label>
-    </div></div></div>
+    </div>
     <label class="memo"><input type="checkbox" id="memo"><span class="sw"></span><span><b data-t="memoT"></b><small data-t="memoS"></small></span></label>
+    </div></div>
     <p class="note" data-t="hostNote"></p>
     <button class="go" id="start" data-t="startBtn"></button>
   </div>
@@ -351,6 +356,7 @@ body.playing .wrap{padding-top:10px;padding-bottom:10px}
     <div class="wpal"><div class="cnd wbig" id="wBig"></div><div class="orbit"><span class="cnd" style="--c:#ffd23a"></span><span class="cnd" style="--c:#4c8dff"></span><span class="cnd" style="--c:#5fd068"></span></div><div class="wshadow"></div></div>
     <h2 id="wTitle" class="dots"></h2>
     <p id="wSub"></p>
+    <div class="wload"><i></i></div>
     <div id="wCode"></div>
     <div class="btns" id="wBtns"></div>
   </div>
@@ -366,7 +372,7 @@ zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'拆一袋糖�
  nick:'你的昵称',nickPh:'比如 小糖',code:'房间号（和朋友填一样的）',newCode:'换一个',rule:'选个玩法',
  r_one:'逐颗吃',s_one:'喊中排头，吃掉 1 颗',r_head:'斩首',s_head:'排头吃到猜中的那颗',r_tail:'断尾',s_tail:'猜中的那颗吃到队尾',
  d_one:'只看排头：喊中排头的颜色，吃掉排头这一颗。',d_head:'从排头找第一颗这个颜色，排头到它全部吃掉。',d_tail:'从排头找第一颗这个颜色，它和后面到队尾全部吃掉。',
- hostNote:'先进房间的人是房主，进房后由房主选玩法。一个房间只能两个人。',startBtn:'开始联机！',howT:'怎么玩？公平吗？',
+ hostNote:'先进房间的人是房主，玩法和记忆辅助都由房主在进房后设置，后进来的人不能改。一个房间只能两个人。',startBtn:'开始联机！',howT:'怎么玩？公平吗？',
  how:'两人各用自己的手机打开这个网址，填同一个房间号。每人随机拆一袋 15 颗糖豆，拖动排好顺序后锁定。然后轮流喊一个颜色，按玩法吃掉对方的豆子，谁先被吃光谁输。对局里可以点“开麦”直接语音。',
  fair:'每颗糖豆都用浏览器的加密随机数抽取，六种颜色概率一样，每颗各抽各的，所以不一定六种都有，也可能某种特别多。颜色不能挑，只能排顺序。对方喊中时只知道“命中”，不知道吃了你几颗、你还剩几颗。你的阵容只存在你自己的手机上；开局双方只交换一个加密指纹（SHA-256），结束后自动公开阵容、核对每一次回答，谁作弊会直接显示出来。',
  logT:'战报',menu:'回到菜单',left:n=>`剩 <b>${n}</b> 颗`,front:'"排头"',ruleNow:r=>`玩法：${r}`,
@@ -383,12 +389,12 @@ zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'拆一袋糖�
  yourLine:'你的阵容',lineOf:n=>`${n} 的阵容`,noRoom:'进不了房间',later:'稍后再试。',needCode:'先填房间号',
  noLib:'联机组件没加载出来，检查一下网络',hostGone:'房间里的人刚离开了',connFail:t=>`连接失败（${t}）`,
  micReq:'🎙️ 申请开麦',micAsking:'等对方同意开麦…',micCancel:'取消申请',micHang:'挂断语音',micAskT:n=>`${n} 想和你开麦聊天`,micYes:'同意',micNoBtn:'先不了',micDenied:'对方暂时不想开麦',micEnded:'语音已挂断',micLive:'语音连上啦，双方都开麦了，戴耳机效果更好',micNo:'没拿到麦克风权限，请在浏览器设置里允许',micWait:'朋友进来后才能连麦',
- quitQ:'结束房间？',quitS:'这一局会作废，对方也会看到房间结束了。',endRoom:'结束房间',byeT:'房间结束了',byeS:n=>`${n} 离开了房间。`,keepOn:'继续玩',langBtn:'EN',copiedBtn:'✓ 已复制邀请链接',invOkS:'粘贴发给朋友（微信、短信都行），朋友点开就直接进这个房间。',toldCode:'我已告诉朋友房间号 →',pickNext:'选玩法 →',nextStep:'好了，下一步：选玩法 →',wJoinT:n=>`${n} 进来啦！`,wJoinS:'下一步：选个玩法',invManS:'浏览器没让自动复制，长按或全选下面的链接复制，再发给朋友。',byeHost:'房间还开着，可以等新朋友进来。',keepWait:'继续等朋友',backRule:'← 返回改玩法',backSet:'← 返回设置',wOppT:'等朋友进来',wOppS:'把这个房间号告诉朋友，或者直接发邀请链接',wHostT:'等房主选玩法',wHostS:n=>`${n} 正在挑今天怎么玩`,wBagT:n=>`${n} 正在排阵容`,wBagS:'偷偷摸摸地排糖豆，马上就好',wConnT:'正在进房间',wConnS:'找找你的朋友在哪里',memoT:'记忆辅助',memoS:'开：显示战报，喊过的颜色会变灰。关：全凭自己记！',pickT:'你是房主，选个玩法',pickS:'对手进来后会直接用这个玩法。',pickOk:'就玩这个！',fullT:'房间满啦',fullS:'这个房间已经有两个人在玩了，换一个房间号吧。',sndOn:'🔊 声音',sndOff:'🔇 静音'},
+ quitQ:'结束房间？',quitS:'这一局会作废，对方也会看到房间结束了。',endRoom:'结束房间',byeT:'房间结束了',byeS:n=>`${n} 离开了房间。`,keepOn:'继续玩',langBtn:'EN',copiedBtn:'✓ 已复制邀请链接',invOkS:'粘贴发给朋友（微信、短信都行），朋友点开就直接进这个房间。',toldCode:'我已告诉朋友房间号 →',pickNext:'选玩法 →',nextStep:'好了，下一步：选玩法 →',wJoinT:n=>`${n} 进来啦！`,wJoinS:'下一步：选个玩法',invManS:'浏览器没让自动复制，长按或全选下面的链接复制，再发给朋友。',byeHost:'房间还开着，可以等新朋友进来。',keepWait:'继续等朋友',backRule:'← 返回改玩法',backSet:'← 返回设置',wOppT:'等朋友进来',wOppS:'把这个房间号告诉朋友，或者直接发邀请链接',wHostT:'房主正在设置规则',wHostS:n=>`${n} 正在定玩法和记忆辅助，设置好就会自动开始，稍等一下～`,wBagT:n=>`${n} 正在排阵容`,wBagS:'偷偷摸摸地排糖豆，马上就好',wConnT:'正在进房间',wConnS:'找找你的朋友在哪里',memoT:'记忆辅助',memoOn:'开',memoOff:'关（全凭自己记）',memoS:'开：显示战报，喊过的颜色会变灰。关：全凭自己记！',pickT:'你是房主，定一下规则',pickS:'只有房主能设置，朋友进来后直接按这个规则玩。',pickOk:'就玩这个！',fullT:'房间满啦',fullS:'这个房间已经有两个人在玩了，换一个房间号吧。',sndOn:'🔊 声音',sndOff:'🔇 静音'},
 en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candies, line them up, and call colors to eat your friend’s!',
  nick:'Your name',nickPh:'e.g. Gummy',code:'Room number (same as your friend’s)',newCode:'New',rule:'Pick a game',
  r_one:'One by one',s_one:'Hit the front, eat 1',r_head:'Behead',s_head:'Eat from the front to the match',r_tail:'Cut the tail',s_tail:'Eat from the match to the end',
  d_one:'Only the front counts: call its color and it gets eaten.',d_head:'Find the first candy of that color from the front; it and everything before it gets eaten.',d_tail:'Find the first candy of that color from the front; it and everything after it gets eaten.',
- hostNote:'Whoever enters the room first is the host and picks the game after joining. Two players per room.',startBtn:'Play online!',howT:'How to play · Is it fair?',
+ hostNote:'Whoever enters the room first is the host and sets the game and memory helper after joining; the second player can’t change them. Two players per room.',startBtn:'Play online!',howT:'How to play · Is it fair?',
  how:'Both players open this site on their own phones and enter the same room number. Each opens a random bag of 15 candies, drags them into order and locks in. Take turns calling a color; candies get eaten according to the game you picked. Lose them all and you’re out. Tap “Mic on” during a game to talk.',
  fair:'Every candy is drawn with the browser’s cryptographic random generator, all six colors equally likely and each candy drawn on its own, so a bag may be missing a color or heavy on one. Nobody picks colors, only the order. When your opponent hits, they only learn it was a hit, not how many they ate or how many you have left. Your line never leaves your phone; players only swap a cryptographic fingerprint (SHA-256) at the start. At the end both lines are revealed and every answer is checked automatically, so cheating shows up.',
  logT:'Game log',menu:'Back to menu',left:n=>`<b>${n}</b> left`,front:'"FRONT"',ruleNow:r=>`Game: ${r}`,
@@ -405,7 +411,7 @@ en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candi
  yourLine:'Your line',lineOf:n=>`${n}’s line`,noRoom:'Couldn’t join the room',later:'Try again in a moment.',needCode:'Enter a room number first',
  noLib:'The online component didn’t load. Check your connection',hostGone:'The other player just left',connFail:t=>`Connection failed (${t})`,
  micReq:'🎙️ Ask to talk',micAsking:'Waiting for your friend to agree…',micCancel:'Cancel request',micHang:'Hang up',micAskT:n=>`${n} wants to voice chat`,micYes:'Sure',micNoBtn:'Not now',micDenied:'Your friend doesn’t want to talk right now',micEnded:'Voice chat ended',micLive:'Voice is on for both of you. Headphones work best',micNo:'Microphone access was blocked. Allow it in your browser settings',micWait:'Voice works once your friend joins',
- quitQ:'End the room?',quitS:'This game will be abandoned and your friend will see the room has ended.',endRoom:'End room',byeT:'Room ended',byeS:n=>`${n} left the room.`,keepOn:'Keep playing',langBtn:'中文',copiedBtn:'✓ Invite link copied',toldCode:'I’ve told my friend the room number →',pickNext:'Pick a game →',nextStep:'Done. Next: pick a game →',wJoinT:n=>`${n} is here!`,wJoinS:'Next: pick a game',invOkS:'Paste it to your friend in any chat app. Opening it takes them straight into this room.',invManS:'Your browser blocked auto-copy. Select the link below, copy it, and send it to your friend.',byeHost:'The room is still open, so someone new can join.',keepWait:'Keep waiting',backRule:'← Change game',backSet:'← Back to settings',wOppT:'Waiting for your friend',wOppS:'Send them this room number, or just share the invite link',wHostT:'Waiting for the host',wHostS:n=>`${n} is picking today’s game`,wBagT:n=>`${n} is lining up candies`,wBagS:'Sneakily arranging… almost done',wConnT:'Joining the room',wConnS:'Looking for your friend',memoT:'Memory helper',memoS:'On: show the game log and grey out colors you’ve called. Off: it’s all in your head!',pickT:'You’re the host: pick a game',pickS:'Your friend will play by this rule.',pickOk:'Let’s play this!',fullT:'Room is full',fullS:'Two people are already playing in this room. Try another room number.',sndOn:'🔊 Sound',sndOff:'🔇 Muted'}};
+ quitQ:'End the room?',quitS:'This game will be abandoned and your friend will see the room has ended.',endRoom:'End room',byeT:'Room ended',byeS:n=>`${n} left the room.`,keepOn:'Keep playing',langBtn:'中文',copiedBtn:'✓ Invite link copied',toldCode:'I’ve told my friend the room number →',pickNext:'Pick a game →',nextStep:'Done. Next: pick a game →',wJoinT:n=>`${n} is here!`,wJoinS:'Next: pick a game',invOkS:'Paste it to your friend in any chat app. Opening it takes them straight into this room.',invManS:'Your browser blocked auto-copy. Select the link below, copy it, and send it to your friend.',byeHost:'The room is still open, so someone new can join.',keepWait:'Keep waiting',backRule:'← Change game',backSet:'← Back to settings',wOppT:'Waiting for your friend',wOppS:'Send them this room number, or just share the invite link',wHostT:'The host is setting the rules',wHostS:n=>`${n} is choosing the game and memory helper. You’ll start automatically once they’re done.`,wBagT:n=>`${n} is lining up candies`,wBagS:'Sneakily arranging… almost done',wConnT:'Joining the room',wConnS:'Looking for your friend',memoT:'Memory helper',memoOn:'on',memoOff:'off (all in your head)',memoS:'On: show the game log and grey out colors you’ve called. Off: it’s all in your head!',pickT:'You’re the host: set the rules',pickS:'Only the host can change these. Your friend plays by them.',pickOk:'Let’s play this!',fullT:'Room is full',fullS:'Two people are already playing in this room. Try another room number.',sndOn:'🔊 Sound',sndOff:'🔇 Muted'}};
 const qs=new URLSearchParams(location.search);
 let LANG=(()=>{const q=qs.get('lang');if(q==='en'||q==='zh')return q;try{const s=localStorage.getItem('mm-lang');if(s==='en'||s==='zh')return s}catch(e){}return /^zh/i.test(navigator.language||'')?'zh':'en'})();
 const T=k=>S[LANG][k];
@@ -456,8 +462,8 @@ const save=()=>{try{localStorage.setItem('mm-opts',JSON.stringify(store))}catch(
 const ruleSel=()=>(document.querySelector('input[name=rule]:checked')||{}).value||'head';
 $('#nick').value=store.nick||'';$('#code').value=store.code||String(1000+rnd(9000));
 $('#memo').checked=store.memo!==false;
-const memoApply=()=>document.body.classList.toggle('nomemo',!$('#memo').checked);memoApply();
-$('#memo').onchange=()=>{memoApply();keep()};
+const memoApply=on=>document.body.classList.toggle('nomemo',on===false);
+$('#memo').onchange=()=>keep();
 (document.querySelector(`input[name=rule][value=${store.v===2&&RULES.includes(store.rule)?store.rule:'head'}]`)).checked=true;
 const keep=()=>{store={v:2,memo:$('#memo').checked,rule:ruleSel(),nick:$('#nick').value.trim(),code:$('#code').value.trim()};save()};
 for(const el of document.querySelectorAll('#nick,#code,input[name=rule]'))el.addEventListener('change',keep);
@@ -588,7 +594,7 @@ function showWait(v){
   const go=`<button class="go" id="goBag">${k==='joined'?T('pickNext'):N.copied?T('nextStep'):T('toldCode')}</button>`,inv=`<button id="invite">${T('invite')}</button><div id="invMsg"></div>`;
   const btns=k==='invite'?inv+go+`<button class="endR wback">${T('backSet')}</button>`:k==='joined'?go:(k==='opp'?inv:'')+`<button class="endR wback">${T('backSet')}</button>`;
   if($('#wBtns').dataset.k!==k){$('#wBtns').innerHTML=btns;$('#wBtns').dataset.k=k}
-  const g=$('#goBag');if(g)g.onclick=()=>{N.ready=true;render();pickRule(()=>{N.rule=ruleSel();keep();netNewGame(1)})};
+  const g=$('#goBag');if(g)g.onclick=()=>{N.ready=true;render();pickRule(()=>{N.rule=ruleSel();N.memo=$('#memo').checked;keep();netNewGame(1)})};
   if($('#wBig').dataset.c==null){$('#wBig').dataset.c=1;$('#wBig').style.setProperty('--c','#ff4f8b')}
 }
 function render(){
@@ -611,7 +617,7 @@ function confetti(){
 // ———— 拆袋 + 拖动排阵容 ————
 const BAG=()=>`<svg viewBox="0 0 150 170" width="150" height="170" aria-hidden="true"><g class="body"><path d="M18 40 Q12 150 30 162 L120 162 Q138 150 132 40 Z" fill="#ff4f8b" stroke="#4a2140" stroke-width="4"/><ellipse cx="45" cy="70" rx="10" ry="18" fill="#fff" opacity=".35"/>${[['#ff5a5f',50,98],['#4c8dff',78,110],['#ffd23a',104,94],['#5fd068',62,130],['#ff9a3c',94,132]].map(([c,x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="#4a2140" stroke-width="3"/><circle cx="${x-4}" cy="${y-1}" r="2" fill="#2b1020"/><circle cx="${x+4}" cy="${y-1}" r="2" fill="#2b1020"/>`).join('')}<text x="75" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">${T('bagLbl')}</text></g><g class="top"><path d="M18 40 L132 40 L132 22 L124 30 L116 22 L108 30 L100 22 L92 30 L84 22 L76 30 L68 22 L60 30 L52 22 L44 30 L36 22 L28 30 L18 22 Z" fill="#4fd6b6" stroke="#4a2140" stroke-width="4" stroke-linejoin="round"/></g></svg>`;
 function openBag(title,sub,rule,done){
-  cover(`<div class="arr"><div class="aL"><h2>${title}</h2><p>${sub}</p><p style="color:var(--ink)"><b>${T('ruleNow')(T('r_'+rule))}</b> · ${T('d_'+rule)}</p><button class="bag" id="bag" aria-label="${T('tear')}">${BAG()}</button><p class="disp" style="color:var(--ink)" id="bagTip">${T('tap')}</p><div class="btns" id="bagBtns"></div><button class="small" id="bagBack"></button></div><div class="desk" id="bagDesk" hidden><div class="board" id="bagRow"></div><div class="youEdge">${T('youEdge')}</div></div></div>`);$('#cardBox').classList.add('arrc');
+  cover(`<div class="arr"><div class="aL"><h2>${title}</h2><p>${sub}</p><p style="color:var(--ink)"><b>${T('ruleNow')(T('r_'+rule))}</b> · ${T('d_'+rule)}</p><p style="color:var(--ink)">${T('memoT')}：<b>${N.memo===false?T('memoOff'):T('memoOn')}</b></p><button class="bag" id="bag" aria-label="${T('tear')}">${BAG()}</button><p class="disp" style="color:var(--ink)" id="bagTip">${T('tap')}</p><div class="btns" id="bagBtns"></div><button class="small" id="bagBack"></button></div><div class="desk" id="bagDesk" hidden><div class="board" id="bagRow"></div><div class="youEdge">${T('youEdge')}</div></div></div>`);$('#cardBox').classList.add('arrc');
   $('#bag').onclick=()=>{
     if($('#bag').classList.contains('torn'))return;
     $('#bag').classList.add('torn');snd('tear');const line=newLine();
@@ -703,7 +709,7 @@ function oppPeer(){
   return ps.find(p=>p.presence.game===N.game)||ps[0]||null;
 }
 // 公开状态：g = 我喊过的颜色序列；a = 我对对方每次喊色的回答（'-' 没有，否则是第一颗同色豆的位置，36 进制）
-function pushP(){if(N.room)N.room.presence({v:3,nick:N.nick,game:N.game,hash:N.hash||'',g:N.g,a:N.a,rule:N.rule,combo:false,host:N.room.host,rev:N.rev||null}).catch(()=>{})}
+function pushP(){if(N.room)N.room.presence({v:3,nick:N.nick,game:N.game,hash:N.hash||'',g:N.g,a:N.a,rule:N.rule,memo:N.memo!==false,combo:false,host:N.room.host,rev:N.rev||null}).catch(()=>{})}
 const oppNick=op=>okS(String(op.nick||'').replace(/^@+/,''),/^[^<>]*$/,10)||'@opp';
 const myNick=()=>N.nick||'@me';
 function myNickRef(){return myNick()}
@@ -762,6 +768,7 @@ async function netEnd(w){
   $('#again').onclick=()=>netNewGame(N.game+1);$('#menuB').onclick=toMenu;
 }
 function netNewGame(game){
+  memoApply(N.memo);
   N.game=game;N.line=null;N.hash='';N.g='';N.a='';N.rev=null;N.endShown=false;N.last=null;lastNetLog=0;fxLen=0;resetBoard();prevR=[FULL,FULL];pushP();
   openBag(T('roomBag')(esc(N.code)),T('roomBagS'),N.rule,async line=>{
     N.line=line;N.salt=hex(crypto.getRandomValues(new Uint8Array(16)));N.hash=await sha(line.join('')+N.salt);pushP();cover('');render();
@@ -769,7 +776,7 @@ function netNewGame(game){
   const bb=$('#bagBack');
   if(N.room&&N.room.host){bb.textContent=T('backRule');bb.onclick=()=>{ // 房主回去改玩法：先告诉对方玩法作废
     N.rule=null;N.line=null;N.hash='';N.g='';N.a='';pushP();render();
-    pickRule(()=>{N.rule=ruleSel();keep();netNewGame(N.game+1)})}}
+    pickRule(()=>{N.rule=ruleSel();N.memo=$('#memo').checked;keep();netNewGame(N.game+1)})}}
   else{bb.textContent=T('backSet');bb.onclick=toMenu}
 }
 // 房主进房后选玩法；后进来的人不用选，直接用房主的
@@ -783,7 +790,7 @@ async function startNet(){
   const code=$('#code').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
   if(!code){$('#code').focus();$('#code').placeholder=T('needCode');return}
   keep();
-  Object.assign(N,{copied:false,ready:true,fullShown:false,oppName:'',code,nick:$('#nick').value.trim().replace(/^@+/,'').slice(0,10),rule:null,game:0,hash:'',line:null,room:null});
+  Object.assign(N,{memo:true,copied:false,ready:true,fullShown:false,oppName:'',code,nick:$('#nick').value.trim().replace(/^@+/,'').slice(0,10),rule:null,game:0,hash:'',line:null,room:null});
   G={mode:'net',view:netView};showGame();render();
   try{N.room=await peerRoom(code);wireMic(N.room)}catch(e){cover(`<h2>${T('noRoom')}</h2><p>${esc(e&&e.msg||'')} ${T('later')}</p><div class="btns"><button class="go" id="menuB">${T('toMenu')}</button></div>`);$('#menuB').onclick=toMenu;return}
   // 房主用自己选的玩法开局；加入的人等房主的玩法到了再拆袋
@@ -792,7 +799,7 @@ async function startNet(){
     if(G.mode!=='net')return;
     if(N.room.bye&&N.room.host){N.room.bye=false; // 房主：房间还在，可以继续等新朋友
       const on=N.oppName||T('opp');homeRule();cover(`<h2>${esc(T('byeS')(on))}</h2><p>${T('byeHost')}</p><div class="btns"><button class="go" id="keepW">${T('keepWait')}</button><button class="endR">${T('backSet')}</button></div>`);
-      $('#keepW').onclick=()=>{cover('');if(N.rule)netNewGame(N.game+1);else pickRule(()=>{N.rule=ruleSel();keep();netNewGame(N.game+1)})};return}
+      $('#keepW').onclick=()=>{cover('');if(N.rule)netNewGame(N.game+1);else pickRule(()=>{N.rule=ruleSel();N.memo=$('#memo').checked;keep();netNewGame(N.game+1)})};return}
     if(N.room.bye&&!N.fullShown){N.fullShown=true;const on=N.oppName||T('opp'),r=N.room;N.room=null;try{N.unsub&&N.unsub();r.leave()}catch(e){}homeRule();cover(`<h2>${T('byeT')}</h2><p>${esc(T('byeS')(on))}</p><div class="btns"><button class="go" id="menuB">${T('toMenu')}</button></div>`);$('#menuB').onclick=toMenu;return}
     {const o=oppPeer();if(o)N.oppName=nm(oppNick(o.presence))}
     if(N.room.full&&!N.fullShown){N.fullShown=true;const r=N.room;N.room=null;try{N.unsub&&N.unsub();r.leave()}catch(e){}cover(`<h2>${T('fullT')}</h2><p>${T('fullS')}</p><div class="btns"><button class="go" id="menuB">${T('toMenu')}</button></div>`);$('#menuB').onclick=toMenu;return}
@@ -800,7 +807,7 @@ async function startNet(){
       if(o&&o.presence.host===true){
         const hr=o.presence.rule,hg=Number.isInteger(o.presence.game)?o.presence.game:1;
         if(N.rule&&hr==null){N.rule=null;N.line=null;N.hash='';N.g='';N.a='';pushP();cover('')} // 房主回去改玩法了
-        else if(!N.rule&&RULES.includes(hr)){N.rule=hr;netNewGame(Math.max(1,hg))}
+        else if(!N.rule&&RULES.includes(hr)){N.rule=hr;N.memo=o.presence.memo!==false;netNewGame(Math.max(1,hg))}
       }}
     render();
   });
@@ -842,7 +849,7 @@ function netGuess(c){const v=netView();if(!v.myTurn)return;snd('call');N.g+=Stri
 // ———— 通用 ————
 function showGame(){document.body.classList.add('playing');$('#menu').hidden=true;$('#game').hidden=false;$('#log').innerHTML='';mic='off';micAskBox(false);micBtn()}
 function toMenu(){
-  $('#waitScr').hidden=true;homeRule();mic='off';micAskBox(false);cover('');if(N.room){try{N.unsub&&N.unsub();N.room.leave()}catch(e){}N.room=null}
+  memoApply(true);$('#waitScr').hidden=true;homeRule();mic='off';micAskBox(false);cover('');if(N.room){try{N.unsub&&N.unsub();N.room.leave()}catch(e){}N.room=null}
   G={};resetBoard();document.body.classList.remove('playing');$('#game').hidden=true;$('#menu').hidden=false;
 }
 $('#start').onclick=startNet;
