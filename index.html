@@ -4,131 +4,181 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>糖果大逃杀</title>
-<meta name="claude:search" content="糖果大逃杀：两人轮流猜对方排头糖豆颜色的心理博弈小游戏。每人随机拆一袋15颗六色彩豆排成一队，猜中对方排头的颜色就吃掉它，谁的豆子先被吃光谁输。可以和电脑对战、同一部手机两人轮流玩，或开房间联机，联机用加密指纹保证双方阵容公平。">
+<meta name="description" content="糖果大逃杀 Candy Royale：两人联机猜色对战小游戏。随机拆一袋15颗彩豆，自己拖动排好队，轮流喊颜色吃掉对方的豆子。三种规则，中英双语，可连麦。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 小卖部桌上的对赌游戏：轻松、紧张、一点点坏笑
-   IDEA: 两排挡板后面的糖豆队伍，中间是喊颜色的按钮
-   PICTURE: 上面一排背面朝上的神秘豆，下面一排你自己的彩豆，排头发光
-   COLOUR and TYPE: 柠檬黄底、可可棕字、樱桃红强调；夜里是可可色桌面；ZCOOL 快乐体做标题
-   LAYOUT: 对手队列 / 喊色区 / 我的队列 纵向叠放，战报在下，窄屏同样纵向 */
-:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1d130f);--ink:light-dark(#2b1a12,#fff1dc);--panel:light-dark(#fffaf0,#2b1d17);--line:light-dark(#2b1a12,#5a4034);--acc:#e8364f;--soft:light-dark(#7a5a46,#c9ab93);--felt:light-dark(#fff3d6,#33231b)}
+/* VOICE: 软萌、热闹、像贴纸本——糖豆是有表情的小角色
+   IDEA: 一张贴满糖果贴纸的粉色桌垫，糖豆排队等着被“吃”
+   PICTURE: 会眨眼、脸红的圆糖豆；排头那颗会蹦；拆袋时糖豆掉出来
+   COLOUR and TYPE: 草莓牛奶粉底 + 撒糖点点，深莓色描边，亮粉强调，薄荷绿辅助；ZCOOL 快乐体 + Fredoka
+   LAYOUT: 菜单：昵称/房间号 → 三张规则卡 → 大按钮；对局：对手进度条 / 喊色区 / 我的队列 */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffe1ee,#2a1531);--ink:light-dark(#4a2140,#ffe9f4);--panel:light-dark(#fff,#3b2045);--line:light-dark(#4a2140,#140912);
+ --acc:#ff4f8b;--mint:#4fd6b6;--sun:#ffcf3a;--soft:light-dark(#9a6a88,#d9a9c6);--felt:light-dark(#fff4f9,#321a3a);--tray:light-dark(#ffe9f3,#24112a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
-.disp,h1,h2,h3{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400}
-.wrap{max-width:980px;margin:auto;padding:16px max(4vw,14px) 40px}
-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:12px}
-h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0}
+body{margin:0;color:var(--ink);font:16px/1.55 "Fredoka","ZCOOL KuaiLe",system-ui,sans-serif;overflow-x:clip;
+ background:var(--bg) radial-gradient(circle,#ff9cc1 0 2.5px,transparent 3px) 0 0/46px 46px,var(--bg);
+ background-image:radial-gradient(circle,light-dark(#ffb3cf,#4a2652) 0 3px,transparent 3.5px),radial-gradient(circle,light-dark(#b6ecdf,#2f4a4a) 0 3px,transparent 3.5px),radial-gradient(circle,light-dark(#ffe59a,#4a4026) 0 3px,transparent 3.5px);
+ background-size:70px 70px,90px 90px,110px 110px;background-position:0 0,35px 50px,60px 20px}
+h1,h2,h3,.disp{font-family:"ZCOOL KuaiLe","Fredoka",sans-serif;font-weight:400}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] .disp{font-family:"Fredoka","ZCOOL KuaiLe",sans-serif;font-weight:700}
+.wrap{max-width:860px;margin:auto;padding:14px max(4vw,14px) 40px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px;position:relative;padding-right:84px}
+.mascot{width:clamp(64px,13vw,92px);flex:none;animation:wave 2.4s ease-in-out infinite;transform-origin:50% 90%}
+h1{font-size:clamp(34px,7vw,52px);line-height:1;margin:0;color:var(--ink);text-shadow:3px 3px 0 var(--panel),5px 5px 0 var(--line)}
 h1 span{color:var(--acc)}
-.sub{color:var(--soft);font-size:14px;flex:1 1 260px}
-.box{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:0 5px 0 var(--line)}
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}
-.mode{text-align:left;display:grid;gap:4px;padding:16px 18px;min-height:110px;border-radius:20px}
-.mode b{font-family:"ZCOOL KuaiLe",sans-serif;font-weight:400;font-size:24px}
-.mode span{font-size:14px;color:var(--soft)}
-.opts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:15px}
-.opts label{display:flex;gap:6px;align-items:center;min-height:44px}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
-input[type=text],select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);width:9em}
-button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--line);transition:transform .08s}
-button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button:disabled{opacity:.4;cursor:not-allowed}
-.go{background:var(--acc);color:#fff;font-family:"ZCOOL KuaiLe",sans-serif;font-size:22px;padding:0 26px}
-#menu{display:flex;flex-direction:column}#menu .modes{order:2;grid-template-columns:minmax(0,1fr)}
-#menu .mode{background:var(--acc);color:#fff;text-align:center;justify-items:center}#menu .mode span{color:#ffe3e8}
-.fair{font-size:13px;color:var(--soft);margin:12px 0 0}
-/* 桌面 */
-.table{background:var(--felt);border:2px solid var(--line);border-radius:24px;padding:16px clamp(10px,3vw,22px);display:grid;gap:14px;box-shadow:0 6px 0 var(--line)}
-.side{display:grid;gap:6px}
+.sub{color:var(--soft);font-size:14px;margin:4px 0 0}
+.lang{position:absolute;top:6px;right:0;min-height:40px;font-size:15px;padding:0 14px}
+.card,.box,.table{background:var(--panel);border:3px solid var(--line);border-radius:28px;box-shadow:0 7px 0 var(--line)}
+.box{padding:18px clamp(14px,3vw,24px)}
+.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.field label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.code{display:flex;gap:8px}
+input[type=text]{font:inherit;font-size:18px;min-height:50px;padding:0 16px;border-radius:999px;border:3px solid var(--line);background:var(--felt);color:var(--ink);width:100%}
+button{font:inherit;font-size:16px;font-weight:600;min-height:46px;padding:0 18px;border-radius:999px;border:3px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .12s cubic-bezier(.3,1.8,.5,1)}
+button:hover:not(:disabled){transform:translateY(-2px) scale(1.03)}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible,input:focus-visible,.rcard:focus-within{outline:3px solid var(--mint);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.go{background:var(--acc);color:#fff;font-family:"ZCOOL KuaiLe","Fredoka",sans-serif;font-size:24px;font-weight:400;padding:0 30px;min-height:54px;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+html[lang=en] .go{font-family:"Fredoka",sans-serif;font-weight:700}
+.icon{padding:0 14px;flex:none}
+.rlabel{margin:18px 0 8px;font-size:14px;color:var(--soft)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rcard{position:relative;display:grid;gap:6px;justify-items:center;text-align:center;padding:14px 8px 12px;border:3px solid var(--line);border-radius:22px;background:var(--felt);cursor:pointer;transition:transform .15s}
+.rcard input{position:absolute;opacity:0;pointer-events:none}
+.rcard b{font-size:20px;font-family:"ZCOOL KuaiLe","Fredoka",sans-serif;font-weight:400;line-height:1.1}
+html[lang=en] .rcard b{font-family:"Fredoka",sans-serif;font-weight:700;font-size:17px}
+.rcard small{font-size:13px;color:var(--soft);line-height:1.35}
+.rcard:has(input:checked){background:light-dark(#ffd0e2,#5a2850);transform:translateY(-3px);box-shadow:0 5px 0 var(--line)}
+.rcard:has(input:checked)::after{content:"";position:absolute;top:-10px;right:-8px;width:28px;height:28px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat;border:3px solid var(--line)}
+.mini{display:flex;gap:3px}
+.mini i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--line)}
+.mini i.x{opacity:.25;border-style:dashed}
+.note{font-size:13px;color:var(--soft);margin:10px 2px 0}
+#start{width:100%;margin-top:18px;min-height:64px;font-size:28px}
+details{margin-top:16px;background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:4px 18px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+details p{font-size:14px;color:var(--soft);margin:6px 0 12px}
+/* 糖豆：渐变光泽 + 一张 SVG 小脸 */
+.cnd{--face:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='25' cy='60' rx='8' ry='5' fill='%23ff7aa8' opacity='.7'/%3E%3Cellipse cx='75' cy='60' rx='8' ry='5' fill='%23ff7aa8' opacity='.7'/%3E%3Cellipse cx='36' cy='47' rx='7' ry='9' fill='%232b1020'/%3E%3Cellipse cx='64' cy='47' rx='7' ry='9' fill='%232b1020'/%3E%3Ccircle cx='38.5' cy='43' r='2.8' fill='white'/%3E%3Ccircle cx='66.5' cy='43' r='2.8' fill='white'/%3E%3Cpath d='M42 62 Q50 70 58 62' stroke='%232b1020' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+ width:100%;height:100%;border-radius:50%;border:2px solid var(--line);
+ background:var(--face) center/100% no-repeat,radial-gradient(circle at 30% 25%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,0) 22%),radial-gradient(circle at 50% 45%,var(--c) 55%,color-mix(in srgb,var(--c),#000 25%) 100%);
+ box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.slot{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.crumb{width:46%;height:46%;border-radius:50%;border:2px dashed var(--soft);opacity:.45}
+.slot.front .cnd{animation:hop 1s ease-in-out infinite;box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--acc)}
+.slot.front::after{content:var(--front);position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:#fff;background:var(--acc);border-radius:99px;padding:0 6px;white-space:nowrap}
+.slot.just .crumb{animation:pop .6s}
+.drop .cnd{animation:fall .5s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes hop{0%,100%{transform:translateY(0) scaleY(1)}40%{transform:translateY(-5px) scaleY(1.04)}55%{transform:translateY(0) scaleY(.92)}}
+@keyframes pop{0%{transform:scale(2.6);opacity:1;border-color:var(--acc)}100%{transform:scale(1)}}
+@keyframes fall{from{transform:translateY(-140px) rotate(-120deg);opacity:0}}
+@keyframes wave{50%{transform:rotate(-6deg) translateY(-2px)}}
+/* 对局 */
+.table{padding:16px clamp(12px,3vw,24px);display:grid;gap:16px}
 .who{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .who h3{margin:0;font-size:22px}
 .who .n{font-size:14px;color:var(--soft);white-space:nowrap}
-.who .n b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
-.row{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(2px,.8vw,7px);padding:10px clamp(6px,1.5vw,12px) 22px;border-radius:16px;background:light-dark(#f3e3bf,#241812);position:relative}
-.slot{position:relative;aspect-ratio:1;display:grid;place-items:center}
-.cnd{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 7%,var(--c) 24%,color-mix(in srgb,var(--c),#000 38%) 100%);box-shadow:0 2px 0 rgba(0,0,0,.25)}
-.cnd.hid{--c:#b9a38f;background:radial-gradient(circle at 32% 28%,#fff 0 6%,#cdb8a4 22%,#6e5646 100%);display:grid;place-items:center;color:#fff;font:700 clamp(9px,1.8vw,15px)/1 sans-serif}
-.crumb{width:40%;height:40%;border-radius:50%;border:2px dashed var(--soft);opacity:.5}
-.slot.front .cnd{outline:3px solid var(--acc);outline-offset:2px;animation:bob 1.2s ease-in-out infinite}
-.slot.front::after{content:var(--front);position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:11px;color:var(--acc);white-space:nowrap;margin-top:3px}
-.bag+p+#bagRow .slot,#bagRow .slot{cursor:pointer}
-#bagRow .slot.sel .cnd{outline:3px dashed var(--acc);outline-offset:2px;transform:translateY(-6px)}
-.meter{height:14px;border-radius:9px;background:light-dark(#f3e3bf,#241812);border:2px solid var(--line);overflow:hidden}
-.meter i{display:block;height:100%;width:100%;background:var(--acc);transition:width .5s}
-.slot.just .crumb{animation:pop .6s}
-.drop .cnd{animation:fall .45s cubic-bezier(.3,1.5,.5,1) backwards}
-@keyframes bob{50%{transform:translateY(-3px)}}
-@keyframes pop{0%{transform:scale(2.4);opacity:1;border-color:var(--acc)}100%{transform:scale(1)}}
-@keyframes fall{from{transform:translateY(-120px) rotate(-90deg);opacity:0}}
-.mid{display:grid;gap:10px;justify-items:center;text-align:center;padding:4px 0}
-#status{font-family:"ZCOOL KuaiLe",sans-serif;font-size:clamp(20px,3.6vw,28px);line-height:1.2;min-height:1.2em}
+.who .n b{font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums}
+.meter{height:20px;border-radius:99px;background:var(--tray);border:3px solid var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:100%;border-radius:99px;background:repeating-linear-gradient(-45deg,var(--acc) 0 10px,#ff77a6 10px 20px);transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.row{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(2px,.8vw,7px);padding:12px clamp(6px,1.5vw,12px) 26px;border-radius:20px;background:var(--tray);border:3px dashed light-dark(#ffb3cf,#5a2850)}
+.mid{display:grid;gap:12px;justify-items:center;text-align:center}
+#status{font-family:"ZCOOL KuaiLe","Fredoka",sans-serif;font-size:clamp(22px,4vw,30px);line-height:1.2;min-height:1.2em}
+html[lang=en] #status{font-family:"Fredoka",sans-serif;font-weight:700}
 #last{font-size:15px;color:var(--soft);min-height:1.5em}
-.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1.6vw,14px);width:min(100%,560px)}
-.pad button{aspect-ratio:1;min-height:44px;padding:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 6%,var(--c) 24%,color-mix(in srgb,var(--c),#000 35%) 100%);color:#fff;font-family:"ZCOOL KuaiLe",sans-serif;font-size:clamp(16px,3.4vw,24px);text-shadow:0 1px 2px rgba(0,0,0,.6);position:relative}
-.pad button.tried::after{content:"";position:absolute;inset:18%;border-radius:50%;background:linear-gradient(45deg,transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,#fff 46% 54%,transparent 54%);opacity:.85}
-.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:14px}
-#log{list-style:none;padding:0;margin:8px 0 0;font-size:14px;display:grid;gap:3px;max-height:220px;overflow:auto}
-#log .hit{color:var(--acc);font-weight:700}
-.dot{display:inline-block;width:.9em;height:.9em;border-radius:50%;vertical-align:-.1em;background:var(--c);box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}
-/* 遮罩 */
-#cover{position:fixed;inset:0;background:color-mix(in srgb,var(--bg),transparent 6%);display:grid;place-items:center;padding:16px;z-index:5;overflow:auto}
+.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1.6vw,16px);width:min(100%,560px)}
+.pad button{display:grid;gap:4px;justify-items:center;padding:0;background:none;border:0;box-shadow:none;min-height:0;color:var(--ink);font-size:clamp(12px,2.6vw,16px)}
+.pad button .cnd{aspect-ratio:1;height:auto;border-width:3px;box-shadow:0 4px 0 var(--line)}
+.pad button:disabled{opacity:1;cursor:default}.pad button:disabled .cnd{filter:saturate(.35) brightness(1.08);box-shadow:0 2px 0 var(--line)}
+.pad button.tried .cnd{filter:grayscale(1) opacity(.45)}
+.pad button.tried span{text-decoration:line-through;color:var(--soft)}
+#ruleTag{font-size:13px;color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:18px}
+#log{list-style:none;padding:0;margin:8px 0 0;font-size:14px;display:grid;gap:4px;max-height:220px;overflow:auto}
+#log .hit{color:var(--acc);font-weight:600}
+.dot{display:inline-block;width:1em;height:1em;border-radius:50%;vertical-align:-.15em;background:var(--c);border:2px solid var(--line)}
+#mic.go{font-size:16px;min-height:46px;padding:0 18px}
+/* 遮罩卡片 */
+#cover{position:fixed;inset:0;background:color-mix(in srgb,var(--bg),transparent 8%);display:grid;place-items:center;padding:16px;z-index:5;overflow:auto}
 #cover[hidden]{display:none}
-.card{background:var(--panel);border:3px solid var(--line);border-radius:24px;padding:22px clamp(16px,4vw,30px);text-align:center;box-shadow:0 10px 0 var(--line);width:min(100%,620px);display:grid;gap:12px;justify-items:center}
-.card h2{font-size:clamp(26px,5vw,36px);margin:0;line-height:1.1}
+.card{padding:22px clamp(14px,4vw,30px);text-align:center;width:min(100%,640px);display:grid;gap:12px;justify-items:center;position:relative;overflow:hidden}
+.card h2{font-size:clamp(28px,5.5vw,38px);margin:0;line-height:1.1}
 .card p{margin:0;color:var(--soft)}
 .card .row{width:100%}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.bag{width:150px;height:170px;cursor:pointer;background:none;border:0;box-shadow:none;padding:0}
+.bag{width:150px;height:170px;cursor:pointer;background:none;border:0;box-shadow:none;padding:0;min-height:0}
 .bag .top{transition:transform .5s,opacity .5s;transform-origin:20% 100%}
 .bag.torn .top{transform:translate(30px,-50px) rotate(25deg);opacity:0}
-.bag:hover:not(.torn) .body{transform:rotate(-2deg);transform-origin:50% 100%}
-.lang{position:absolute;top:14px;right:max(4vw,14px);min-height:40px;font-size:15px;padding:0 12px}
-header{position:relative;padding-right:90px}
-html[lang=en] .pad button{font-size:clamp(11px,2.4vw,17px)}
+.bag:not(.torn){animation:wave 1.6s ease-in-out infinite}
 .lbl{font-size:13px;color:var(--soft);width:100%;text-align:left}
-@media(max-width:600px){.row{padding:8px 4px 20px}.slot.front::after{font-size:10px}.mode{min-height:0}}
+/* 拖动排阵 */
+#bagRow{touch-action:none;user-select:none;-webkit-user-select:none}
+#bagRow.ready .slot{cursor:grab}
+#bagRow .slot.sel .cnd{transform:translateY(-7px) scale(1.12);box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--mint)}
+#bagRow .slot.dragging .cnd{opacity:.25;border-style:dashed}
+#bagRow .num{position:absolute;top:calc(100% + 2px);font-size:10px;color:var(--soft);font-style:normal}
+#bagRow .slot:first-child .num{color:#fff;background:var(--acc);border-radius:99px;padding:0 5px;font-weight:700}
+.ghost{position:fixed;z-index:9;pointer-events:none;transform:translate(-50%,-60%) scale(1.35) rotate(-8deg);filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+.confetti{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:conf 2.2s linear forwards;pointer-events:none}
+@keyframes conf{to{transform:translateY(620px) rotate(720deg);opacity:0}}
+@media(max-width:600px){
+ .field{grid-template-columns:minmax(0,1fr)}
+ .rules{gap:6px}.rcard{padding:12px 4px 10px}.rcard small{font-size:12px}.mini i{width:10px;height:10px}
+ .row{padding:8px 4px 22px}
+ #bagRow{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 14px;padding:12px 14px 24px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1 data-t="h1"></h1>
-  <div class="sub" data-t="sub"></div>
+  <svg class="mascot" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M18 70 Q4 62 8 50" stroke="#4a2140" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M102 66 Q118 52 110 40" stroke="#4a2140" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="60" cy="64" r="44" fill="#ff4f8b" stroke="#4a2140" stroke-width="5"/>
+    <ellipse cx="44" cy="44" rx="12" ry="7" fill="#fff" opacity=".75" transform="rotate(-25 44 44)"/>
+    <ellipse cx="34" cy="76" rx="8" ry="5" fill="#ffb3cf"/><ellipse cx="86" cy="76" rx="8" ry="5" fill="#ffb3cf"/>
+    <ellipse cx="47" cy="63" rx="6" ry="8" fill="#2b1020"/><ellipse cx="73" cy="63" rx="6" ry="8" fill="#2b1020"/>
+    <circle cx="49" cy="59" r="2.4" fill="#fff"/><circle cx="75" cy="59" r="2.4" fill="#fff"/>
+    <path d="M52 78 Q60 87 68 78" stroke="#2b1020" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div>
+    <h1 data-t="h1"></h1>
+    <p class="sub" data-t="sub"></p>
+  </div>
   <button class="lang" id="lang" aria-label="Switch language / 切换语言"></button>
 </header>
 
 <section id="menu">
-  <div class="modes">
-    <button class="mode" data-mode="net"><b data-t="mNet"></b><span data-t="mNetS"></span></button>
-  </div>
   <div class="box">
-    <div class="opts">
-      <label><span data-t="rule"></span> <select id="optRule" style="width:auto"><option value="one" data-t="r_one"></option><option value="head" data-t="r_head"></option><option value="tail" data-t="r_tail"></option></select></label>
+    <div class="field">
+      <label><span data-t="nick"></span><input type="text" id="nick" maxlength="10"></label>
+      <label><span data-t="code"></span><span class="code"><input type="text" id="code" maxlength="12" inputmode="numeric"><button class="icon" id="newCode" data-t="newCode"></button></span></label>
     </div>
-    <p class="fair" id="ruleDesc" style="margin:2px 0 6px"></p>
-    <div class="opts">
-      <label><input type="checkbox" id="optCombo"> <span data-t="combo"></span></label>
-      <label><input type="checkbox" id="optHint" checked> <span data-t="hint"></span></label>
+    <div class="rlabel" data-t="rule"></div>
+    <div class="rules" role="radiogroup" id="rules">
+      <label class="rcard"><input type="radio" name="rule" value="one"><span class="mini" data-k="one"></span><b data-t="r_one"></b><small data-t="s_one"></small></label>
+      <label class="rcard"><input type="radio" name="rule" value="head"><span class="mini" data-k="head"></span><b data-t="r_head"></b><small data-t="s_head"></small></label>
+      <label class="rcard"><input type="radio" name="rule" value="tail"><span class="mini" data-k="tail"></span><b data-t="r_tail"></b><small data-t="s_tail"></small></label>
     </div>
-    <div class="opts" id="netOpts" style="margin-top:6px">
-      <label><span data-t="nick"></span> <input type="text" id="nick" maxlength="10"></label>
-      <label><span data-t="code"></span> <input type="text" id="code" maxlength="12" inputmode="numeric" placeholder="8848"></label>
-      <button id="newCode" data-t="newCode"></button>
-    </div>
+    <p class="note" data-t="hostNote"></p>
+    <button class="go" id="start" data-t="startBtn"></button>
   </div>
-  <div style="order:3">
-    <p class="fair" data-t="fair"></p>
-    <p class="fair" data-t="netNote"></p>
-  </div>
+  <details>
+    <summary data-t="howT"></summary>
+    <p data-t="how"></p>
+    <p data-t="fair"></p>
+  </details>
 </section>
 
 <section id="game" hidden>
   <div class="table">
-    <div class="side">
+    <div>
       <div class="who"><h3 id="oppName"></h3><span class="n" id="oppLeft"></span></div>
       <div class="meter" id="oppRow"><i></i></div>
     </div>
@@ -136,9 +186,9 @@ html[lang=en] .pad button{font-size:clamp(11px,2.4vw,17px)}
       <div id="status">…</div>
       <div class="pad" id="pad"></div>
       <div id="last"></div>
-      <div class="fair" id="ruleTag" style="margin:0"></div>
+      <div id="ruleTag"></div>
     </div>
-    <div class="side">
+    <div>
       <div class="who"><h3 id="myName"></h3><span class="n" id="myLeft"></span></div>
       <div class="row" id="myRow"></div>
     </div>
@@ -158,60 +208,54 @@ html[lang=en] .pad button{font-size:clamp(11px,2.4vw,17px)}
 {
 // ———— 文案 / Strings ————
 const S={
-zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'每人随机拆一袋 15 颗彩豆，自己排好队。轮流喊颜色，喊中就吃掉对方的豆子。谁的豆子先被吃光谁输。',
- mAi:'和电脑对战',mAiS:'马上开一局，电脑会记住自己猜错过的颜色',mLocal:'同屏双人',mLocalS:'一部手机轮流传，每次交接都会先挡住屏幕',mNet:'开始联机',mNetS:'填好昵称和房间号，点这里开房或进房。两人各用自己的手机。',
- rule:'规则',r_one:'逐颗吃（基础版）',r_head:'斩首：排头吃到猜中那颗',r_tail:'断尾：猜中那颗到排尾全吃',
- d_one:'只看排头：喊中排头的颜色，吃掉排头这一颗。一局 5–10 分钟，稳扎稳打。',
- d_head:'从排头往后找第一颗这个颜色，排头到它之间全部吃掉。没有这个颜色就一颗不掉。一局 1–2 分钟。',
- d_tail:'从排头往后找第一颗这个颜色，它和它后面到排尾全部吃掉，只剩它前面的。猜中靠前的颜色可以一发团灭。',
- combo:'连击：猜中可以接着猜',hint:'记忆辅助：划掉已确定不对的颜色',cpu:'电脑',smart:'会记仇',easy:'糊涂蛋',nick:'昵称',nickPh:'比如 小糖',code:'房间号',newCode:'随机房号',
- fair:'公平怎么保证：每颗豆子都用浏览器的加密随机数单独抽取，六种颜色概率完全相同，颜色不能挑，只能自己排顺序。联机时，双方锁定阵容后先交换加密指纹（SHA-256），对局结束自动公开阵容并逐条核对每次回答，谁动过手脚会直接显示出来。',
- netNote:'联机是两台设备点对点直连，还可以直接连麦语音：各自打开这个网址，填同一个房间号就行，不用注册。规则以先进房间的人为准。你的豆子只存在你自己的手机上，对方看不到。',
- logT:'战报',menu:'回到菜单',left:n=>`剩 <b>${n}</b> 颗`,front:'"排头"',ruleNow:r=>`本局规则：${r}`,
- cols:['红','黄','绿','蓝','棕','橙'],me:'我',cpuN:'电脑',p1:'玩家 1',p2:'玩家 2',you:'你',youTag:'（你）',opp:'对手',
+zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'拆一袋糖豆，排好队，轮流喊颜色吃掉对方的豆子！',
+ nick:'你的昵称',nickPh:'比如 小糖',code:'房间号（和朋友填一样的）',newCode:'换一个',rule:'选个玩法',
+ r_one:'逐颗吃',s_one:'喊中排头，吃掉 1 颗',r_head:'斩首',s_head:'排头吃到猜中的那颗',r_tail:'断尾',s_tail:'猜中的那颗吃到队尾',
+ d_one:'只看排头：喊中排头的颜色，吃掉排头这一颗。',d_head:'从排头找第一颗这个颜色，排头到它全部吃掉。',d_tail:'从排头找第一颗这个颜色，它和后面到队尾全部吃掉。',
+ hostNote:'先进房间的人是房主，玩法按房主选的来。',startBtn:'开始联机！',howT:'怎么玩？公平吗？',
+ how:'两人各用自己的手机打开这个网址，填同一个房间号。每人随机拆一袋 15 颗糖豆，拖动排好顺序后锁定。然后轮流喊一个颜色，按玩法吃掉对方的豆子，谁先被吃光谁输。对局里可以点“开麦”直接语音。',
+ fair:'每颗糖豆都用浏览器的加密随机数抽取，六种颜色概率一样，颜色不能挑，只能排顺序。你的阵容只存在你自己的手机上；开局双方只交换一个加密指纹（SHA-256），结束后自动公开阵容、核对每一次回答，谁作弊会直接显示出来。',
+ logT:'战报',menu:'回到菜单',left:n=>`剩 <b>${n}</b> 颗`,front:'"排头"',ruleNow:r=>`玩法：${r}`,
+ cols:['红','黄','绿','蓝','棕','橙'],me:'我',youTag:'（你）',opp:'对手',
  call:(w,c,n,t)=>`${w} 喊 ${c}：${n?`命中！${t} 被吃掉 ${n} 颗`:'没有'}`,
- last:(w,c,n)=>`${w} 喊了 ${c}，${n?`<b style="color:var(--acc)">命中！吃掉 ${n} 颗</b>`:'对方说：没有'}`,
- wins:n=>`${n} 赢了`,winsX:n=>`${n} 赢了！`,youWin:'你赢了！',cpuWin:'电脑赢了',yourTurn:'轮到你喊颜色',turnOf:n=>`轮到 ${n} 喊颜色`,cpuThink:'电脑在想……',
- coin:'掷硬币',first:n=>`${n} 先喊`,youFirst:'你先喊',start:'开始',hitN:n=>`命中！吃掉 ${n} 颗`,miss:'没有',pass:n=>`请把手机交给 ${n}`,iAm:n=>`我是 ${n}`,
- bagT:'拆开你的糖果袋',bagS:'拆开看看这袋里有哪些颜色，再排好你的队伍。电脑也拆了一袋，你看不到。',bagOf:n=>`${n} 拆袋`,away:n=>`${n} 请把脸转过去！`,handTo:n=>`交给 ${n}`,noPeek:n=>`${n} 请别看屏幕`,
- tap:'点袋子撕开',arrange:'颜色是随机的，顺序你来排：点两颗豆子交换位置，最左边是排头。锁定后就不能改了。',shuffle:'随机打乱',inBag:'这袋里：',keep:'锁定阵容',bagLbl:'彩豆 15 颗',tear:'撕开糖果袋',
- summary:(n,w)=>`${n} 次喊色后，${w} 的豆子被吃光了。双方阵容如下：`,again:'再来一局',toMenu:'回菜单',
- connecting:'正在连接房间……',waitOpp:c=>`房间 ${c}：等对手进来……`,share:'把房间号告诉朋友，或者',invite:'复制邀请链接',copied:'已复制，发给朋友吧',
- waitHost:'等房主定规则……',waitBag:'等对手排阵容……',waitAns:'等对手回答……',waitCall:n=>`等 ${n} 喊……`,coinYou:'掷硬币：你先喊',coinOpp:n=>`掷硬币：${n} 先喊`,
- roomBag:c=>`房间 ${c}：拆袋`,roomBagS:'对手只会看到你阵容的加密指纹，看不到颜色。',
- verOk:'✓ 已核对：对手公开的阵容与开局指纹一致，每次回答都属实',verBad:'✗ 核对失败：对手的阵容或回答对不上，可能动过手脚',verGone:'对手已离开，无法核对阵容',
+ last:(w,c,n)=>`${w} 喊了 ${c}，${n?`<b style="color:var(--acc)">命中！吃掉 ${n} 颗</b>`:'对方说：没有～'}`,
+ wins:n=>`${n} 赢了`,winsX:n=>`${n} 赢了！`,youWin:'你赢啦！',yourTurn:'轮到你喊颜色啦',
+ tap:'戳一下袋子撕开它',arrange:'颜色是随机的，顺序你说了算：按住糖豆拖到想要的位置，或者先点一颗、再点另一颗交换。第 1 颗是排头。',shuffle:'随机打乱',inBag:'这袋里：',keep:'锁定阵容',bagLbl:'糖豆 15 颗',tear:'撕开糖果袋',
+ again:'再来一局',toMenu:'回菜单',
+ connecting:'正在连接房间……',waitOpp:c=>`房间 ${c}：等朋友进来……`,share:'把房间号告诉朋友，或者',invite:'复制邀请链接',copied:'已复制，发给朋友吧',
+ waitHost:'等房主选玩法……',waitBag:'等对手排阵容……',waitAns:'等对手回答……',waitCall:n=>`等 ${n} 喊……`,coinYou:'掷硬币：你先喊',coinOpp:n=>`掷硬币：${n} 先喊`,
+ roomBag:c=>`房间 ${c}：拆袋啦`,roomBagS:'对手只会看到你阵容的加密指纹，看不到颜色。',
+ verOk:'✓ 已核对：对手的阵容和开局指纹一致，每次回答都是真的',verBad:'✗ 核对失败：对手的阵容或回答对不上，可能耍赖了',verGone:'对手已离开，没法核对阵容',
  yourLine:'你的阵容',lineOf:n=>`${n} 的阵容`,noRoom:'进不了房间',later:'稍后再试。',needCode:'先填房间号',
  noLib:'联机组件没加载出来，检查一下网络',hostGone:'房间里的人刚离开了',connFail:t=>`连接失败（${t}）`,
- micOn:'开麦',micOff:'闭麦',micLive:'麦克风已开，戴耳机效果更好',micNo:'没拿到麦克风权限，请在浏览器设置里允许',micWait:'对手进来后才能连麦',quitQ:'不玩了？',quitS:'这一局会作废。',keepOn:'继续玩',langBtn:'EN'},
-en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Each player tears open a random bag of 15 candies and arranges them in a line. Take turns calling a color; guess right and your opponent’s candies get eaten. Lose all 15 and you’re out.',
- mAi:'Play the computer',mAiS:'Start right away. The computer remembers which colors it already missed.',mLocal:'Pass and play',mLocalS:'Two players, one phone. The screen is covered at every handover.',mNet:'Play online',mNetS:'Fill in your name and a room number below, then tap here. Each player on their own phone.',
- rule:'Rules',r_one:'One at a time (classic)',r_head:'Behead: front up to the match',r_tail:'Cut the tail: match to the end',
- d_one:'Only the front counts: call the front candy’s color and it gets eaten. Games take 5–10 minutes.',
- d_head:'Find the first candy of that color from the front; it and everything in front of it gets eaten. No such color, nothing happens. Games take 1–2 minutes.',
- d_tail:'Find the first candy of that color from the front; it and everything behind it gets eaten, leaving only what’s in front. One lucky call can wipe out a whole line.',
- combo:'Streaks: keep guessing after a hit',hint:'Memory aid: cross out colors already ruled out',cpu:'Computer',smart:'Sharp',easy:'Scatterbrain',nick:'Name',nickPh:'e.g. Gummy',code:'Room',newCode:'Random room',
- fair:'How it stays fair: every candy is drawn separately with the browser’s cryptographic random generator, all six colors equally likely, so nobody picks their colors, only the order. Online, once both lines are locked, players swap a cryptographic fingerprint (SHA-256). When the game ends, both lines are revealed and every answer is checked automatically, so any cheating shows up.',
- netNote:'Online play connects the two devices directly, with built-in voice chat: both open this site and enter the same room number. No sign-up. Whoever enters the room first sets the rules. Your candies stay on your own phone; your opponent can’t see them.',
- logT:'Game log',menu:'Back to menu',left:n=>`<b>${n}</b> left`,front:'"FRONT"',ruleNow:r=>`Rules: ${r}`,
- cols:['Red','Yellow','Green','Blue','Brown','Orange'],me:'You',cpuN:'Computer',p1:'Player 1',p2:'Player 2',you:'You',youTag:' (you)',opp:'Opponent',
+ micOn:'开麦',micOff:'闭麦',micLive:'麦克风开啦，戴耳机效果更好',micNo:'没拿到麦克风权限，请在浏览器设置里允许',micWait:'朋友进来后才能连麦',
+ quitQ:'不玩了？',quitS:'这一局会作废。',keepOn:'继续玩',langBtn:'EN'},
+en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candies, line them up, and call colors to eat your friend’s!',
+ nick:'Your name',nickPh:'e.g. Gummy',code:'Room number (same as your friend’s)',newCode:'New',rule:'Pick a game',
+ r_one:'One by one',s_one:'Hit the front, eat 1',r_head:'Behead',s_head:'Eat from the front to the match',r_tail:'Cut the tail',s_tail:'Eat from the match to the end',
+ d_one:'Only the front counts: call its color and it gets eaten.',d_head:'Find the first candy of that color from the front; it and everything before it gets eaten.',d_tail:'Find the first candy of that color from the front; it and everything after it gets eaten.',
+ hostNote:'Whoever enters the room first is the host, and the host’s game choice is used.',startBtn:'Play online!',howT:'How to play · Is it fair?',
+ how:'Both players open this site on their own phones and enter the same room number. Each opens a random bag of 15 candies, drags them into order and locks in. Take turns calling a color; candies get eaten according to the game you picked. Lose them all and you’re out. Tap “Mic on” during a game to talk.',
+ fair:'Every candy is drawn with the browser’s cryptographic random generator, all six colors equally likely, so nobody picks colors, only the order. Your line never leaves your phone; players only swap a cryptographic fingerprint (SHA-256) at the start. At the end both lines are revealed and every answer is checked automatically, so cheating shows up.',
+ logT:'Game log',menu:'Back to menu',left:n=>`<b>${n}</b> left`,front:'"FRONT"',ruleNow:r=>`Game: ${r}`,
+ cols:['Red','Yellow','Green','Blue','Brown','Orange'],me:'You',youTag:' (you)',opp:'Opponent',
  call:(w,c,n,t)=>`${w} called ${c}: ${n?`hit! ${t} loses ${n}`:'miss'}`,
- last:(w,c,n)=>`${w} called ${c} — ${n?`<b style="color:var(--acc)">HIT! ${n} eaten</b>`:'miss'}`,
- wins:n=>`${n} wins`,winsX:n=>`${n} wins!`,youWin:'You win!',cpuWin:'The computer wins',yourTurn:'Your turn: call a color',turnOf:n=>`${n}: call a color`,cpuThink:'Computer is thinking…',
- coin:'Coin toss',first:n=>`${n} goes first`,youFirst:'You go first',start:'Start',hitN:n=>`Hit! ${n} eaten`,miss:'Miss',pass:n=>`Pass the phone to ${n}`,iAm:n=>`I’m ${n}`,
- bagT:'Open your bag',bagS:'Tear it open to see which colors you got, then arrange your line. The computer opened a bag too. You can’t see it.',bagOf:n=>`${n}: open your bag`,away:n=>`${n}, look away!`,handTo:n=>`Pass to ${n}`,noPeek:n=>`${n}, no peeking`,
- tap:'Tap the bag to tear it open',arrange:'The colors are random, but the order is yours: tap two candies to swap them. Leftmost is the front. Once you lock in, no more changes.',shuffle:'Shuffle',inBag:'In this bag: ',keep:'Lock it in',bagLbl:'15 CANDIES',tear:'Tear open the bag',
- summary:(n,w)=>`After ${n} calls, ${w} ran out of candy. Both lines:`,again:'Play again',toMenu:'Menu',
- connecting:'Connecting…',waitOpp:c=>`Room ${c}: waiting for your opponent…`,share:'Send your friend the room number, or',invite:'Copy invite link',copied:'Copied. Send it to your friend',
- waitHost:'Waiting for the host’s rules…',waitBag:'Waiting for your opponent to lock in…',waitAns:'Waiting for the answer…',waitCall:n=>`Waiting for ${n} to call…`,coinYou:'Coin toss: you go first',coinOpp:n=>`Coin toss: ${n} goes first`,
+ last:(w,c,n)=>`${w} called ${c}, ${n?`<b style="color:var(--acc)">HIT! ${n} eaten</b>`:'miss!'}`,
+ wins:n=>`${n} wins`,winsX:n=>`${n} wins!`,youWin:'You win!',yourTurn:'Your turn: call a color!',
+ tap:'Tap the bag to tear it open',arrange:'The colors are random, but the order is yours: drag a candy to move it, or tap one and then another to swap them. #1 is the front.',shuffle:'Shuffle',inBag:'In this bag: ',keep:'Lock it in',bagLbl:'15 CANDIES',tear:'Tear open the bag',
+ again:'Play again',toMenu:'Menu',
+ connecting:'Connecting…',waitOpp:c=>`Room ${c}: waiting for your friend…`,share:'Send your friend the room number, or',invite:'Copy invite link',copied:'Copied. Send it to your friend',
+ waitHost:'Waiting for the host to pick a game…',waitBag:'Waiting for your opponent to lock in…',waitAns:'Waiting for the answer…',waitCall:n=>`Waiting for ${n} to call…`,coinYou:'Coin toss: you go first',coinOpp:n=>`Coin toss: ${n} goes first`,
  roomBag:c=>`Room ${c}: open your bag`,roomBagS:'Your opponent only ever sees a fingerprint of your line, never the colors.',
- verOk:'✓ Verified: your opponent’s revealed line matches their opening fingerprint, and every answer was honest',verBad:'✗ Check failed: your opponent’s line or answers don’t add up. They may have cheated',verGone:'Your opponent left, so their line can’t be checked',
+ verOk:'✓ Verified: your opponent’s line matches their opening fingerprint, and every answer was honest',verBad:'✗ Check failed: your opponent’s line or answers don’t add up. They may have cheated',verGone:'Your opponent left, so their line can’t be checked',
  yourLine:'Your line',lineOf:n=>`${n}’s line`,noRoom:'Couldn’t join the room',later:'Try again in a moment.',needCode:'Enter a room number first',
  noLib:'The online component didn’t load. Check your connection',hostGone:'The other player just left',connFail:t=>`Connection failed (${t})`,
- micOn:'Mic on',micOff:'Mute',micLive:'Mic is live. Headphones work best',micNo:'Microphone access was blocked. Allow it in your browser settings',micWait:'Voice works once your opponent joins',quitQ:'Quit this game?',quitS:'This game will be abandoned.',keepOn:'Keep playing',langBtn:'中文'}};
+ micOn:'Mic on',micOff:'Mute',micLive:'Mic is live. Headphones work best',micNo:'Microphone access was blocked. Allow it in your browser settings',micWait:'Voice works once your friend joins',
+ quitQ:'Quit this game?',quitS:'This game will be abandoned.',keepOn:'Keep playing',langBtn:'中文'}};
 const qs=new URLSearchParams(location.search);
 let LANG=(()=>{const q=qs.get('lang');if(q==='en'||q==='zh')return q;try{const s=localStorage.getItem('mm-lang');if(s==='en'||s==='zh')return s}catch(e){}return /^zh/i.test(navigator.language||'')?'zh':'en'})();
 const T=k=>S[LANG][k];
-const COL=['#e23b3b','#f6c100','#2fae4e','#2f6fdf','#7a4a2a','#ff8a1f'];
+const COL=['#ff5a5f','#ffd23a','#5fd068','#4c8dff','#a0663f','#ff9a3c'];
 const RULES=['one','head','tail'];
 const L=15,$=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -231,20 +275,22 @@ function findHit(line,r,c,rule){
 const applyHit=(r,k,rule)=>rule==='tail'?[r[0],k]:[k+1,r[1]];
 const eatenBy=(r,k,rule)=>rule==='tail'?r[1]-k:k+1-r[0];
 const left=r=>r[1]-r[0];
-// 记忆辅助：逐颗版命中后排头变了，要清空；连锁版里“整队没有这个颜色”永远成立，不清空
+// 划掉提示：逐颗版命中后排头变了，要清空；连锁版里“整队没有这个颜色”永远成立，不清空
 const keepTried=rule=>rule!=='one';
+
+// 规则卡上的小示意图：5 颗豆，被吃掉的变淡
+const MINI={one:[1,0,0,0,0],head:[1,1,1,0,0],tail:[0,0,1,1,1]},MC=[0,3,2,1,5];
+document.querySelectorAll('.mini').forEach(m=>{m.innerHTML=MINI[m.dataset.k].map((x,i)=>`<i class="${x?'x':''}" style="--c:${COL[MC[i]]}"></i>`).join('')});
 
 function applyLang(){
   document.documentElement.lang=LANG==='zh'?'zh-CN':'en';document.title=T('title');
   document.documentElement.style.setProperty('--front',T('front'));
   document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=T(e.dataset.t)});
   $('#lang').textContent=T('langBtn');$('#nick').placeholder=T('nickPh');
-  $('#pad').innerHTML=COL.map((c,i)=>`<button data-c="${i}" style="--c:${c}" aria-label="${cname(i)}">${cname(i)}</button>`).join('');
-  ruleDesc();
+  $('#pad').innerHTML=COL.map((c,i)=>`<button data-c="${i}" aria-label="${cname(i)}"><div class="cnd" style="--c:${c}"></div><span>${cname(i)}</span></button>`).join('');
   if(G.view)render();
 }
 $('#lang').onclick=()=>{LANG=LANG==='zh'?'en':'zh';try{localStorage.setItem('mm-lang',LANG)}catch(e){}applyLang()};
-const ruleDesc=()=>{$('#ruleDesc').textContent=T('d_'+$('#optRule').value)};
 
 // ———— 随机与指纹 ————
 function rnd(n){const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n}
@@ -253,9 +299,12 @@ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(
 async function sha(s){return crypto.subtle?hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))):'nohash:'+s.length}
 let store={};try{store=JSON.parse(localStorage.getItem('mm-opts'))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('mm-opts',JSON.stringify(store))}catch(e){}};
-$('#optCombo').checked=!!store.combo;$('#optHint').checked=store.hint!==false;$('#nick').value=store.nick||'';$('#code').value=store.code||'';$('#optRule').value=RULES.includes(store.rule)?store.rule:'one';
-for(const id of['optRule','optCombo','optHint','nick','code'])$('#'+id).addEventListener('change',()=>{store={rule:$('#optRule').value,combo:$('#optCombo').checked,hint:$('#optHint').checked,nick:$('#nick').value.trim(),code:$('#code').value.trim()};save();ruleDesc();if(G.view)render()});
-$('#newCode').onclick=()=>{$('#code').value=String(1000+rnd(9000));$('#code').dispatchEvent(new Event('change'))};
+const ruleSel=()=>(document.querySelector('input[name=rule]:checked')||{}).value||'one';
+$('#nick').value=store.nick||'';$('#code').value=store.code||String(1000+rnd(9000));
+(document.querySelector(`input[name=rule][value=${RULES.includes(store.rule)?store.rule:'one'}]`)).checked=true;
+const keep=()=>{store={rule:ruleSel(),nick:$('#nick').value.trim(),code:$('#code').value.trim()};save()};
+for(const el of document.querySelectorAll('#nick,#code,input[name=rule]'))el.addEventListener('change',keep);
+$('#newCode').onclick=()=>{$('#code').value=String(1000+rnd(9000));keep()};
 
 let G={};
 const cover=(html)=>{$('#cardBox').innerHTML=html;$('#cover').hidden=!html};
@@ -267,8 +316,9 @@ function rowHTML(line,r,show,o={}){
     if(!o.nofront&&i===r[0]&&alive)cls.push('front');
     if(o.prev&&!alive&&i>=o.prev[0]&&i<o.prev[1])cls.push('just');
     if(o.drop)cls.push('drop');
-    const inner=!alive?'<div class="crumb"></div>':show&&line?`<div class="cnd" style="--c:${COL[line[i]]};animation-delay:${o.drop?i*70:0}ms"></div>`:'<div class="cnd hid">?</div>';
-    h+=`<div class="${cls.join(' ')}" data-i="${i}">${inner}</div>`;
+    if(o.dragging===i)cls.push('dragging');
+    const inner=!alive?'<div class="crumb"></div>':`<div class="cnd" style="--c:${COL[line[i]]};animation-delay:${o.drop?i*70:0}ms"></div>`;
+    h+=`<div class="${cls.join(' ')}" data-i="${i}">${inner}${o.nums?`<i class="num">${i+1}</i>`:''}</div>`;
   }
   return h;
 }
@@ -282,32 +332,53 @@ function render(){
   const v=G.view();if(!v)return;
   $('#myName').textContent=v.myName;$('#oppName').textContent=v.oppName;
   $('#myLeft').innerHTML=T('left')(left(v.myR));$('#oppLeft').innerHTML=T('left')(left(v.oppR));
-  $('#myRow').innerHTML=rowHTML(v.myLine,v.myR,true,{prev:prevR[0]});
+  $('#myRow').innerHTML=v.myLine?rowHTML(v.myLine,v.myR,true,{prev:prevR[0]}):'';
   $('#oppRow').firstChild.style.width=(left(v.oppR)/L*100)+'%';
   prevR=[v.myR,v.oppR];
   $('#status').textContent=v.status;$('#last').innerHTML=v.last||'';
   micBtn();
-  $('#ruleTag').textContent=v.rule?T('ruleNow')(T('r_'+v.rule)):'';
-  const hint=$('#optHint').checked;
-  document.querySelectorAll('#pad button').forEach(b=>{const i=+b.dataset.c;b.disabled=!v.myTurn;b.classList.toggle('tried',hint&&v.tried.has(i))});
+  $('#ruleTag').textContent=v.rule?T('ruleNow')(T('r_'+v.rule))+' · '+T('d_'+v.rule):'';
+  document.querySelectorAll('#pad button').forEach(b=>{const i=+b.dataset.c;b.disabled=!v.myTurn;b.classList.toggle('tried',v.tried.has(i))});
   $('#log').innerHTML=v.log.map(x=>`<li class="${x.n?'hit':''}">${fmtLog(x)}</li>`).reverse().join('');
 }
+function confetti(){
+  const c=$('#cardBox');for(let i=0;i<36;i++){const s=document.createElement('span');s.className='confetti';s.style.left=rnd(100)+'%';s.style.background=COL[rnd(6)];s.style.animationDelay=rnd(600)+'ms';c.appendChild(s);setTimeout(()=>s.remove(),3000)}
+}
 
-// ———— 拆袋 + 自己排阵容 ————
-const BAG=()=>`<svg viewBox="0 0 150 170" width="150" height="170" aria-hidden="true"><g class="body"><path d="M18 40 Q14 150 30 162 L120 162 Q136 150 132 40 Z" fill="#7a4a2a" stroke="#2b1a12" stroke-width="3"/><path d="M30 60 Q75 50 120 60" stroke="#ffd23f" stroke-width="5" fill="none"/>${[['#e23b3b',50,95],['#2f6fdf',78,108],['#f6c100',102,92],['#2fae4e',62,128],['#ff8a1f',94,130]].map(([c,x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="#2b1a12" stroke-width="2"/>`).join('')}<text x="75" y="152" text-anchor="middle" font-size="13" fill="#fff" font-family="sans-serif">${T('bagLbl')}</text></g><g class="top"><path d="M18 40 L132 40 L132 22 L124 30 L116 22 L108 30 L100 22 L92 30 L84 22 L76 30 L68 22 L60 30 L52 22 L44 30 L36 22 L28 30 L18 22 Z" fill="#e8364f" stroke="#2b1a12" stroke-width="3"/></g></svg>`;
+// ———— 拆袋 + 拖动排阵容 ————
+const BAG=()=>`<svg viewBox="0 0 150 170" width="150" height="170" aria-hidden="true"><g class="body"><path d="M18 40 Q12 150 30 162 L120 162 Q138 150 132 40 Z" fill="#ff4f8b" stroke="#4a2140" stroke-width="4"/><ellipse cx="45" cy="70" rx="10" ry="18" fill="#fff" opacity=".35"/>${[['#ff5a5f',50,98],['#4c8dff',78,110],['#ffd23a',104,94],['#5fd068',62,130],['#ff9a3c',94,132]].map(([c,x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="#4a2140" stroke-width="3"/><circle cx="${x-4}" cy="${y-1}" r="2" fill="#2b1020"/><circle cx="${x+4}" cy="${y-1}" r="2" fill="#2b1020"/>`).join('')}<text x="75" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">${T('bagLbl')}</text></g><g class="top"><path d="M18 40 L132 40 L132 22 L124 30 L116 22 L108 30 L100 22 L92 30 L84 22 L76 30 L68 22 L60 30 L52 22 L44 30 L36 22 L28 30 L18 22 Z" fill="#4fd6b6" stroke="#4a2140" stroke-width="4" stroke-linejoin="round"/></g></svg>`;
 function openBag(title,sub,rule,done){
-  cover(`<h2>${title}</h2><p>${sub}</p><p style="color:var(--ink)"><b>${T('ruleNow')(T('r_'+rule))}</b><br>${T('d_'+rule)}</p><button class="bag" id="bag" aria-label="${T('tear')}">${BAG()}</button><p class="disp" style="font-size:20px;color:var(--ink)" id="bagTip">${T('tap')}</p><div class="row" id="bagRow" style="visibility:hidden"></div><div class="btns" id="bagBtns"></div>`);
+  cover(`<h2>${title}</h2><p>${sub}</p><p style="color:var(--ink)"><b>${T('ruleNow')(T('r_'+rule))}</b> · ${T('d_'+rule)}</p><button class="bag" id="bag" aria-label="${T('tear')}">${BAG()}</button><p class="disp" style="font-size:20px;color:var(--ink)" id="bagTip">${T('tap')}</p><div class="row" id="bagRow" style="visibility:hidden"></div><div class="btns" id="bagBtns"></div>`);
   $('#bag').onclick=()=>{
     if($('#bag').classList.contains('torn'))return;
     $('#bag').classList.add('torn');const line=newLine();
-    const r=$('#bagRow');r.style.visibility='visible';r.innerHTML=rowHTML(line,FULL,true,{drop:true});
+    const r=$('#bagRow');r.style.visibility='visible';r.innerHTML=rowHTML(line,FULL,true,{drop:true,nofront:true,nums:true});
     const cnt=COL.map((c,i)=>line.filter(x=>x===i).length);
     $('#bagTip').innerHTML=T('inBag')+COL.map((c,i)=>cnt[i]?`${dot(i)}×${cnt[i]}`:'').filter(Boolean).join('　');
-    // 颜色由袋子随机决定；顺序可以自己排：点两颗交换，或一键打乱。锁定后才生成指纹。
-    let sel=-1;const redraw=()=>{r.innerHTML=rowHTML(line,FULL,true);if(sel>=0)r.children[sel].classList.add('sel')};
-    r.onclick=e=>{const s=e.target.closest('.slot');if(!s||!$('#bagOk'))return;const i=+s.dataset.i;
-      if(sel<0)sel=i;else{if(sel!==i)[line[sel],line[i]]=[line[i],line[sel]];sel=-1}redraw()};
-    setTimeout(()=>{$('#bagTip').insertAdjacentHTML('afterend',`<p id="arr">${T('arrange')}</p>`);
+    // 颜色由袋子随机决定；顺序自己拖。按住一颗拖到别的位置，它就插到那里。锁定后才生成指纹。
+    let drag=null,sel=-1;
+    const redraw=()=>{r.innerHTML=rowHTML(line,FULL,true,{nofront:true,nums:true,dragging:drag&&drag.moved?drag.i:-1});if(sel>=0)r.children[sel].classList.add('sel')};
+    r.addEventListener('pointerdown',e=>{
+      if(!r.classList.contains('ready'))return;const s=e.target.closest('.slot');if(!s)return;
+      e.preventDefault();const i=+s.dataset.i,box=s.getBoundingClientRect();
+      const g=document.createElement('div');g.className='ghost';g.style.width=box.width+'px';g.style.height=box.height+'px';
+      g.innerHTML=`<div class="cnd" style="--c:${COL[line[i]]}"></div>`;document.body.appendChild(g);
+      g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';
+      g.hidden=true;drag={i,g,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};try{r.setPointerCapture(e.pointerId)}catch(_){}
+    });
+    r.addEventListener('pointermove',e=>{
+      if(!drag||e.pointerId!==drag.id)return;
+      if(!drag.moved){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;drag.moved=true;drag.g.hidden=false;sel=-1;redraw()}
+      drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
+      const el=document.elementFromPoint(e.clientX,e.clientY),s=el&&el.closest('#bagRow .slot');
+      if(s){const to=+s.dataset.i;if(to!==drag.i){const[it]=line.splice(drag.i,1);line.splice(to,0,it);drag.i=to;redraw()}}
+    });
+    // 没拖动 = 点选：先点一颗，再点另一颗，两颗交换
+    const end=e=>{if(!drag||e.pointerId!==drag.id)return;drag.g.remove();
+      if(!drag.moved&&e.type==='pointerup'){const i=drag.i;if(sel<0)sel=i;else{if(sel!==i)[line[sel],line[i]]=[line[i],line[sel]];sel=-1}}
+      drag=null;redraw()};
+    r.addEventListener('pointerup',end);r.addEventListener('pointercancel',end);
+    setTimeout(()=>{r.classList.add('ready');$('#bagTip').insertAdjacentHTML('afterend',`<p id="arr">${T('arrange')}</p>`);
       $('#bagBtns').innerHTML=`<button class="go" id="bagOk">${T('keep')}</button><button id="shuf">${T('shuffle')}</button>`;
       $('#shuf').onclick=()=>{for(let i=L-1;i>0;i--){const j=rnd(i+1);[line[i],line[j]]=[line[j],line[i]]}sel=-1;redraw()};
       $('#bagOk').onclick=()=>done(line.slice())},L*70+400);
@@ -315,7 +386,7 @@ function openBag(title,sub,rule,done){
 }
 
 // ———— 联机：PeerJS 点对点直连 ————
-// 先到的人用房间号开房（房主，定规则），后到的人连过去；数据只在两台设备之间走。每人只发送自己的公开状态。
+// 先到的人用房间号开房（房主，定玩法），后到的人连过去；数据只在两台设备之间走。每人只发送自己的公开状态。
 const PFX='tangguo-dts-v1-';
 function peerRoom(code){
   return new Promise((res,rej)=>{
@@ -351,7 +422,7 @@ function peerRoom(code){
   });
 }
 const N={};
-{const q=qs.get('room');if(q){$('#code').value=q.replace(/[^a-z0-9]/gi,'').slice(0,12);setTimeout(()=>$('#netOpts').scrollIntoView({block:'center'}),300)}}
+{const q=qs.get('room');if(q){$('#code').value=q.replace(/[^a-z0-9]/gi,'').slice(0,12);keep()}}
 const inviteURL=()=>location.origin+location.pathname+'?room='+encodeURIComponent(N.code)+'&lang='+LANG;
 document.addEventListener('click',e=>{if(e.target.id!=='invite')return;const u=inviteURL();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{e.target.textContent=T('copied')},()=>{e.target.textContent=u})});
 const okS=(s,re,max)=>typeof s==='string'&&s.length<=max&&re.test(s)?s:'';
@@ -361,13 +432,13 @@ function oppPeer(){
   return ps.find(p=>p.presence.game===N.game)||ps[0]||null;
 }
 // 公开状态：g = 我喊过的颜色序列；a = 我对对方每次喊色的回答（'-' 没有，否则是第一颗同色豆的位置，36 进制）
-function pushP(){if(N.room)N.room.presence({v:2,nick:N.nick,game:N.game,hash:N.hash||'',g:N.g,a:N.a,rule:N.rule,combo:N.combo,host:N.room.host,rev:N.rev||null}).catch(()=>{})}
+function pushP(){if(N.room)N.room.presence({v:2,nick:N.nick,game:N.game,hash:N.hash||'',g:N.g,a:N.a,rule:N.rule,combo:false,host:N.room.host,rev:N.rev||null}).catch(()=>{})}
 const oppNick=op=>okS(String(op.nick||'').replace(/^@+/,''),/^[^<>]*$/,10)||'@opp';
 const myNick=()=>N.nick||'@me';
 function walk(o){
   // 双方用同样的规则从公开记录推出局面：谁先手、还剩哪一段、轮到谁
   const op=o.presence,oh=okS(op.hash,/^[0-9a-f]{64}$|^nohash:\d+$/,72),og=okS(op.g,/^[0-5]*$/,800),oa=okS(op.a,/^[-0-9a-e]*$/,800);
-  const rule=N.rule,combo=N.combo,oname=oppNick(op);
+  const rule=N.rule,oname=oppNick(op);
   const x=parseInt((N.hash||'0').slice(0,2),16)^parseInt((oh||'0').slice(0,2),16);
   let turn=((x&1)===0)===(N.hash<oh)?'me':'op';const starter=turn;
   let im=0,io=0,mr=FULL,or=FULL,tried=new Set,log=[],need=null,cheat=false,oline=null;
@@ -382,14 +453,14 @@ function walk(o){
       const n=k<0?0:eatenBy(or,k,rule);
       log.push(logLine(myNick(),+c,n,oname));
       if(n){or=applyHit(or,k,rule);if(!keepTried(rule))tried.clear()}else tried.add(+c);
-      im++;turn=combo&&n?'me':'op';
+      im++;turn='op';
     }else{
       const c=og[io];if(c===undefined)break;
       if(N.a[io]===undefined){const k=findHit(N.line,mr,+c,rule);N.a+=k<0?'-':k.toString(36);pushP()}
       const k=N.a[io]==='-'?-1:parseInt(N.a[io],36),n=k<0?0:eatenBy(mr,k,rule);
       log.push(logLine(oname,+c,n,myNick()));
       if(n)mr=applyHit(mr,k,rule);
-      io++;turn=combo&&n?'op':'me';
+      io++;turn='me';
     }
   }
   return{turn,mr,or,tried,log,need,cheat,oline,oname,starter,oh,orev:op.rev};
@@ -409,9 +480,10 @@ function netView(){
   return{...base,oppName:on,myR:w.mr,oppR:w.or,oppLine:over?w.oline:null,myTurn:!over&&w.turn==='me'&&!w.need,tried:w.tried,log:w.log,last:N.last?fmtLast(N.last):(w.starter==='me'?T('coinYou'):T('coinOpp')(esc(on))),status:st};
 }
 async function netEnd(w){
-  const rev=w.orev,on=esc(nm(w.oname));let verdict=T('verGone');
+  const rev=w.orev,on=esc(nm(w.oname)),win=left(w.or)<=0;let verdict=T('verGone');
   if(rev&&typeof rev.salt==='string'&&w.oline){const h=await sha(rev.line+rev.salt);verdict=h===w.oh&&!w.cheat?T('verOk'):T('verBad')}
-  cover(`<h2>${left(w.or)<=0?T('youWin'):T('winsX')(on)}</h2><p>${esc(verdict)}</p><div class="lbl">${T('yourLine')}</div><div class="row">${rowHTML(N.line,FULL,true,{nofront:true})}</div>${w.oline?`<div class="lbl">${T('lineOf')(on)}</div><div class="row">${rowHTML(w.oline,FULL,true,{nofront:true})}</div>`:''}<div class="btns"><button class="go" id="again">${T('again')}</button><button id="menuB">${T('toMenu')}</button></div>`);
+  cover(`<h2>${win?T('youWin'):T('winsX')(on)}</h2><p>${esc(verdict)}</p><div class="lbl">${T('yourLine')}</div><div class="row">${rowHTML(N.line,FULL,true,{nofront:true})}</div>${w.oline?`<div class="lbl">${T('lineOf')(on)}</div><div class="row">${rowHTML(w.oline,FULL,true,{nofront:true})}</div>`:''}<div class="btns"><button class="go" id="again">${T('again')}</button><button id="menuB">${T('toMenu')}</button></div>`);
+  if(win)confetti();
   $('#again').onclick=()=>netNewGame(N.game+1);$('#menuB').onclick=toMenu;
 }
 function netNewGame(game){
@@ -423,14 +495,15 @@ function netNewGame(game){
 async function startNet(){
   const code=$('#code').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
   if(!code){$('#code').focus();$('#code').placeholder=T('needCode');return}
-  Object.assign(N,{code,nick:$('#nick').value.trim().replace(/^@+/,'').slice(0,10),rule:null,combo:false,game:0,hash:'',room:null});
+  keep();
+  Object.assign(N,{code,nick:$('#nick').value.trim().replace(/^@+/,'').slice(0,10),rule:null,game:0,hash:'',line:null,room:null});
   G={mode:'net',view:netView};showGame();render();
   try{N.room=await peerRoom(code)}catch(e){cover(`<h2>${T('noRoom')}</h2><p>${esc(e&&e.msg||'')} ${T('later')}</p><div class="btns"><button class="go" id="menuB">${T('toMenu')}</button></div>`);$('#menuB').onclick=toMenu;return}
-  // 房主用自己的规则开局；加入的人等房主的规则到了再拆袋
-  if(N.room.host){N.rule=$('#optRule').value;N.combo=$('#optCombo').checked;netNewGame(1)}else pushP();
+  // 房主用自己选的玩法开局；加入的人等房主的玩法到了再拆袋
+  if(N.room.host){N.rule=ruleSel();netNewGame(1)}else pushP();
   N.unsub=N.room.onPeers(()=>{
     if(G.mode!=='net')return;
-    if(!N.room.host&&!N.rule){const o=oppPeer();if(o&&o.presence.host===true&&RULES.includes(o.presence.rule)){N.rule=o.presence.rule;N.combo=o.presence.combo===true;netNewGame(1)}}
+    if(!N.room.host&&!N.rule){const o=oppPeer();if(o&&o.presence.host===true&&RULES.includes(o.presence.rule)){N.rule=o.presence.rule;netNewGame(1)}}
     render();
   });
 }
@@ -449,8 +522,8 @@ function toMenu(){
   cover('');if(N.room){try{N.unsub&&N.unsub();N.room.leave()}catch(e){}N.room=null}
   G={};$('#game').hidden=true;$('#menu').hidden=false;
 }
-$('#menu').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;startNet()});
-$('#pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const c=+b.dataset.c;netGuess(c)});
+$('#start').onclick=startNet;
+$('#pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;netGuess(+b.dataset.c)});
 $('#quit').onclick=()=>{if(G.mode&&!G.over){cover(`<h2>${T('quitQ')}</h2><p>${T('quitS')}</p><div class="btns"><button class="go" id="y">${T('toMenu')}</button><button id="n">${T('keepOn')}</button></div>`);$('#y').onclick=toMenu;$('#n').onclick=()=>cover('')}else toMenu()};
 applyLang();
 }
