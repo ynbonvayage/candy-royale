@@ -128,6 +128,49 @@ html[lang=en] #status{font-family:"Fredoka",sans-serif;font-weight:700}
 .board .num{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font-size:11px;font-style:normal;color:#fff;text-shadow:0 1px 2px #7b4d2c}
 .board .slot:first-child .num{background:var(--acc);border-radius:99px;padding:0 6px;font-weight:700;text-shadow:none}
 .youEdge{font-size:12px;color:var(--soft);margin-top:-4px}
+/* 对局一屏放下：上面对手和状态，左边选颜色+战报，右边我的队列 */
+body.playing header{display:none}
+body.playing .wrap{padding-top:10px;padding-bottom:10px}
+#game .table{height:calc(100dvh - 20px);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:10px clamp(10px,3vw,24px);padding:12px clamp(10px,2.5vw,22px)}
+#game .top{grid-column:1/-1;display:grid;gap:6px}
+#game #status{text-align:center;font-size:clamp(20px,4vw,28px)}
+#game .left{display:flex;flex-direction:column;gap:8px;min-height:0;align-items:stretch;text-align:center}
+#game .pad{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:340px;margin:0 auto;gap:clamp(6px,1.5vw,14px)}
+#game .pad button .cnd{max-width:72px;margin:auto}
+#game .btns{justify-content:center}
+#game .logT{font-size:14px;color:var(--soft);text-align:left;margin-top:2px}
+#game #log{flex:1;min-height:0;max-height:none;margin:0;text-align:left;font-size:13px;overflow:auto}
+#game .right{display:flex;flex-direction:column;align-items:center;min-height:0}
+#game .right .who{flex-direction:column;align-items:center;gap:0}
+#game .right .who h3{font-size:16px;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#game .right .who .n b{font-size:20px}
+#game{--slot:clamp(16px,calc((100dvh - 280px)/15 - 5px),34px)}
+#game .board,.arr .board{width:calc(var(--slot) + 52px)}
+#game .board .slot,.arr .board .slot{width:var(--slot)}
+/* 拆袋卡片：左边说明和按钮，右边排阵的桌子 */
+.card.arrc{max-height:calc(100dvh - 24px);overflow:auto;padding:14px clamp(12px,3vw,26px)}
+.arr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px clamp(10px,3vw,24px);align-items:center;width:100%;--slot:clamp(16px,calc((100dvh - 110px)/15 - 5px),34px)}
+.aL{display:grid;gap:8px;justify-items:center;text-align:center}
+.aL h2{font-size:clamp(20px,4.5vw,32px)}
+.aL p{font-size:14px}
+.aL .bag{width:110px;height:125px}.aL .bag svg{width:110px;height:125px}
+#bagTip{font-size:16px!important}
+/* 命中特效 */
+.fx{position:fixed;left:50%;top:42%;z-index:8;pointer-events:none;white-space:nowrap;font-family:"ZCOOL KuaiLe","Fredoka",sans-serif;font-size:clamp(36px,10vw,66px);color:#fff;-webkit-text-stroke:3px var(--line);paint-order:stroke fill;text-shadow:0 6px 0 var(--line);animation:fxpop 1.2s cubic-bezier(.3,1.6,.5,1) forwards}
+.fx.ouch{color:#ffd23a}
+@keyframes fxpop{0%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0}22%{transform:translate(-50%,-50%) scale(1.18) rotate(4deg);opacity:1}55%{transform:translate(-50%,-52%) scale(1) rotate(0)}100%{transform:translate(-50%,-110%) scale(.9);opacity:0}}
+.spark{position:fixed;z-index:8;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);pointer-events:none;animation:spark .9s cubic-bezier(.2,.8,.4,1) forwards}
+.spark.star{border:0;border-radius:0;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(260deg) scale(.3);opacity:0}}
+.shake{animation:shake .5s}
+@keyframes shake{15%,55%{transform:translateX(-7px) rotate(-1deg)}35%,75%{transform:translateX(7px) rotate(1deg)}}
+.flash{animation:flash .6s}
+@keyframes flash{30%{filter:brightness(1.35) saturate(1.3)}}
+@media(max-width:600px){
+ #game .pad button span{font-size:12px}
+ .aL p{font-size:12.5px}.aL .bag,.aL .bag svg{width:84px;height:96px}
+ .card.arrc h2{font-size:20px}
+}
 /* 拖动排阵 */
 #bagRow{touch-action:none;user-select:none;-webkit-user-select:none}
 #bagRow.ready .slot{cursor:grab}
@@ -172,8 +215,8 @@ html[lang=en] #status{font-family:"Fredoka",sans-serif;font-weight:700}
     </div>
     <div class="rlabel" data-t="rule"></div>
     <div class="rules" role="radiogroup" id="rules">
-      <label class="rcard"><input type="radio" name="rule" value="one"><span class="mini" data-k="one"></span><b data-t="r_one"></b><small data-t="s_one"></small></label>
       <label class="rcard"><input type="radio" name="rule" value="head"><span class="mini" data-k="head"></span><b data-t="r_head"></b><small data-t="s_head"></small></label>
+      <label class="rcard"><input type="radio" name="rule" value="one"><span class="mini" data-k="one"></span><b data-t="r_one"></b><small data-t="s_one"></small></label>
       <label class="rcard"><input type="radio" name="rule" value="tail"><span class="mini" data-k="tail"></span><b data-t="r_tail"></b><small data-t="s_tail"></small></label>
     </div>
     <p class="note" data-t="hostNote"></p>
@@ -188,26 +231,24 @@ html[lang=en] #status{font-family:"Fredoka",sans-serif;font-weight:700}
 
 <section id="game" hidden>
   <div class="table">
-    <div>
+    <div class="top">
       <div class="who"><h3 id="oppName"></h3><span class="n" id="oppLeft"></span></div>
       <div class="meter" id="oppRow"><i></i></div>
-    </div>
-    <div class="mid">
       <div id="status">…</div>
+    </div>
+    <div class="left">
       <div class="pad" id="pad"></div>
       <div id="last"></div>
       <div id="ruleTag"></div>
+      <div class="btns"><button id="mic" hidden></button><button id="quit" data-t="menu"></button></div>
+      <div class="logT" data-t="logT"></div>
+      <ul id="log"></ul>
     </div>
-    <div>
-      <div class="who"><h3 id="myName"></h3><span class="n" id="myLeft"></span></div>
+    <div class="right">
+      <div class="who me"><h3 id="myName"></h3><span class="n" id="myLeft"></span></div>
       <div class="desk"><div class="board" id="myRow"></div><div class="youEdge" data-t="youEdge"></div></div>
     </div>
   </div>
-  <div class="bar">
-    <h3 style="margin:0;font-size:22px" data-t="logT"></h3>
-    <div class="btns"><button id="mic" hidden></button><button id="quit" data-t="menu"></button></div>
-  </div>
-  <ul id="log"></ul>
 </section>
 </div>
 <audio id="rau" autoplay playsinline></audio>
@@ -230,7 +271,7 @@ zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'拆一袋糖�
  call:(w,c,n,t)=>`${w} 喊 ${c}：${n?`命中！${t} 被吃掉 ${n} 颗`:'没有'}`,
  last:(w,c,n)=>`${w} 喊了 ${c}，${n?`<b style="color:var(--acc)">命中！吃掉 ${n} 颗</b>`:'对方说：没有～'}`,
  wins:n=>`${n} 赢了`,winsX:n=>`${n} 赢了！`,youWin:'你赢啦！',yourTurn:'轮到你喊颜色啦',
- tap:'戳一下袋子撕开它',arrange:'颜色是随机的，顺序你说了算：按住糖豆拖到想要的位置，或者先点一颗、再点另一颗交换。离你最近的第 1 颗是排头。',youEdge:'▲ 你坐在这一头',shuffle:'随机打乱',inBag:'这袋里：',keep:'锁定阵容',bagLbl:'糖豆 15 颗',tear:'撕开糖果袋',
+ tap:'戳一下袋子撕开它',arrange:'颜色是随机的，顺序你说了算：按住糖豆拖到想要的位置，或者先点一颗、再点另一颗交换。离你最近的第 1 颗是排头。',youEdge:'▲ 你坐在这一头',fxHit:n=>`命中！吃掉 ${n} 颗`,fxOuch:n=>`被吃掉 ${n} 颗！`,shuffle:'随机打乱',inBag:'这袋里：',keep:'锁定阵容',bagLbl:'糖豆 15 颗',tear:'撕开糖果袋',
  again:'再来一局',toMenu:'回菜单',
  connecting:'正在连接房间……',waitOpp:c=>`房间 ${c}：等朋友进来……`,share:'把房间号告诉朋友，或者',invite:'复制邀请链接',copied:'已复制，发给朋友吧',
  waitHost:'等房主选玩法……',waitBag:'等对手排阵容……',waitAns:'等对手回答……',waitCall:n=>`等 ${n} 喊……`,coinYou:'掷硬币：你先喊',coinOpp:n=>`掷硬币：${n} 先喊`,
@@ -252,7 +293,7 @@ en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candi
  call:(w,c,n,t)=>`${w} called ${c}: ${n?`hit! ${t} loses ${n}`:'miss'}`,
  last:(w,c,n)=>`${w} called ${c}, ${n?`<b style="color:var(--acc)">HIT! ${n} eaten</b>`:'miss!'}`,
  wins:n=>`${n} wins`,winsX:n=>`${n} wins!`,youWin:'You win!',yourTurn:'Your turn: call a color!',
- tap:'Tap the bag to tear it open',arrange:'The colors are random, but the order is yours: drag a candy to move it, or tap one and then another to swap them. #1, closest to you, is the front.',youEdge:'▲ You sit at this end',shuffle:'Shuffle',inBag:'In this bag: ',keep:'Lock it in',bagLbl:'15 CANDIES',tear:'Tear open the bag',
+ tap:'Tap the bag to tear it open',arrange:'The colors are random, but the order is yours: drag a candy to move it, or tap one and then another to swap them. #1, closest to you, is the front.',youEdge:'▲ You sit at this end',fxHit:n=>`Hit! ${n} eaten`,fxOuch:n=>`Ouch! −${n}`,shuffle:'Shuffle',inBag:'In this bag: ',keep:'Lock it in',bagLbl:'15 CANDIES',tear:'Tear open the bag',
  again:'Play again',toMenu:'Menu',
  connecting:'Connecting…',waitOpp:c=>`Room ${c}: waiting for your friend…`,share:'Send your friend the room number, or',invite:'Copy invite link',copied:'Copied. Send it to your friend',
  waitHost:'Waiting for the host to pick a game…',waitBag:'Waiting for your opponent to lock in…',waitAns:'Waiting for the answer…',waitCall:n=>`Waiting for ${n} to call…`,coinYou:'Coin toss: you go first',coinOpp:n=>`Coin toss: ${n} goes first`,
@@ -309,15 +350,15 @@ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(
 async function sha(s){return crypto.subtle?hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))):'nohash:'+s.length}
 let store={};try{store=JSON.parse(localStorage.getItem('mm-opts'))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('mm-opts',JSON.stringify(store))}catch(e){}};
-const ruleSel=()=>(document.querySelector('input[name=rule]:checked')||{}).value||'one';
+const ruleSel=()=>(document.querySelector('input[name=rule]:checked')||{}).value||'head';
 $('#nick').value=store.nick||'';$('#code').value=store.code||String(1000+rnd(9000));
-(document.querySelector(`input[name=rule][value=${RULES.includes(store.rule)?store.rule:'one'}]`)).checked=true;
-const keep=()=>{store={rule:ruleSel(),nick:$('#nick').value.trim(),code:$('#code').value.trim()};save()};
+(document.querySelector(`input[name=rule][value=${store.v===2&&RULES.includes(store.rule)?store.rule:'head'}]`)).checked=true;
+const keep=()=>{store={v:2,rule:ruleSel(),nick:$('#nick').value.trim(),code:$('#code').value.trim()};save()};
 for(const el of document.querySelectorAll('#nick,#code,input[name=rule]'))el.addEventListener('change',keep);
 $('#newCode').onclick=()=>{$('#code').value=String(1000+rnd(9000));keep()};
 
 let G={};
-const cover=(html)=>{$('#cardBox').innerHTML=html;$('#cover').hidden=!html};
+const cover=(html)=>{$('#cardBox').className='card';$('#cardBox').innerHTML=html;$('#cover').hidden=!html};
 // r: 剩下的区间；prev: 上一次的区间（新被吃掉的豆子播放动画）
 function rowHTML(line,r,show,o={}){
   let h='';
@@ -341,7 +382,23 @@ const fmtLast=x=>x?T('last')(esc(nm(x.who)),dot(x.c)+cname(x.c),x.n):'';
 function fitDesk(b){if(!b)return;b.style.marginTop='0px';const h=b.offsetHeight,v=b.getBoundingClientRect().height;b.style.marginTop=-(h-v)+'px'}
 const fitDesks=()=>document.querySelectorAll('.board').forEach(fitDesk);
 const deskRO=new ResizeObserver(fitDesks);deskRO.observe(document.body);
-let prevR=[FULL,FULL];
+let prevR=[FULL,FULL],fxLen=0;
+function fx(text,cls,colors){
+  const t=document.createElement('div');t.className='fx '+(cls||'');t.textContent=text;document.body.appendChild(t);setTimeout(()=>t.remove(),1300);
+  for(let i=0;i<22;i++){const p=document.createElement('i'),a=Math.PI*2*i/22+Math.random()*.3,d=90+rnd(120);
+    p.className='spark'+(i%3?'':' star');p.style.left='50%';p.style.top='42%';p.style.background=colors[i%colors.length];
+    p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),1000)}
+  try{navigator.vibrate&&navigator.vibrate(cls?[60,40,60]:40)}catch(e){}
+}
+const bump=(el,c)=>{if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+function hitFx(v){
+  if(v.log.length<fxLen)fxLen=0;
+  for(;fxLen<v.log.length;fxLen++){const x=v.log[fxLen];if(!x.n)continue;
+    if(fxLen<v.log.length-1)continue; // 只为最新一条放特效
+    if(x.target===myNickRef()){fx(T('fxOuch')(x.n),'ouch',['#ffd23a','#ff9a3c','#fff']);bump($('#myRow'),'shake')}
+    else{fx(T('fxHit')(x.n),'',[COL[x.c],'#ff4f8b','#4fd6b6','#ffd23a']);bump($('#oppRow'),'shake');bump($('#status'),'flash')}
+  }
+}
 function render(){
   const v=G.view();if(!v)return;
   $('#myName').textContent=v.myName;$('#oppName').textContent=v.oppName;
@@ -350,6 +407,7 @@ function render(){
   fitDesk($('#myRow'));
   $('#oppRow').firstChild.style.width=(left(v.oppR)/L*100)+'%';
   prevR=[v.myR,v.oppR];
+  hitFx(v);
   $('#status').textContent=v.status;$('#last').innerHTML=v.last||'';
   micBtn();
   $('#ruleTag').textContent=v.rule?T('ruleNow')(T('r_'+v.rule))+' · '+T('d_'+v.rule):'';
@@ -363,7 +421,7 @@ function confetti(){
 // ———— 拆袋 + 拖动排阵容 ————
 const BAG=()=>`<svg viewBox="0 0 150 170" width="150" height="170" aria-hidden="true"><g class="body"><path d="M18 40 Q12 150 30 162 L120 162 Q138 150 132 40 Z" fill="#ff4f8b" stroke="#4a2140" stroke-width="4"/><ellipse cx="45" cy="70" rx="10" ry="18" fill="#fff" opacity=".35"/>${[['#ff5a5f',50,98],['#4c8dff',78,110],['#ffd23a',104,94],['#5fd068',62,130],['#ff9a3c',94,132]].map(([c,x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="#4a2140" stroke-width="3"/><circle cx="${x-4}" cy="${y-1}" r="2" fill="#2b1020"/><circle cx="${x+4}" cy="${y-1}" r="2" fill="#2b1020"/>`).join('')}<text x="75" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">${T('bagLbl')}</text></g><g class="top"><path d="M18 40 L132 40 L132 22 L124 30 L116 22 L108 30 L100 22 L92 30 L84 22 L76 30 L68 22 L60 30 L52 22 L44 30 L36 22 L28 30 L18 22 Z" fill="#4fd6b6" stroke="#4a2140" stroke-width="4" stroke-linejoin="round"/></g></svg>`;
 function openBag(title,sub,rule,done){
-  cover(`<h2>${title}</h2><p>${sub}</p><p style="color:var(--ink)"><b>${T('ruleNow')(T('r_'+rule))}</b> · ${T('d_'+rule)}</p><button class="bag" id="bag" aria-label="${T('tear')}">${BAG()}</button><p class="disp" style="font-size:20px;color:var(--ink)" id="bagTip">${T('tap')}</p><div class="desk" id="bagDesk" style="visibility:hidden"><div class="board" id="bagRow"></div><div class="youEdge">${T('youEdge')}</div></div><div class="btns" id="bagBtns"></div>`);
+  cover(`<div class="arr"><div class="aL"><h2>${title}</h2><p>${sub}</p><p style="color:var(--ink)"><b>${T('ruleNow')(T('r_'+rule))}</b> · ${T('d_'+rule)}</p><button class="bag" id="bag" aria-label="${T('tear')}">${BAG()}</button><p class="disp" style="color:var(--ink)" id="bagTip">${T('tap')}</p><div class="btns" id="bagBtns"></div></div><div class="desk" id="bagDesk" style="visibility:hidden"><div class="board" id="bagRow"></div><div class="youEdge">${T('youEdge')}</div></div></div>`);$('#cardBox').classList.add('arrc');
   $('#bag').onclick=()=>{
     if($('#bag').classList.contains('torn'))return;
     $('#bag').classList.add('torn');const line=newLine();
@@ -450,6 +508,7 @@ function oppPeer(){
 function pushP(){if(N.room)N.room.presence({v:2,nick:N.nick,game:N.game,hash:N.hash||'',g:N.g,a:N.a,rule:N.rule,combo:false,host:N.room.host,rev:N.rev||null}).catch(()=>{})}
 const oppNick=op=>okS(String(op.nick||'').replace(/^@+/,''),/^[^<>]*$/,10)||'@opp';
 const myNick=()=>N.nick||'@me';
+function myNickRef(){return myNick()}
 function walk(o){
   // 双方用同样的规则从公开记录推出局面：谁先手、还剩哪一段、轮到谁
   const op=o.presence,oh=okS(op.hash,/^[0-9a-f]{64}$|^nohash:\d+$/,72),og=okS(op.g,/^[0-5]*$/,800),oa=okS(op.a,/^[-0-9a-e]*$/,800);
@@ -502,7 +561,7 @@ async function netEnd(w){
   $('#again').onclick=()=>netNewGame(N.game+1);$('#menuB').onclick=toMenu;
 }
 function netNewGame(game){
-  N.game=game;N.line=null;N.hash='';N.g='';N.a='';N.rev=null;N.endShown=false;N.last=null;lastNetLog=0;prevR=[FULL,FULL];pushP();
+  N.game=game;N.line=null;N.hash='';N.g='';N.a='';N.rev=null;N.endShown=false;N.last=null;lastNetLog=0;fxLen=0;prevR=[FULL,FULL];pushP();
   openBag(T('roomBag')(esc(N.code)),T('roomBagS'),N.rule,async line=>{
     N.line=line;N.salt=hex(crypto.getRandomValues(new Uint8Array(16)));N.hash=await sha(line.join('')+N.salt);pushP();cover('');render();
   });
@@ -532,10 +591,10 @@ $('#mic').onclick=async()=>{
 function netGuess(c){const v=netView();if(!v.myTurn)return;N.g+=String(c);pushP();render()}
 
 // ———— 通用 ————
-function showGame(){$('#menu').hidden=true;$('#game').hidden=false;$('#log').innerHTML='';micOn=false;micBtn()}
+function showGame(){document.body.classList.add('playing');$('#menu').hidden=true;$('#game').hidden=false;$('#log').innerHTML='';micOn=false;micBtn()}
 function toMenu(){
   cover('');if(N.room){try{N.unsub&&N.unsub();N.room.leave()}catch(e){}N.room=null}
-  G={};$('#game').hidden=true;$('#menu').hidden=false;
+  G={};document.body.classList.remove('playing');$('#game').hidden=true;$('#menu').hidden=false;
 }
 $('#start').onclick=startNet;
 $('#pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;netGuess(+b.dataset.c)});
