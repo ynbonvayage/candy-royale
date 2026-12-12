@@ -14,7 +14,7 @@ Two players, two phones, one room. It runs in the browser, with nothing to downl
 
 <p align="center"><img src="docs/en-2-invite.jpg" width="560" alt="Invite page with the room code"></p>
 
-**2. The host sets the rules.** Only the host picks the game, deduction mode, peeking and the memory helper. The friend waits and plays by them.
+**2. The host sets the rules.** Only the host picks the game, deduction mode, how much of each bag is shown, peeking and the memory helper. The friend waits and plays by them.
 
 <p align="center"><img src="docs/en-3-rules.jpg" width="560" alt="Host picks the rules while the friend waits"></p>
 
@@ -28,7 +28,7 @@ Two players, two phones, one room. It runs in the browser, with nothing to downl
 
 <p align="center"><img src="docs/en-4-bag.jpg" width="560" alt="Opening the bag and arranging candies"></p>
 
-**4. Take turns calling colors.** A coin toss picks who starts, then turns go in **ABBA** order (A, B, B, A, A, B…), which cancels out the first-move advantage. In **deduction mode** (default), both bags' color counts are public after lock-in, and each call tells you hit or miss, but **never how many were eaten**. Only the player who got eaten sees that, with candies flying into the trash can. If the host allows it, each player can also **peek at the opponent's front once per game** and still make their call that turn. The opponent isn't told. With the memory helper on, your color buttons show your call record (✓ hit, ✗ miss). Turn deduction mode off for pure blind guessing.
+**4. Take turns calling colors.** A coin toss picks who starts, then turns go in **ABBA** order (A, B, B, A, A, B…), which cancels out the first-move advantage. After lock-in, the host's **bag reveal** setting decides what you learn about the other bag: nothing, **which colors it has** (default), or the count of each color. In **deduction mode** (default), each call tells you hit or miss, but **never how many were eaten**. Only the player who got eaten sees that, with candies flying into the trash can. If the host allows it, each player can also **peek at the opponent's front once per game** and still make their call that turn. The opponent isn't told. With the memory helper on, your color buttons show your call record (✓ hit, ✗ miss). Turn deduction mode off for pure blind guessing.
 
 <p align="center"><img src="docs/en-5-game.jpg" width="560" alt="In game: the eaten player sees the hit, the caller doesn't"></p>
 
@@ -74,7 +74,7 @@ A single static `index.html` (HTML + CSS + vanilla JS, no build step), hosted on
 
 <p align="center"><img src="docs/zh-2-invite.jpg" width="560" alt="邀请页"></p>
 
-**2. 房主定规则。** 只有房主能选玩法、推理模式、偷看排头和记忆辅助，朋友等着，按房主的规则玩。
+**2. 房主定规则。** 只有房主能选玩法、推理模式、开局亮袋子、偷看排头和记忆辅助，朋友等着，按房主的规则玩。
 
 <p align="center"><img src="docs/zh-3-rules.jpg" width="560" alt="房主选规则，朋友等待"></p>
 
@@ -88,7 +88,7 @@ A single static `index.html` (HTML + CSS + vanilla JS, no build step), hosted on
 
 <p align="center"><img src="docs/zh-4-bag.jpg" width="560" alt="拆袋排阵容"></p>
 
-**4. 轮流喊颜色。** 掷硬币决定谁先喊，之后按 **ABBA** 顺序轮流（A、B、B、A、A、B……），抵消先手优势，更公平。 **推理模式**（默认）下，锁定后双方袋子里各颜色的数量公开，每次喊色会告诉你命中没有，但**永远不说吃了几颗**，只有被吃的人自己看得到，豆子会飞进垃圾桶。房主打开偷看的话，每人每局还能**偷看一次对方排头**，看完接着喊，对方不会知道。打开记忆辅助时，颜色按钮上会显示你的喊色记录（✓ 命中，✗ 没中）。关掉推理模式就是全盲猜。
+**4. 轮流喊颜色。** 掷硬币决定谁先喊，之后按 **ABBA** 顺序轮流（A、B、B、A、A、B……），抵消先手优势，更公平。 锁定后，房主的**开局亮袋子**设置决定你能看到对方袋子多少：不公开、**只看有哪些颜色**（默认）、或者颜色+数量。**推理模式**（默认）下，每次喊色会告诉你命中没有，但**永远不说吃了几颗**，只有被吃的人自己看得到，豆子会飞进垃圾桶。房主打开偷看的话，每人每局还能**偷看一次对方排头**，看完接着喊，对方不会知道。打开记忆辅助时，颜色按钮上会显示你的喊色记录（✓ 命中，✗ 没中）。关掉推理模式就是全盲猜。
 
 <p align="center"><img src="docs/zh-5-game.jpg" width="560" alt="对局中：被吃的一方看得到，喊的一方看不到"></p>
 
