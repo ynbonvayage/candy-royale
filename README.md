@@ -14,7 +14,7 @@ Two players, two phones, one room. It runs in the browser, with nothing to downl
 
 <p align="center"><img src="docs/en-2-invite.jpg" width="560" alt="Invite page with the room code"></p>
 
-**2. The host sets the rules.** Only the host picks the game and the memory helper. The friend waits and plays by them.
+**2. The host sets the rules.** Only the host picks the game, deduction mode and the memory helper. The friend waits and plays by them.
 
 <p align="center"><img src="docs/en-3-rules.jpg" width="560" alt="Host picks the rules while the friend waits"></p>
 
@@ -28,7 +28,7 @@ Two players, two phones, one room. It runs in the browser, with nothing to downl
 
 <p align="center"><img src="docs/en-4-bag.jpg" width="560" alt="Opening the bag and arranging candies"></p>
 
-**4. Take turns calling colors.** The twist: **the caller is never told whether it hit.** Only the player who got eaten sees it, with candies flying into the trash can. With the memory helper on, each color shows how many times you've called it.
+**4. Take turns calling colors.** In **deduction mode** (default), both bags' color counts are public after lock-in, and each call tells you hit or miss, but **never how many were eaten**. Only the player who got eaten sees that, with candies flying into the trash can. Each player can also **peek at the opponent's front once per game**, at the cost of a turn. With the memory helper on, your color buttons keep deduction notes (✓ hit, ✗ miss). Turn deduction mode off for pure blind guessing.
 
 <p align="center"><img src="docs/en-5-game.jpg" width="560" alt="In game: the eaten player sees the hit, the caller doesn't"></p>
 
@@ -39,7 +39,7 @@ Two players, two phones, one room. It runs in the browser, with nothing to downl
 <details>
 <summary><b>Features</b></summary>
 
-- **Fair play:** Candies are drawn with the browser's cryptographic RNG. At the start, players swap only a SHA-256 fingerprint of their line. At the end, lines are revealed and every answer is checked automatically, so cheating shows up. Hit or miss is never sent over the network.
+- **Fair play:** Candies are drawn with the browser's cryptographic RNG. At the start, players swap only a SHA-256 fingerprint of their line. At the end, lines are revealed and every answer is checked automatically, so cheating shows up. How many candies were eaten is never sent over the network.
 - **Peer-to-peer** (WebRTC): game data goes straight between the two devices. Two players per room. A third person gets "Room is full".
 - **Drop-proof:** If you refresh, lose your connection or background your phone, you're taken back into the same game. Only the original friend can retake the seat. If someone closes the page, the other player is told. After 20 seconds the room opens up again.
 - **Voice chat:** Either player can ask, and once the other agrees, both mics go live. Your mic switches off automatically if your friend leaves.
@@ -74,7 +74,7 @@ A single static `index.html` (HTML + CSS + vanilla JS, no build step), hosted on
 
 <p align="center"><img src="docs/zh-2-invite.jpg" width="560" alt="邀请页"></p>
 
-**2. 房主定规则。** 只有房主能选玩法和记忆辅助，朋友等着，按房主的规则玩。
+**2. 房主定规则。** 只有房主能选玩法、推理模式和记忆辅助，朋友等着，按房主的规则玩。
 
 <p align="center"><img src="docs/zh-3-rules.jpg" width="560" alt="房主选规则，朋友等待"></p>
 
@@ -88,7 +88,7 @@ A single static `index.html` (HTML + CSS + vanilla JS, no build step), hosted on
 
 <p align="center"><img src="docs/zh-4-bag.jpg" width="560" alt="拆袋排阵容"></p>
 
-**4. 轮流喊颜色。** 小心机：**喊的人永远不知道有没有喊中**，只有被吃的人自己看得到，豆子会飞进垃圾桶。打开记忆辅助时，每个颜色旁边会标出你喊过几次。
+**4. 轮流喊颜色。** **推理模式**（默认）下，锁定后双方袋子里各颜色的数量公开，每次喊色会告诉你命中没有，但**永远不说吃了几颗**，只有被吃的人自己看得到，豆子会飞进垃圾桶。每人每局还能**偷看一次对方排头**，代价是用掉这一回合。打开记忆辅助时，颜色按钮上会记下推理笔记（✓ 命中，✗ 没中）。关掉推理模式就是全盲猜。
 
 <p align="center"><img src="docs/zh-5-game.jpg" width="560" alt="对局中：被吃的一方看得到，喊的一方看不到"></p>
 
@@ -97,7 +97,7 @@ A single static `index.html` (HTML + CSS + vanilla JS, no build step), hosted on
 <p align="center"><img src="docs/zh-6-end.jpg" width="560" alt="结算：公开阵容并核对"></p>
 
 ### 特色
-- **公平**：每颗豆子都用浏览器的加密随机数抽取。开局时双方只交换阵容的加密指纹（SHA-256），结束后自动公开阵容、核对每次回答，谁耍赖会直接显示出来。有没有命中的信息从来不经过网络。
+- **公平**：每颗豆子都用浏览器的加密随机数抽取。开局时双方只交换阵容的加密指纹（SHA-256），结束后自动公开阵容、核对每次回答，谁耍赖会直接显示出来。吃了几颗的信息从来不经过网络。
 - **点对点联机**（WebRTC）：对局数据只在两台设备之间传。一个房间只能两个人，第三个人会看到"房间满啦"。
 - **掉线自动回来**：中途刷新页面、网络断了或手机切到后台，回来后会自动接着这一局。只有原来的朋友能回到座位。如果有人关掉页面，对方会收到提示，20 秒后房间重新开放。
 - **开麦聊天**：任意一方申请，对方同意后双方同时开麦。朋友离开时麦克风会自动关掉。
