@@ -428,17 +428,17 @@ zh:{title:'糖果大逃杀',h1:'糖果<span>大逃杀</span>',sub:'拆一袋糖�
  r_one:'逐颗吃',s_one:'喊中排头，吃掉 1 颗',r_head:'斩首',s_head:'排头吃到猜中的那颗',r_tail:'断尾',s_tail:'猜中的那颗吃到队尾',
  d_one:'只看排头：喊中排头的颜色，吃掉排头这一颗。',d_head:'从排头找第一颗这个颜色，排头到它全部吃掉。',d_tail:'从排头找第一颗这个颜色，它和后面到队尾全部吃掉。',
  hostNote:'开房间的人是房主，进房后设置玩法和记忆辅助；加入朋友的房间就按房主的规则玩。一个房间只能两个人，中途掉线或刷新页面会自动回到对局。',howT:'怎么玩？公平吗？',
- how:'两人各用自己的手机打开这个网址，填同一个房间号。每人随机拆一袋 15 颗糖豆，拖动排好顺序后锁定。然后轮流喊一个颜色，按玩法吃掉对方的豆子，谁先被吃光谁输。对局里可以申请开麦，对方同意后就能语音聊天。',
+ how:'两人各用自己的手机打开这个网址，填同一个房间号。每人随机拆一袋 15 颗糖豆，拖动排好顺序后锁定。然后按 ABBA 顺序轮流喊颜色（A、B、B、A、A、B……，比一人一次更公平），按玩法吃掉对方的豆子，谁先被吃光谁输。对局里可以申请开麦，对方同意后就能语音聊天。',
  fair:'每颗糖豆都用浏览器的加密随机数抽取，六种颜色概率一样，每颗各抽各的，所以不一定六种都有，也可能某种特别多。颜色不能挑，只能排顺序。喊色的人永远不知道吃了几颗（推理模式下只告诉命中没有，盲猜模式下什么都不告诉），对局结束才公开。你的阵容只存在你自己的手机上；开局双方只交换一个加密指纹（SHA-256），结束后自动公开阵容、核对每一次回答，谁作弊会直接显示出来。',
  logT:'战报',menu:'回到菜单',left:n=>`剩 <b>${n}</b> 颗`,front:'"排头"',ruleNow:r=>`玩法：${r}`,
  cols:['红','黄','绿','蓝','棕','橙'],me:'我',youTag:'（你）',opp:'对手',
  call:(w,c,n,t)=>n==null?`${w} 喊 ${c}`:`${w} 喊 ${c}：${n>0?`命中！${t} 被吃掉 ${n} 颗`:'没有'}`,
  last:(w,c,n)=>n==null?`${w} 喊了 ${c}，结果只有对方自己知道🤫`:`${w} 喊了 ${c}，${n>0?`<b style="color:var(--acc)">命中！吃掉 ${n} 颗</b>`:'没有～'}`,
- wins:n=>`${n} 赢了`,winsX:n=>`${n} 赢了！`,youWin:'你赢啦！',yourTurn:'轮到你喊颜色啦',
+ wins:n=>`${n} 赢了`,winsX:n=>`${n} 赢了！`,youWin:'你赢啦！',yourTurn:'轮到你喊颜色啦',yourTurn2:'又轮到你啦，再喊一次！',
  tap:'戳一下袋子撕开它',arrange:'颜色是随机的，顺序你说了算：按住糖豆拖到想要的位置，或者先点一颗、再点另一颗交换。离你最近的第 1 颗是排头。',youEdge:'▲ 你坐在这一头',menuS:'结束房间',called:n=>`${n} 喊了`,willEat:n=>`命中！吃掉 ${n} 颗`,safe:'没有～安全！',modeAuto:'自动收',modeHand:'手动划',swipe:'划进垃圾桶 →',fxHit:n=>'命中！',fxOuch:n=>`被吃掉 ${n} 颗！`,shuffle:'随机打乱',inBag:'这袋里：',keep:'锁定阵容',bagLbl:'糖豆 15 颗',tear:'撕开糖果袋',
  again:'再来一局',toMenu:'回菜单',
  connecting:'正在连接房间……',waitOpp:c=>`房间 ${c}：等朋友进来……`,share:'把房间号告诉朋友，或者',invite:'复制邀请链接',copied:'已复制，发给朋友吧',
- waitHost:'等房主选玩法……',waitBag:'等对手排阵容……',waitAns:'等对手回答……',waitCall:n=>`等 ${n} 喊……`,coinYou:'掷硬币：你先喊',coinOpp:n=>`掷硬币：${n} 先喊`,
+ waitHost:'等房主选玩法……',waitBag:'等对手排阵容……',waitAns:'等对手回答……',waitCall:n=>`等 ${n} 喊……`,coinYou:'掷硬币：你先喊，之后按 ABBA 顺序轮流',coinOpp:n=>`掷硬币：${n} 先喊，之后按 ABBA 顺序轮流`,
  roomBag:c=>`房间 ${c}：拆袋啦`,roomBagS:'对手只会看到你阵容的加密指纹，看不到颜色。',
  verOk:'✓ 已核对：对手的阵容和开局指纹一致，每次回答都是真的',verBad:'✗ 核对失败：对手的阵容或回答对不上，可能耍赖了',verGone:'对手已离开，没法核对阵容',
  yourLine:'你的阵容',lineOf:n=>`${n} 的阵容`,noRoom:'进不了房间',later:'稍后再试。',needCode:'先填朋友给你的房间号',notFound:c=>`找不到房间 ${c}：检查一下房间号，或者等朋友先开好房间。`,taken:'这个房间号暂时用不了，换一个再试。',hostBusy:'房间还被刚才的连接占着，过半分钟再试试。',wLostT:n=>`${n} 掉线了`,wGoneT:n=>`${n} 关掉了页面`,wGoneS:'如果只是刷新，马上就回来；20 秒没回来就算离开房间了。',closedS:'房主好久都没回来，房间应该已经关了。',wInT:'进房间啦！',wInS:n=>`${n}（房主）马上就开始定玩法，稍等一下～`,wLostS:'正在等 TA 回来，回来后接着这一局～',giveUp:'不等了，换新朋友',wLostGT:'和房主断开了',wLostGS:'正在重新连接，连上就接着玩～',wBackT:'正在回到房间',wBackS:'刚才的对局还在，马上接上～',resumeQ:c=>`你在房间 ${c} 的对局还没结束`,resumeGo:'回到对局',resumeNo:'不了',
@@ -450,17 +450,17 @@ en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candi
  r_one:'One by one',s_one:'Hit the front, eat 1',r_head:'Behead',s_head:'Eat from the front to the match',r_tail:'Cut the tail',s_tail:'Eat from the match to the end',
  d_one:'Only the front counts: call its color and it gets eaten.',d_head:'Find the first candy of that color from the front; it and everything before it gets eaten.',d_tail:'Find the first candy of that color from the front; it and everything after it gets eaten.',
  hostNote:'Whoever creates the room is the host and sets the game and memory helper; if you join a friend’s room, you play by the host’s rules. Two players per room. If you drop out or refresh mid-game, you’ll be taken straight back.',howT:'How to play · Is it fair?',
- how:'Both players open this site on their own phones and enter the same room number. Each opens a random bag of 15 candies, drags them into order and locks in. Take turns calling a color; candies get eaten according to the game you picked. Lose them all and you’re out. During a game either of you can ask to voice chat; once the other agrees, you can talk.',
+ how:'Both players open this site on their own phones and enter the same room number. Each opens a random bag of 15 candies, drags them into order and locks in. Take turns calling a color in ABBA order (A, B, B, A, A, B…, fairer than strict alternation); candies get eaten according to the game you picked. Lose them all and you’re out. During a game either of you can ask to voice chat; once the other agrees, you can talk.',
  fair:'Every candy is drawn with the browser’s cryptographic random generator, all six colors equally likely and each candy drawn on its own, so a bag may be missing a color or heavy on one. Nobody picks colors, only the order. Whoever calls a color is never told how many were eaten (deduction mode only says hit or miss; blind mode says nothing), until everything is revealed at the end. Your line never leaves your phone; players only swap a cryptographic fingerprint (SHA-256) at the start. At the end both lines are revealed and every answer is checked automatically, so cheating shows up.',
  logT:'Game log',menu:'Back to menu',left:n=>`<b>${n}</b> left`,front:'"FRONT"',ruleNow:r=>`Game: ${r}`,
  cols:['Red','Yellow','Green','Blue','Brown','Orange'],me:'You',youTag:' (you)',opp:'Opponent',
  call:(w,c,n,t)=>n==null?`${w} called ${c}`:`${w} called ${c}: ${n>0?`hit! ${t} loses ${n}`:'miss'}`,
  last:(w,c,n)=>n==null?`${w} called ${c}. Only they know what happened 🤫`:`${w} called ${c}, ${n>0?`<b style="color:var(--acc)">HIT! ${n} eaten</b>`:'miss!'}`,
- wins:n=>`${n} wins`,winsX:n=>`${n} wins!`,youWin:'You win!',yourTurn:'Your turn: call a color!',
+ wins:n=>`${n} wins`,winsX:n=>`${n} wins!`,youWin:'You win!',yourTurn:'Your turn: call a color!',yourTurn2:'Your turn again: call another!',
  tap:'Tap the bag to tear it open',arrange:'The colors are random, but the order is yours: drag a candy to move it, or tap one and then another to swap them. #1, closest to you, is the front.',youEdge:'▲ You sit at this end',menuS:'End room',called:n=>`${n} called`,willEat:n=>`Hit! ${n} into the bin`,safe:'Miss! You’re safe',modeAuto:'Auto bin',modeHand:'Swipe it',swipe:'Swipe to the bin →',fxHit:n=>'Hit!',fxOuch:n=>`Ouch! −${n}`,shuffle:'Shuffle',inBag:'In this bag: ',keep:'Lock it in',bagLbl:'15 CANDIES',tear:'Tear open the bag',
  again:'Play again',toMenu:'Menu',
  connecting:'Connecting…',waitOpp:c=>`Room ${c}: waiting for your friend…`,share:'Send your friend the room number, or',invite:'Copy invite link',copied:'Copied. Send it to your friend',
- waitHost:'Waiting for the host to pick a game…',waitBag:'Waiting for your opponent to lock in…',waitAns:'Waiting for the answer…',waitCall:n=>`Waiting for ${n} to call…`,coinYou:'Coin toss: you go first',coinOpp:n=>`Coin toss: ${n} goes first`,
+ waitHost:'Waiting for the host to pick a game…',waitBag:'Waiting for your opponent to lock in…',waitAns:'Waiting for the answer…',waitCall:n=>`Waiting for ${n} to call…`,coinYou:'Coin toss: you go first, then turns go ABBA',coinOpp:n=>`Coin toss: ${n} goes first, then turns go ABBA`,
  roomBag:c=>`Room ${c}: open your bag`,roomBagS:'Your opponent only ever sees a fingerprint of your line, never the colors.',
  verOk:'✓ Verified: your opponent’s line matches their opening fingerprint, and every answer was honest',verBad:'✗ Check failed: your opponent’s line or answers don’t add up. They may have cheated',verGone:'Your opponent left, so their line can’t be checked',
  yourLine:'Your line',lineOf:n=>`${n}’s line`,noRoom:'Couldn’t join the room',later:'Try again in a moment.',needCode:'Enter the room code from your friend',notFound:c=>`Can’t find room ${c}. Check the code, or wait until your friend has created it.`,taken:'That room code isn’t available right now. Try again.',hostBusy:'The room is still held by the old connection. Try again in half a minute.',wLostT:n=>`${n} dropped out`,wGoneT:n=>`${n} closed the page`,wGoneS:'If they just refreshed, they’ll be right back. If not back in 20 seconds, they’ve left the room.',closedS:'The host has been gone for a while, so the room seems to be closed.',wInT:'You’re in!',wInS:n=>`${n} (the host) is about to set up the game. Hang tight…`,wLostS:'Waiting for them to come back, then the game carries on',giveUp:'Stop waiting, let someone new in',wLostGT:'Lost the host',wLostGS:'Reconnecting… the game carries on once you’re back',wBackT:'Heading back to your room',wBackS:'Your game is still there, reconnecting…',resumeQ:c=>`Your game in room ${c} isn’t finished`,resumeGo:'Back to the game',resumeNo:'No thanks',
@@ -468,7 +468,7 @@ en:{title:'Candy Royale',h1:'Candy <span>Royale</span>',sub:'Open a bag of candi
  micReq:'🎙️ Ask to talk',micAsking:'Waiting for your friend to agree…',micCancel:'Cancel request',micHang:'Hang up',micAskT:n=>`${n} wants to voice chat`,micYes:'Sure',micNoBtn:'Not now',micDenied:'Your friend doesn’t want to talk right now',micEnded:'Voice chat ended',micLive:'Voice is on for both of you. Headphones work best',micNo:'Microphone access was blocked. Allow it in your browser settings',micWait:'Voice works once your friend joins',
  quitQ:'End the room?',quitS:'This game will be abandoned and your friend will see the room has ended.',endRoom:'End room',byeT:'Room ended',byeS:n=>`${n} left the room.`,keepOn:'Keep playing',langBtn:'中文',verT:'You’re on different versions',verS:'The site was just updated. Both of you, please refresh the page and join the same room again.',verBtn:'Refresh',copiedBtn:'✓ Invite link copied',toldCode:'I’ve shared the code →',pickNext:'Pick a game →',nextStep:'Next: pick a game →',wJoinT:n=>`${n} is here!`,wJoinS:'Next: pick a game',invOkS:'Paste it to your friend in any chat app. Opening it takes them straight into this room.',invManS:'Your browser blocked auto-copy. Select the link below, copy it, and send it to your friend.',byeHost:'The room is still open, so someone new can join.',keepWait:'Keep waiting',backRule:'← Change game',backSet:'← Back to settings',wOppT:'Waiting for your friend',wOppS:'Send them this room number, or just share the invite link',wHostT:'The host is setting the rules',wHostS:n=>`${n} is choosing the game and memory helper. You’ll start automatically once they’re done.`,wBagT:n=>`${n} is lining up candies`,wBagS:'Sneakily arranging… almost done',wConnT:'Joining the room',wConnS:'Looking for your friend',infoT:'Deduction mode',infoS:'On: both bags’ color counts are public, and each call tells you hit or miss (never how many). Off: blind guessing!',peekOptT:'Peek at the front',peekOptS:'On: once per game, see the other’s front, then still make your call. Off: no peeking.',peekOff:'off',infoOn:'on',infoOff:'off (blind)',callH:(w,c,h)=>`${w} called ${c}: ${h?'hit!':'miss'}`,lastH:(w,c,h)=>`${w} called ${c}, ${h?'<b style="color:var(--acc)">HIT!</b> Only they know how many 🤫':'miss!'}`,peekLog:(w,c)=>`${w} peeked at the other front: ${c}`,peekLogOpp:w=>`${w} peeked at your front 👀`,peekSee:'Their front is',youHit:'Hit! Only they know how many 🤫',youMiss:'Miss!',peekBtn:'👀 Peek front',peekUsed:'👀 Peeked',peekTip:'See the color of your opponent’s current front, then make your call. Once per game.',oppBag:'Bag',memoT:'Memory helper',memoLock:'You’re joining a friend’s room, so this follows the host',memoOn:'on',memoOff:'off (all in your head)',memoS:'On: game log and call record (hit ✓, miss ✗). Off: all in your head!',pickT:'You’re the host: set the rules',pickS:'Only the host can change these. Your friend plays by them.',pickOk:'Let’s play this!',fullT:'Room is full',fullS:'Two people are already playing in this room. Try another code, or create your own room.',sndOn:'Sound effects on',sndOff:'Sound effects off',bgmOn:'Music on',bgmOff:'Music off',bgmLbl:'Music',sndLbl:'Sounds'}};
 const qs=new URLSearchParams(location.search);
-let LANG=(()=>{const q=qs.get('lang');if(q==='en'||q==='zh')return q;try{const s=localStorage.getItem('mm-lang');if(s==='en'||s==='zh')return s}catch(e){}return /^zh/i.test(navigator.language||'')?'zh':'en'})();
+let LANG=(()=>{const q=qs.get('lang');if(q==='en'||q==='zh')return q;try{const s=localStorage.getItem('mm-lang');if(s==='en'||s==='zh')return s}catch(e){}return 'zh'})(); // 默认中文；选过英文会记住
 const T=k=>S[LANG][k];
 const COL=['#ff5a5f','#ffd23a','#5fd068','#4c8dff','#a0663f','#ff9a3c'];
 const RULES=['one','head','tail'];
@@ -749,7 +749,7 @@ function openBag(title,sub,rule,done){
 
 // ———— 联机：PeerJS 点对点直连 ————
 // 先到的人用房间号开房（房主，定玩法），后到的人连过去；数据只在两台设备之间走。每人只发送自己的公开状态。
-const PFX='tangguo-dts-v1-',VER=19; // 每次发布都 +1：用来提示双方版本不同、以及自动刷新旧页面
+const PFX='tangguo-dts-v1-',VER=21; // 每次发布都 +1：用来提示双方版本不同、以及自动刷新旧页面
 // role: 'host'（开房的人，占住房间号）或 'guest'（只会连过去，永远不会抢房主）
 // opt.resume：刷新/掉线后回来；opt.seat：房主记住的“座位暗号”，只有原来的朋友能回到这个座位
 function peerRoom(code,role,opt){
@@ -873,7 +873,9 @@ function walk(o){
   const op=o.presence,oh=okS(op.hash,/^[0-9a-f]{64}$|^nohash:\d+$/,72),og=okS(op.g,/^[0-5p]*$/,800),oa=okS(op.a,/^[-.hx0-5]*$/,800),ded=N.info!=='blind';
   const rule=N.rule,oname=oppNick(op);
   const x=parseInt((N.hash||'0').slice(0,2),16)^parseInt((oh||'0').slice(0,2),16);
-  let turn=((x&1)===0)===(N.hash<oh)?'me':'op';const starter=turn;
+  let turn=((x&1)===0)===(N.hash<oh)?'me':'op';const starter=turn,other=turn==='me'?'op':'me';
+  // ABBA 顺序：先手、后手、后手、先手……比一人一次更公平（先手优势被抵消）。偷看不算一次喊色
+  const whoFor=k=>k%4===0||k%4===3?starter:other;let calls=0;
   let im=0,io=0,mr=FULL,or=FULL,tried=new Set,cnt=[0,0,0,0,0,0],notes=['','','','','',''],peeked=0,opeeks=0,log=[],need=null,cheat=false,oline=null,odead=false;
   if(op.rev&&typeof op.rev.line==='string'&&/^[0-5]{15}$/.test(op.rev.line))oline=[...op.rev.line].map(Number);
   for(let s=0;s<1600;s++){
@@ -892,22 +894,22 @@ function walk(o){
       log.push({...logLine('@me',+c,null,oname),hit}); // n=null：吃了几颗永远不告诉喊的人
       tried.add(+c);cnt[+c]++;if(ded)notes[+c]+=hit?'✓':'✗';
       if(a==='x')odead=true;
-      im++;turn='op';
+      im++;calls++;turn=whoFor(calls);
     }else{
       const c=og[io];if(c===undefined)break;
       if(c==='p'){ // 对方偷看我的排头：每局只回答第一次，而且只在推理模式下
         if(N.a[io]===undefined){N.a+=N.peekOn!==false&&opeeks===0?String(N.line[mr[0]]):'-';pushP()}
-        log.push({who:oname,peek:true,c:null,target:'@me',toMe:true});opeeks++;io++;continue} // 对方偷看完还是轮到对方喊
+        opeeks++;io++;continue} // 对方偷看完还是轮到对方喊；被偷看的一方不收到任何提示
       const k=findHit(N.line,mr,+c,rule),n=k<0?0:eatenBy(mr,k,rule);
       // 推理模式：回答 - 没中 / h 命中 / x 命中且吃光；盲猜模式：只回答 .（收到）或 x，命中与否不经过网络
       if(N.a[io]===undefined){const out=k>=0&&left(applyHit(mr,k,rule))<=0;N.a+=out?'x':ded?(k>=0?'h':'-'):'.';pushP()}
       log.push(logLine(oname,+c,n,'@me',true));
       if(n)mr=applyHit(mr,k,rule);
-      io++;turn='me';
+      io++;calls++;turn=whoFor(calls);
     }
   }
   if(oline&&ded){const od=okS(op.dist,/^[0-9a-f]{6}$/,6);if(od&&COL.some((_,i)=>parseInt(od[i],16)!==oline.filter(x=>x===i).length))cheat=true}
-  return{turn,mr,or,tried,cnt,notes,peeked,log,need,cheat,oline,oname,starter,oh,orev:op.rev,odead};
+  return{turn,again:calls>0&&whoFor(calls-1)===turn,mr,or,tried,cnt,notes,peeked,log,need,cheat,oline,oname,starter,oh,orev:op.rev,odead};
 }
 let lastNetLog=0;
 function netView(){
@@ -925,7 +927,7 @@ function netView(){
   if(over&&!N.rev){N.rev={line:N.line.join(''),salt:N.salt};pushP()}
   if(w.log.length>lastNetLog){lastNetLog=w.log.length;N.last=w.log[w.log.length-1]}
   if(over&&!N.endShown&&w.orev){N.endShown=true;setTimeout(()=>netEnd(w),700)}
-  const st=over?(w.odead?T('youWin'):T('wins')(on)):w.turn==='me'?(w.need==='wait'?T('waitAns'):T('yourTurn')):T('waitCall')(on);
+  const st=over?(w.odead?T('youWin'):T('wins')(on)):w.turn==='me'?(w.need==='wait'?T('waitAns'):w.again?T('yourTurn2'):T('yourTurn')):T('waitCall')(on);
   return{...base,oppName:on,myR:w.mr,oppR:FULL,oppLine:over?w.oline:null,myTurn:!over&&w.turn==='me'&&!w.need,tried:w.tried,cnt:w.cnt,notes:N.info!=='blind'?w.notes:null,peeked:N.peekOn===false?1:w.peeked,oppDist:N.info!=='blind'?okS(o.presence.dist,/^[0-9a-f]{6}$/,6)||null:null,log:w.log,last:N.last?fmtLast(N.last):(w.starter==='me'?T('coinYou'):T('coinOpp')(esc(on))),status:st};
 }
 async function netEnd(w){
