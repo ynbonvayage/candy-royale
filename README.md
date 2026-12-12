@@ -28,7 +28,7 @@ Two players, two phones, one room. It runs in the browser, with nothing to downl
 
 <p align="center"><img src="docs/en-4-bag.jpg" width="560" alt="Opening the bag and arranging candies"></p>
 
-**4. Take turns calling colors.** In **deduction mode** (default), both bags' color counts are public after lock-in, and each call tells you hit or miss, but **never how many were eaten**. Only the player who got eaten sees that, with candies flying into the trash can. Each player can also **peek at the opponent's front once per game**, at the cost of a turn. With the memory helper on, your color buttons keep deduction notes (✓ hit, ✗ miss). Turn deduction mode off for pure blind guessing.
+**4. Take turns calling colors.** In **deduction mode** (default), both bags' color counts are public after lock-in, and each call tells you hit or miss, but **never how many were eaten**. Only the player who got eaten sees that, with candies flying into the trash can. Each player can also **peek at the opponent's front once per game**, at the cost of a turn. With the memory helper on, your color buttons show your call record (✓ hit, ✗ miss). Turn deduction mode off for pure blind guessing.
 
 <p align="center"><img src="docs/en-5-game.jpg" width="560" alt="In game: the eaten player sees the hit, the caller doesn't"></p>
 
@@ -88,7 +88,7 @@ A single static `index.html` (HTML + CSS + vanilla JS, no build step), hosted on
 
 <p align="center"><img src="docs/zh-4-bag.jpg" width="560" alt="拆袋排阵容"></p>
 
-**4. 轮流喊颜色。** **推理模式**（默认）下，锁定后双方袋子里各颜色的数量公开，每次喊色会告诉你命中没有，但**永远不说吃了几颗**，只有被吃的人自己看得到，豆子会飞进垃圾桶。每人每局还能**偷看一次对方排头**，代价是用掉这一回合。打开记忆辅助时，颜色按钮上会记下推理笔记（✓ 命中，✗ 没中）。关掉推理模式就是全盲猜。
+**4. 轮流喊颜色。** **推理模式**（默认）下，锁定后双方袋子里各颜色的数量公开，每次喊色会告诉你命中没有，但**永远不说吃了几颗**，只有被吃的人自己看得到，豆子会飞进垃圾桶。每人每局还能**偷看一次对方排头**，代价是用掉这一回合。打开记忆辅助时，颜色按钮上会显示你的喊色记录（✓ 命中，✗ 没中）。关掉推理模式就是全盲猜。
 
 <p align="center"><img src="docs/zh-5-game.jpg" width="560" alt="对局中：被吃的一方看得到，喊的一方看不到"></p>
 
